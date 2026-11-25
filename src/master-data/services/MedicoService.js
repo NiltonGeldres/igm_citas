@@ -33,6 +33,7 @@ const ejecutarAPI = async (endpoint, data = {}) => {
 
 
 const obtenerTodosEspecialidad = (idEspecialidad) => {
+
     return ejecutarAPI(SERVICE, { idEspecialidad });
 };
 

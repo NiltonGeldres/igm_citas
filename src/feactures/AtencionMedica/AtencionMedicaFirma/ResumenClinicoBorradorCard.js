@@ -2,7 +2,6 @@ import React from 'react';
 import { Check, AlertCircle } from 'lucide-react';
 
 export function ResumenClinicoBorradorCard({ sourceDetails = {} }) {
-  console.log("sourceDetails   "+JSON.stringify(sourceDetails));
   const listaSignos = sourceDetails.PanelTriaje || [];
   const listaAntecedentes = sourceDetails.PanelAntecedentes || [];
   const listaSintomas = sourceDetails.PanelSintomas || [];
@@ -11,8 +10,7 @@ export function ResumenClinicoBorradorCard({ sourceDetails = {} }) {
   const listaExamenes = sourceDetails.PanelPlanTrabajo || [];
   const listaMedicamentos = sourceDetails.PanelMedicacion || [];
   const listaAlta = sourceDetails.PanelAlta || [];
-  console.log("listaExamenes   "+JSON.stringify(listaExamenes));
-
+  
   return (
     <div style={{ backgroundColor: '#f8fafc', border: '1px solid #cbd5e1', borderRadius: '8px', padding: '16px' }}>
       <h4 style={{ margin: '0 0 12px 0', fontSize: '11px', color: '#64748b', textTransform: 'uppercase', letterSpacing: '0.5px', fontWeight: '700' }}>
