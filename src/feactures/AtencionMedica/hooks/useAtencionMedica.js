@@ -150,7 +150,6 @@ export const useAtencionMedica = () => {
       } else {
         respuesta = await AtencionMedicaService.actualizarAtencionBorrador(idAtencionExistente, payload);
       }
-      alert("ESTADO FIRMA :  "+respuesta.estadoFirma)
       setEstadoFirma(respuesta.estadoFirma);
       setDocumentosPdf(extraerDocumentosPdf(respuesta));
 
@@ -173,7 +172,7 @@ export const useAtencionMedica = () => {
       setCargando(false);
     }
   }, [patientData, sectionsData, contextoUsuario]);
-
+/*
   const crearPdfBorrador = async () => {
     const errores = validarCamposObligatoriosClinicos();
     if (errores.length > 0) {
@@ -184,7 +183,6 @@ export const useAtencionMedica = () => {
     try {
       setCargando(true);
       const payload = AtencionMedicaMapper.uiToApiRequest(patientData, sectionsData, contextoUsuario);
-      console.log("PAYLOAD:  "+JSON.stringify(payload))
       const resPdf = await AtencionMedicaService.prepararPdfAtencion(payload);
       if (resPdf && resPdf.idAtencion) {
         setPatientData(prev => ({ ...prev, idAtencion: resPdf.idAtencion }));
@@ -195,6 +193,78 @@ export const useAtencionMedica = () => {
         showModalMessage("Atención guardada y PDF borrador generado exitosamente.");
         return resPdf;
       }
+    } catch (error) {
+      console.error("Error al preparar el PDF borrador:", error);
+      const msg = error?.response?.data?.message || error.message;
+      showModalMessage(`Error al guardar y preparar el PDF borrador: ${msg}`);
+    } finally {
+      setCargando(false);
+    }
+  };
+*/
+  const validarCamposObligatoriosClinicos = () => {
+    const errores = [];
+
+    const tieneTriajeIncompleto = sectionsData.PanelTriaje?.some(
+      (item) => !item.valor || String(item.valor).trim() === ""
+    );
+
+    if (!sectionsData.PanelTriaje || sectionsData.PanelTriaje.length === 0 || tieneTriajeIncompleto) {
+      errores.push("Triaje / Signos Vitales (Todos los campos deben tener un valor ingresado).");
+    }
+
+    if (!sectionsData.PanelAntecedentes || sectionsData.PanelAntecedentes.length === 0) {
+      errores.push("Antecedentes.");
+    }
+
+    if (!sectionsData.PanelSintomas || sectionsData.PanelSintomas.length === 0) {
+      errores.push("Síntomas (Anamnesis).");
+    }
+
+    if (!sectionsData.PanelExamenFisico || sectionsData.PanelExamenFisico.length === 0) {
+      errores.push("Examen Físico.");
+    }
+
+    if (!sectionsData.PanelDiagnostico || sectionsData.PanelDiagnostico.length === 0) {
+      errores.push("Diagnósticos (CIE-10).");
+    }
+
+    const altaDesc =
+      sectionsData.PanelAlta?.[0]?.descripcionAlta?.trim() ||
+      sectionsData.PanelAlta?.[0]?.nombreAlta?.trim();
+
+    if (!sectionsData.PanelAlta || sectionsData.PanelAlta.length === 0 || !altaDesc) {
+      errores.push("Indicaciones de Alta.");
+    }
+
+    return errores;
+  };
+
+  const crearPdfBorrador = async () => {
+    const errores = validarCamposObligatoriosClinicos();
+    if (errores.length > 0) {
+      showModalMessage(
+        `⚠️ No se puede generar el PDF Borrador. Complete los siguientes bloques obligatorios:\n\n• ${errores.join("\n• ")}`
+      );
+      return;
+    }
+
+    try {
+      setCargando(true);
+      const payload = AtencionMedicaMapper.uiToApiRequest(patientData, sectionsData, contextoUsuario);
+      const resPdf = await AtencionMedicaService.prepararPdfAtencion(payload);
+
+      if (resPdf && resPdf.idAtencion) {
+        setPatientData((prev) => ({ ...prev, idAtencion: resPdf.idAtencion }));
+        setRutaPdfFirmado(resPdf.rutaPdfFirmado);
+        setEstadoFirma(resPdf.estadoFirma);
+        setDocumentosPdf(extraerDocumentosPdf(resPdf));
+
+        showModalMessage("Atención guardada y PDF borrador generado exitosamente.");
+        return resPdf;
+      }
+
+      showModalMessage("No se pudo generar el PDF borrador (respuesta incompleta del servidor).");
     } catch (error) {
       console.error("Error al preparar el PDF borrador:", error);
       const msg = error?.response?.data?.message || error.message;
@@ -273,7 +343,7 @@ export const useAtencionMedica = () => {
     },
     timestamp: new Date().toISOString(),
   };
-
+/*
   const validarCamposObligatoriosClinicos = () => {
     const errores = [];
 
@@ -313,7 +383,7 @@ export const useAtencionMedica = () => {
 
     return true;
   };
-
+*/
   const handleFinalizarFlujoYRegresar = () => {
     setMostrarModalExito(false);
     setDatosGuardadosExito(null);
