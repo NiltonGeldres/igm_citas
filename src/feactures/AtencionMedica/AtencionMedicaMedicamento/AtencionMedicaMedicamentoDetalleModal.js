@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import { useState, useEffect, useMemo } from 'react';
 import { useAuth } from '../../../shared/context/AuthContext'; 
 
 function AtencionMedicaMedicamentoDetalleModal({ medication, onClose, onSave, showMessage }) {
@@ -10,8 +10,18 @@ function AtencionMedicaMedicamentoDetalleModal({ medication, onClose, onSave, sh
   const [cantidad, setCantidad] = useState('');
   const [idVia, setIdVia] = useState('');
   
-  const viasAdministracion = catalogoGlobal?.catalogoViasAdministracion || [];
-  const frecuenciasCatalogo = catalogoGlobal?.catalogoFrecuencias || [];
+//  const viasAdministracion = catalogoGlobal?.catalogoViasAdministracion || [];
+//  const frecuenciasCatalogo = catalogoGlobal?.catalogoFrecuencias || [];
+
+  const viasAdministracion = useMemo(
+    () => catalogoGlobal?.catalogoViasAdministracion || [],
+    [catalogoGlobal?.catalogoViasAdministracion]
+  );
+
+  const frecuenciasCatalogo = useMemo(
+    () => catalogoGlobal?.catalogoFrecuencias || [],
+    [catalogoGlobal?.catalogoFrecuencias]
+  );
 
   useEffect(() => {
     if (medication) {

@@ -1,6 +1,6 @@
 import header from "../../shared/utils/Header";
 import axios from "axios";
-import { useAuth } from "../../shared/context/AuthContext";
+//import { useAuth } from "../../shared/context/AuthContext";
 
 const API_URL = process.env.REACT_APP_URL_API;
 const API_LEER_CITA_SEPARADA_XUSUARIO = "/citaSeparadaLeer";

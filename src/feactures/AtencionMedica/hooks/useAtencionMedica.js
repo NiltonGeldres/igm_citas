@@ -6,7 +6,7 @@ import { AtencionMedicaSectionsRegistry } from '../AtencionMedicaSectionsRegistr
 import { useAuth } from '../../../shared/context/AuthContext';
 
 import { AtencionMedicaHistoriaClinicaDrawerService } from '../AtencionMedicaHistoriaCllinica/AtencionMedicaHistoriaClinicaDrawerService';
-import { stringify } from 'postcss';
+//import { stringify } from 'postcss';
 export const ESTADOS_ATENCION = {
   BORRADOR: 'BORRADOR',
   PDF_BORRADOR: 'PENDIENTE_FIRMA',

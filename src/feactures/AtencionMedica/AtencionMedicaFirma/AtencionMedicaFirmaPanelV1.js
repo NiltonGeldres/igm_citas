@@ -1,11 +1,11 @@
-import React, { useState } from 'react';
+import  { useState } from 'react';
 import { ShieldCheck } from 'lucide-react';
 import { ResumenClinicoBorradorCard } from './ResumenClinicoBorradorCard';
 import { VisorPdfGCS } from './VisorPdfGCS';
 import { BarraHerramientasFirma } from './BarraHerramientasFirma';
 import AtencionMedicaService from '../AtencionMedicaService';
 //import { useAuth } from '../context/AuthContext'; // <--- 1. Importar tu AuthContext (ajusta la ruta según corresponda)
-import { solicitarAccesoCarpeta, guardarPDFsEnCarpetaEntrada, solicitarAccesoCarpetaSalida } from '../../FirmaDigital/hooks/useFileSystemRefirma';
+import { solicitarAccesoCarpeta, guardarPDFsEnCarpetaEntrada  } from '../../FirmaDigital/hooks/useFileSystemRefirma';
 import { useAuth } from '../../../shared/context/AuthContext';
 
 
@@ -26,7 +26,7 @@ export function AtencionMedicaFirmaPanelV1({
   const [vistaDocumento, setVistaDocumento] = useState('hc');
 
   const { dirEntrada, dirSalida, setDirEntrada, setDirSalida } = useAuth();
-  const estaSincronizado = !!(dirEntrada && dirSalida);
+ // const estaSincronizado = !!(dirEntrada && dirSalida);
 
 //  const sourceDetails = Object.keys(attentionDetails).length > 0 ? attentionDetails : sectionsData;
   const sourceDetails = Object.keys(sectionsData).length > 0 ? sectionsData : sectionsData;

@@ -59,7 +59,7 @@ const AtencionMedicaAltaPanel = ({
     onContentChange(listaAlta.filter((_, idx) => idx !== indexEliminar));
   }, [listaAlta, onContentChange]);
 
-  const { startListening, stopListening, isListening, error } = useVoiceRecognition(
+  const { startListening, stopListening, isListening } = useVoiceRecognition(
     (transcript) => setTextoLibre(prev => prev ? `${prev.trim()} ${transcript}` : transcript),
     onModalMessage
   );
