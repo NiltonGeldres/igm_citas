@@ -73,7 +73,9 @@ export const AtencionMedicaReservaCitaDestino = ({
       const { mes, anio } = datosReserva.fechaObjeto;
       obtenerProgramacionMedicaMes(mes + 1, anio, idEspecialidad, idMedico);
     }
-  }, [isOpen, idMedico, idEspecialidad, datosReserva.fechaObjeto.mes, datosReserva.fechaObjeto.anio, obtenerProgramacionMedicaMes]);
+ // }, [isOpen, idMedico, idEspecialidad, datosReserva.fechaObjeto.mes, datosReserva.fechaObjeto.anio, obtenerProgramacionMedicaMes]);
+
+  }, [isOpen, idMedico, idEspecialidad, datosReserva.fechaObjeto, obtenerProgramacionMedicaMes]);
 
   if (!isOpen) return null;
 

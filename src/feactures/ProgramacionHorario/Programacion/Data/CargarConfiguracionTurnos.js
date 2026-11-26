@@ -27,7 +27,7 @@ export const cargarConfiguracionTurnos = (turnosDesdeApi) => {
     });
 };
 
-const obtenerColorPorIndice = (i) => {
+/*const obtenerColorPorIndice = (i) => {
     const colores = [
         'bg-primary text-white', 
         'bg-success text-white', 
@@ -36,7 +36,7 @@ const obtenerColorPorIndice = (i) => {
         'bg-dark text-white'
     ];
     return colores[i % colores.length];
-};
+};*/
 
 
 

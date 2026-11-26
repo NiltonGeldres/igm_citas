@@ -207,7 +207,7 @@ export default function ProgramacionHorario() {
             setTimeout(() => setEstadoGuardado(null), 3000);
         }
         // Agregamos 'contexto' porque si cambias de médico, la función debe renovarse
-    }, [horarioCalendario, datosOriginalesBackend, cargarProgramacionCompleta, contexto]);
+    }, [idServicio,horarioCalendario, datosOriginalesBackend, cargarProgramacionCompleta, contexto]);
 
     const irMesAnterior = useCallback(() => {
         setFechaActual(prev => {

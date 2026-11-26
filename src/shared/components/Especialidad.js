@@ -137,8 +137,4 @@ const Especialidad = ({ valueEspecialidad, textEspecialidad , setTiempoPromedioA
 
 export default Especialidad;
 
-//      const selectedValue = e.target.value;
-//    const selectedText = e.target.options[e.target.selectedIndex].text;
-//    const selectedTiempoPromedioAtencion = e.target.options[e.target.selectedIndex].text;
-//    valueEspecialidad(selectedValue); // Pasa el ID de la especialidad al padre
-//    textEspecialidad(selectedText);   // Pasa la descripción al padre
+
