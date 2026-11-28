@@ -30,20 +30,38 @@ export const BaseHeader = ({ user, bgColor, onLogout, children }) => {
           background: bgColor || "#0066FF",
           padding: '0 16px',
           height: '56px',
+          width: '100%',
+          maxWidth: '100%',
+          boxSizing: 'border-box',
           display: 'flex',
           alignItems: 'center',
           boxShadow: '0 2px 6px rgba(0, 0, 0, 0.1)',
           position: 'relative',
           zIndex: 10
+
+/*          background: bgColor || "#0066FF",
+          padding: '0 16px',
+          height: '56px',
+          display: 'flex',
+          alignItems: 'center',
+          boxShadow: '0 2px 6px rgba(0, 0, 0, 0.1)',
+          position: 'relative',
+          zIndex: 10*/
         }}
       >
         <div 
           className="header-top-bar" 
           style={{ 
             width: '100%', 
+            minWidth: 0,
             display: 'flex', 
             alignItems: 'center', 
-            justifyContent: 'space-between' 
+            justifyContent: 'space-between'
+
+            /*width: '100%', 
+            display: 'flex', 
+            alignItems: 'center', 
+            justifyContent: 'space-between' */
           }}
         >
           {/* LADO IZQUIERDO: MENÚ HAMBURGUESA + MARCA E ÍCONO */}

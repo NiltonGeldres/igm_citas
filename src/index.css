@@ -1,5 +1,20 @@
-/* 1. Directivas de Tailwind - ¡AÑADE ESTO! */
+/* 1. Directivas de Tailwind */
 @import "tailwindcss";
+
+/* Prevención global de desborde horizontal en móviles de cualquier marca/ancho */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: clip;
+}
 
 /* 2. Estilos base de React */
 body {
@@ -19,42 +34,7 @@ code {
 
 /* 3. Tus estilos personalizados */
 .App-tab {
-  /* He simplificado esto para que sea más legible */
   color: #1848e6; 
   background-color: #1848e6;
   -webkit-text-fill-color: rgba(10, 10, 10, 0.97);
 }
-
-
-
-
-
-
-
-/*
-body {
-  margin: 0;
-  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
-    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
-    sans-serif;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-}
-
-code {
-  font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New',
-    monospace;
-}
-
-.App-tab {
-  color: rgb(24, 72, 230)  !important;
-  background-color: rgb(24, 72, 230)  !important;
-  -webkit-text-fill-color: rgba(10, 10, 10, 0.966);
-
-}
-
-*/
-
-
-
-

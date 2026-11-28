@@ -28,7 +28,21 @@ function App() {
     };
 
   return (
-    <div className="App" style={{ minHeight: '100vh', backgroundColor: "#f8f9fa" }}>
+
+
+    
+    <div 
+        className="App" 
+        style={{ 
+          backgroundColor: "#f8f9fa" ,
+          minHeight: '100dvh',
+          width: '100%',
+          maxWidth: '100%',
+          overflowX: 'clip',
+          boxSizing: 'border-box',
+          backgroundColor: '#f8f9fa',
+        }}
+        >
       <Routes>
         {/* 1. RUTAS PÚBLICAS: Usamos el BaseHeader básico (sin datos de usuario) */}
         <Route path="/login" element={

@@ -1,7 +1,37 @@
 // src/styles.js
 
 const Styles = {
-  
+
+container: {
+    fontFamily: 'Inter, Arial, sans-serif',
+    backgroundColor: '#ebeff2',
+    boxSizing: 'border-box',
+    display: 'flex',
+    flexDirection: 'column',
+    alignItems: 'center',
+    width: '100%',
+    maxWidth: '100%',
+    minWidth: 0,
+    overflowX: 'clip',
+    padding: '0 0px 90px 0px',
+    overflowY: 'auto',
+    flexGrow: 1,
+  },
+  navbar: {
+    backgroundColor: 'rgb(0, 120, 245)',
+    padding: '10px 16px',
+    display: 'flex',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+    width: '100%',
+    maxWidth: '100%',
+    boxSizing: 'border-box',
+    boxShadow: '0 2px 5px rgba(0,0,0,0.2)',
+    position: 'sticky',
+    top: 0,
+    zIndex: 500,
+  },
+/*
   container: {
     fontFamily: 'Inter, Arial, sans-serif',
     backgroundColor: '#ebeff2',
@@ -16,6 +46,8 @@ const Styles = {
     overflowY: 'auto',
     flexGrow: 1,
   },
+*/
+
   appTitle: {
     color: '#2c3e50',
     marginBottom: '20px',
@@ -190,7 +222,7 @@ const Styles = {
     marginBottom: '15px',
     fontWeight: '600',
   },
-
+/*
   navbar: {
     backgroundColor: 'rgb(0, 120, 245)',
     padding: '10px 20px',
@@ -203,6 +235,8 @@ const Styles = {
     top: 0,
     zIndex: 500,
   },
+*/
+
   navbarBrand: {
     color: 'white',
     fontSize: '24px',
@@ -1132,12 +1166,76 @@ const Styles = {
     display: 'flex',
     justifyContent: 'center',
     alignItems: 'center',
+    minHeight: 'calc(100dvh - 56px)',
+    width: '100%',
+    maxWidth: '100%',
+    overflowX: 'clip',
+    backgroundColor: '#f0f2f5',
+    padding: '16px',
+    boxSizing: 'border-box',
+
+/*    display: 'flex',
+    justifyContent: 'center',
+    alignItems: 'center',
     minHeight: 'calc(100vh - 60px)', // Resta la altura de la navbar superior
     backgroundColor: '#f0f2f5', // Fondo suave
     padding: '20px',
-    boxSizing: 'border-box',
+    boxSizing: 'border-box',*/
   },
-  loginForm: {
+
+loginForm: {
+    backgroundColor: '#ffffff',
+    padding: '28px 20px',
+    borderRadius: '12px',
+    boxShadow: '0 8px 20px rgba(0, 0, 0, 0.1)',
+    display: 'flex',
+    flexDirection: 'column',
+    gap: '16px',
+    width: '100%',
+    maxWidth: '400px',
+    minWidth: 0,
+    boxSizing: 'border-box',
+    textAlign: 'center',
+  },
+  loginInput: {
+    width: '100%',
+    maxWidth: '100%',
+    minWidth: 0,
+    boxSizing: 'border-box',
+    padding: '12px 14px',
+    borderRadius: '8px',
+    border: '1px solid #e0e0e0',
+    fontSize: '16px', // 16px evita zoom automático molesto en iOS al enfocar inputs
+    outline: 'none',
+    transition: 'border-color 0.2s ease, box-shadow 0.2s ease',
+  },
+  loginButton: {
+    width: '100%',
+    maxWidth: '100%',
+    minWidth: 0,
+    boxSizing: 'border-box',
+    backgroundColor: '#007bff',
+    color: 'white',
+    padding: '12px 18px',
+    border: 'none',
+    borderRadius: '8px',
+    fontSize: '16px',
+    fontWeight: 'bold',
+    cursor: 'pointer',
+    transition: 'background-color 0.3s ease, transform 0.2s ease',
+    boxShadow: '0 4px 10px rgba(0, 123, 255, 0.3)',
+  },
+
+
+  
+  loginTitle: {
+    fontSize: '28px',
+    fontWeight: '700',
+    color: '#333',
+    marginBottom: '10px',
+  },
+/*
+loginForm: {
     backgroundColor: '#ffffff',
     padding: '40px',
     borderRadius: '12px',
@@ -1149,12 +1247,8 @@ const Styles = {
     maxWidth: '400px',
     textAlign: 'center',
   },
-  loginTitle: {
-    fontSize: '28px',
-    fontWeight: '700',
-    color: '#333',
-    marginBottom: '10px',
-  },
+
+  
   loginInput: {
     padding: '12px 15px',
     borderRadius: '8px',
@@ -1167,6 +1261,7 @@ const Styles = {
       boxShadow: '0 0 0 3px rgba(0, 123, 255, 0.25)',
     },
   },
+
   loginButton: {
     backgroundColor: '#007bff',
     color: 'white',
@@ -1189,6 +1284,7 @@ const Styles = {
       transform: 'none',
     },
   },
+*/  
   loginSignupText: {
     fontSize: '15px',
     color: '#555',
