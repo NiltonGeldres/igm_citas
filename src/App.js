@@ -1,3 +1,119 @@
+import { Routes, Route, Navigate, useNavigate } from "react-router-dom";
+import { useAuth } from "../src/shared/context/AuthContext";
+import { BaseHeader } from "./shared/components/layout/BaseHeader";
+import { MedicoRouter } from "./apps/medicos-app/routes/MedicoRouter";
+import Login from "../src/shared/components/Login";
+import Signup from "./shared/components/Signup";
+import PacientePage from "./apps/paciente-app/pages/PacientePage";
+
+function App() {
+  const { user, loading, logout } = useAuth();
+  const Authority = user?.rol;
+  const navigate = useNavigate();
+
+  if (loading) return <div className="loading-screen">Cargando MiClinica...</div>;
+
+  const logOut = () => {
+    logout();
+    navigate("/login");
+  };
+
+  const getHomeRedirect = () => {
+    if (!user) return <Navigate to="/login" replace />;
+    return Authority === "Medicos"
+      ? <Navigate to="/med/agenda" replace />
+      : <Navigate to="/paciente/citas" replace />;
+  };
+
+  return (
+    <div
+      className="App"
+      style={{
+        backgroundColor: "#f8f9fa",
+        height: "100dvh",
+        minHeight: "100dvh",
+        width: "100%",
+        maxWidth: "100%",
+        display: "flex",
+        flexDirection: "column",
+        overflow: "hidden",
+        boxSizing: "border-box",
+      }}
+    >
+      <Routes>
+        {/* 1. RUTAS PÚBLICAS: Header fijo arriba + vista desplazable en el cuerpo */}
+        <Route
+          path="/login"
+          element={
+            <div
+              style={{
+                display: "flex",
+                flexDirection: "column",
+                flex: 1,
+                minHeight: 0,
+                width: "100%",
+                overflow: "hidden",
+              }}
+            >
+              <BaseHeader />
+              <Login />
+            </div>
+          }
+        />
+
+        <Route
+          path="/signup"
+          element={
+            <div
+              style={{
+                display: "flex",
+                flexDirection: "column",
+                flex: 1,
+                minHeight: 0,
+                width: "100%",
+                overflow: "hidden",
+              }}
+            >
+              <BaseHeader />
+              <Signup />
+            </div>
+          }
+        />
+
+        {/* 2. REDIRECCIÓN INICIAL: Raíz / */}
+        <Route path="/" element={getHomeRedirect()} />
+
+        {/* 3. MUNDO MÉDICO */}
+        <Route
+          path="/med/*"
+          element={
+            user?.rol === "Medicos"
+              ? <MedicoRouter onLogout={logOut} />
+              : <Navigate to="/login" replace />
+          }
+        />
+
+        {/* 4. MUNDO PACIENTE */}
+        <Route
+          path="/paciente/*"
+          element={
+            user?.rol === "Usuarios"
+              ? <PacientePage onLogout={logOut} />
+              : <Navigate to="/login" replace />
+          }
+        />
+
+        {/* 5. COMODÍN: Cualquier otra ruta vuelve al inicio */}
+        <Route path="*" element={<Navigate to="/" replace />} />
+      </Routes>
+    </div>
+  );
+}
+
+export default App;
+
+
+/*
 import { Routes, Route, Navigate,  useNavigate} from "react-router-dom";
 import {useAuth} from "../src/shared//context/AuthContext"
 import { BaseHeader } from "./shared/components/layout/BaseHeader";
@@ -28,23 +144,9 @@ function App() {
     };
 
   return (
-
-
-    
-    <div 
-        className="App" 
-        style={{ 
-          backgroundColor: "#f8f9fa" ,
-          minHeight: '100dvh',
-          width: '100%',
-          maxWidth: '100%',
-          overflowX: 'clip',
-          boxSizing: 'border-box',
-          backgroundColor: '#f8f9fa',
-        }}
-        >
+    <div className="App" style={{ minHeight: '100vh', backgroundColor: "#f8f9fa" }}>
       <Routes>
-        {/* 1. RUTAS PÚBLICAS: Usamos el BaseHeader básico (sin datos de usuario) */}
+        {// 1. RUTAS PÚBLICAS: Usamos el BaseHeader básico (sin datos de usuario) /}
         <Route path="/login" element={
           <>
             <BaseHeader /> 
@@ -58,20 +160,20 @@ function App() {
             <Signup />
           </>
         } />
-        {/* 2. REDIRECCIÓN INICIAL: Raíz / */}
+        {//* 2. REDIRECCIÓN INICIAL: Raíz / /}
         <Route path="/" element={getHomeRedirect()} />
 
-        {/* 3. MUNDO MÉDICO: El MedicoRouter ya incluye el Layout con el BaseHeader completo */}
+        {// 3. MUNDO MÉDICO: El MedicoRouter ya incluye el Layout con el BaseHeader completo /}
         <Route path="/med/*" element={
           user?.rol === 'Medicos' ? <MedicoRouter onLogout={logOut}/> : <Navigate to="/login" replace />
         } />
 
-         {/* 4. MUNDO PACIENTE */}
+         {//* 4. MUNDO PACIENTE /}
         <Route path="/paciente/*" element={
           user?.rol === 'Usuarios' ? <PacientePage onLogout={logOut}/> : <Navigate to="/login" replace />
         } />
 
-        {/* 5. COMODÍN: Cualquier otra ruta vuelve al inicio */}
+        {//* 5. COMODÍN: Cualquier otra ruta vuelve al inicio /}
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
     </div>
@@ -79,7 +181,7 @@ function App() {
 }
 
 export default App;
- 
+*/ 
 
 
 //        {/* 2. REDIRECCIÓN INICIAL: El "Semáforo" de roles */}
