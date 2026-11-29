@@ -27,24 +27,33 @@ body:has(.fullscreen-process-mode) footer,
 
 /* 💡 Corrección de flujo para el Modo Enfoque: Toma el control total de la pantalla */
 .main-layout-hce.fullscreen-process-mode {
-  position: fixed;
-  top: 65px;
-  left: 0;
-  width: 100vw;
-  height: calc(100vh - 65px); 
   display: flex;
   flex-direction: column;
   justify-content: flex-start;
-}
-
-.fixed-header-wrapper-hce {
-  position: relative; 
+  position: relative;
   top: 0;
   left: 0;
   width: 100%;
-  z-index: 600; 
+  max-width: 100%;
+  min-width: 0;
+  flex: 1 1 auto;
+  min-height: 0;
+  background-color: #f8f9fa;
+  font-family: "Inter", "Roboto", "Helvetica Neue", sans-serif;
+  box-sizing: border-box;
+  overflow: hidden;
+}
+.fixed-header-wrapper-hce {
+  position: relative;
+  top: 0;
+  left: 0;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  z-index: 10;
   background-color: #f8f9fa;
   flex-shrink: 0;
+  box-sizing: border-box;
 }
 
 /* ==========================================================================
@@ -205,14 +214,21 @@ body:has(.fullscreen-process-mode) footer,
    ========================================================================== */
 
 .scrollable-content-container-hce {
-  flex: 1 1 auto;
+flex: 1 1 auto;
   overflow-y: auto;
+  overflow-x: clip;
   min-height: 0;
+  min-width: 0;
   width: 100%;
+  max-width: 100%;
   box-sizing: border-box;
-  padding: 16px 16px 100px 16px;
+  padding: 12px 16px 24px 16px;
 }
-
+@media (max-width: 767px) {
+  .scrollable-content-container-hce {
+    padding: 0 8px 96px 8px;
+  }
+}
 /* ==========================================================================
    BARRA DE ACCIÓN INFERIOR FIJA (CIERRE DE ATENCIÓN)
    ========================================================================== */
@@ -570,20 +586,19 @@ body:has(.fullscreen-process-mode) footer,
 
 .hce-floating-action-button {
   position: fixed;
-  bottom: 90px; /* 💡 Elevado de 24px a 90px para superar la barra de navegación inferior */
-  right: 24px;
-  width: 60px;
-  height: 60px;
-  background-color: #04417a; /* Azul Institucional */
+  bottom: 84px;
+  right: 16px;
+  width: 56px;
+  height: 56px;
+  background-color: #04417a;
   border-radius: 50%;
   border: none;
   display: flex;
   justify-content: center;
   align-items: center;
-  /* Sombra más profunda para que flote claramente sobre el fondo y los inputs */
   box-shadow: 0 4px 20px rgba(4, 65, 122, 0.45), 0 2px 8px rgba(0, 0, 0, 0.15);
   cursor: pointer;
-  z-index: 9999; /* Máxima prioridad sobre cualquier componente o menú */
+  z-index: 900;
   transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
 }
 

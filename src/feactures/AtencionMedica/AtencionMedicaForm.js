@@ -140,7 +140,20 @@ function AtencionMedicaForm() {
   };
 
   return (
-    <div className="main-layout-hce fullscreen-process-mode">
+    <div className="main-layout-hce fullscreen-process-mode"
+      style={{
+flex: 1,
+        minHeight: 0,
+        width: '100%',
+        maxWidth: '100%',
+        padding: isMobile ? '6px 8px 84px' : '10px 16px 24px',
+        backgroundColor: '#f1f5f9',
+        display: 'flex',
+        flexDirection: 'column',
+        gap: isMobile ? '0px' : '12px',
+        boxSizing: 'border-box',
+        }}    
+    >
       
       {/* 1. SECCIÓN FIJA SUPERIOR */}
       <AtencionMedicaHeader 
@@ -153,11 +166,29 @@ function AtencionMedicaForm() {
       />
 
       {/* 2. ÁREA CENTRAL */}
-      <div className="scrollable-content-container-hce" style={{ padding: '16px', backgroundColor: '#f1f5f9' }}>
+      <div className="scrollable-content-container-hce" 
+          style={{ 
+          padding: isMobile ? '0 0 88px 0' : '16px',
+          backgroundColor: '#f1f5f9',
+          flex: 1,
+          minHeight: 0,
+          width: '100%',
+          maxWidth: '100%',
+          display: 'flex',
+          flexDirection: 'column',
+          boxSizing: 'border-box',            
+         }}>
         {patientData.id ? (
           isMobile ? (
             /* ================= VISTA MÓVIL (Pestañas / Tabs) ================= */
-            <div style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
+            <div 
+                style={{ 
+                display: 'flex',
+                flexDirection: 'column',
+                gap: '8px',
+                flex: 1,
+                minHeight: 0,
+                }}>
               {activeTab === 'triaje' && (
                 <div style={cardStyle}>
                   <h3 style={titleStyle}><span style={dotStyle} /> 1. TRIAJE & SIGNOS VITALES</h3>

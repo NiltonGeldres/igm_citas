@@ -1,6 +1,6 @@
 import { Routes, Route, Navigate, useNavigate } from "react-router-dom";
 import { useAuth } from "../src/shared/context/AuthContext";
-import { BaseHeader } from "./shared/components/layout/BaseHeader";
+//import { BaseHeader } from "./shared/components/layout/BaseHeader";
 import { MedicoRouter } from "./apps/medicos-app/routes/MedicoRouter";
 import Login from "../src/shared/components/Login";
 import Signup from "./shared/components/Signup";
@@ -30,13 +30,11 @@ function App() {
       className="App"
       style={{
         backgroundColor: "#f8f9fa",
-        height: "100dvh",
         minHeight: "100dvh",
         width: "100%",
         maxWidth: "100%",
-        display: "flex",
-        flexDirection: "column",
-        overflow: "hidden",
+        minWidth: 0,
+        overflowX: "clip",
         boxSizing: "border-box",
       }}
     >
@@ -51,11 +49,14 @@ function App() {
                 flexDirection: "column",
                 flex: 1,
                 minHeight: 0,
+                minWidth: 0,
                 width: "100%",
-                overflow: "hidden",
+                maxWidth: "100%",
+                overflowY: "auto",
+                overflowX: "clip",
+                boxSizing: "border-box",
               }}
             >
-              <BaseHeader />
               <Login />
             </div>
           }
@@ -70,11 +71,14 @@ function App() {
                 flexDirection: "column",
                 flex: 1,
                 minHeight: 0,
+                minWidth: 0,
                 width: "100%",
-                overflow: "hidden",
+                maxWidth: "100%",
+                overflowY: "auto",
+                overflowX: "clip",
+                boxSizing: "border-box",
               }}
             >
-              <BaseHeader />
               <Signup />
             </div>
           }

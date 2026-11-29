@@ -2,12 +2,11 @@ import  { useState } from 'react';
 import { ShieldCheck } from 'lucide-react';
 import { ResumenClinicoBorradorCard } from './ResumenClinicoBorradorCard';
 import { VisorPdfGCS } from './VisorPdfGCS';
-import { BarraHerramientasFirma } from './BarraHerramientasFirma';
+//import { BarraHerramientasFirma } from './BarraHerramientasFirma';
 import AtencionMedicaService from '../AtencionMedicaService';
 //import { useAuth } from '../context/AuthContext'; // <--- 1. Importar tu AuthContext (ajusta la ruta según corresponda)
 import { solicitarAccesoCarpeta, guardarPDFsEnCarpetaEntrada  } from '../../FirmaDigital/hooks/useFileSystemRefirma';
 import { useAuth } from '../../../shared/context/AuthContext';
-
 
 export function AtencionMedicaFirmaPanelV1({
   sectionsData = {},
@@ -27,10 +26,9 @@ export function AtencionMedicaFirmaPanelV1({
 
   const { dirEntrada, dirSalida, setDirEntrada, setDirSalida } = useAuth();
  // const estaSincronizado = !!(dirEntrada && dirSalida);
-
 //  const sourceDetails = Object.keys(attentionDetails).length > 0 ? attentionDetails : sectionsData;
   const sourceDetails = Object.keys(sectionsData).length > 0 ? sectionsData : sectionsData;
-
+  setVistaDocumento('hc')
   const handleGenerarPdfAccion = async () => {
     let entradaHandle = dirEntrada;
     let salidaHandle = dirSalida;
@@ -354,13 +352,14 @@ const handleGenerarPdfAccion = async () => {
     }
     return docObj.urlLecturaBorrador || docObj.urlLectura || docObj.urlPdf;
   };
-  const TITULOS_DOCUMENTO = {
+
+  /*const TITULOS_DOCUMENTO = {
     hc: 'Atención de Consulta Externa (HC)',
     receta: 'Receta Médica Electrónica',
     ordenes: 'Órdenes de Exámenes / Procedimientos',
     indicaciones: 'Indicaciones Médicas'
   };
-
+*/
   const urlPdfActual = obtenerUrlSegunVista();
 
   // Función requerida por VisorPdfGCS para subir los PDFs firmados desde C:\igm_salud\refirma\salida
@@ -498,15 +497,14 @@ const handleGenerarPdfAccion = async () => {
         </div>
       ) : (
         <div style={{ display: 'flex', width: '100%', borderRadius: '8px', overflow: 'hidden', border: '1px solid #cbd5e1' }}>
-          <BarraHerramientasFirma
+     {/*    <BarraHerramientasFirma
             vistaDocumento={vistaDocumento}
             setVistaDocumento={setVistaDocumento}
           />
- 
-
+      */}
           <VisorPdfGCS
             urlPdfFirmado={urlPdfActual}
-            titulo={TITULOS_DOCUMENTO[vistaDocumento]}
+           // titulo={TITULOS_DOCUMENTO[vistaDocumento]}
             estadoFirma={estadoFirma}
             atencionData={sourceDetails}
             documentosPdf={documentosPdf}

@@ -88,7 +88,7 @@ function AtencionMedicaTriajePanel({
       <div style={Styles.medicalSection}>
         <div style={{
           textAlign: 'center',
-          padding: '16px 8px',
+          padding: '0px 0px',
           backgroundColor: '#f8fafc',
           border: '1px dashed #cbd5e1',
           borderRadius: '6px'
