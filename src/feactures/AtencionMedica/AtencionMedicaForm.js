@@ -19,7 +19,6 @@ import { useAtencionContext } from '../../apps/medicos-app/context/AtencionProvi
 import AtencionMedicaHeader from './components/AtencionMedicaHeader';
 import './styles/medico-app-hce.css';
 
-// Secuencia de pestañas para navegación paso a paso
 const TABS_ORDER = [
   'triaje',
   'diseaseAndExam',
@@ -29,35 +28,37 @@ const TABS_ORDER = [
   'discharge',
   'signature'
 ];
+
 const cardStylePCFixed = {
   backgroundColor: '#ffffff',
   border: '1px solid #e2e8f0',
   borderRadius: '12px',
   padding: '16px',
-  boxShadow: '0 1px 3px rgba(0,0,0,0.04)',
+  boxShadow: 'none',
   display: 'flex',
   flexDirection: 'column',
-  height: '350px' // Altura fija uniforme para las 6 tarjetas en PC
+  height: '350px'
 };
 
 const cardHeaderStyle = {
   display: 'flex',
   justifyContent: 'space-between',
   alignItems: 'center',
-  marginBottom: '8px'
+  marginBottom: '10px',
+  paddingBottom: '8px',
+  borderBottom: '1px solid #f1f5f9'
 };
 
 const pkiBadgeStyle = {
   backgroundColor: '#f0fdf4',
   color: '#166534',
-  fontSize: '11px',
+  fontSize: '12px',
   fontWeight: '600',
-  padding: '2px 8px',
+  padding: '3px 10px',
   borderRadius: '12px',
   border: '1px solid #bbf7d0'
 };
 
-// Hook auxiliar para detectar si la pantalla es móvil (< 768px)
 function useIsMobile() {
   const [isMobile, setIsMobile] = useState(
     typeof window !== 'undefined' ? window.innerWidth < 768 : false
@@ -99,17 +100,15 @@ function AtencionMedicaForm() {
     handleFinalizarFlujoYRegresar,
     showModalMessage,
     refrescarEstadoFirma,
-    contextoUsuario ,
-   idUsuarioPaciente,
-   
-  isHistoriaClinicaOpen,
-  setIsHistoriaClinicaOpen,
-  historiaClinicaData,
-  alertasMedicas,
-  handleOpenHistoriaClinica,
-  handleCopiarAnamnesis,
-  handleCopiarReceta,
-
+    contextoUsuario,
+    idUsuarioPaciente,
+    isHistoriaClinicaOpen,
+    setIsHistoriaClinicaOpen,
+    historiaClinicaData,
+    alertasMedicas,
+    handleOpenHistoriaClinica,
+    handleCopiarAnamnesis,
+    handleCopiarReceta,
   } = useAtencionContext();
   const isMobile = useIsMobile();
 
@@ -126,7 +125,6 @@ function AtencionMedicaForm() {
     setIsAgendaOpen(false);
   };
 
-  // Funciones de navegación para móvil
   const currentIndex = TABS_ORDER.indexOf(activeTab);
   const handlePrevTab = () => {
     if (currentIndex > 0) {
@@ -140,23 +138,25 @@ function AtencionMedicaForm() {
   };
 
   return (
-    <div className="main-layout-hce fullscreen-process-mode"
-        style={{
+    <div
+      className="main-layout-hce fullscreen-process-mode"
+      style={{
         flex: 1,
         minHeight: 0,
         width: '100%',
         maxWidth: '100%',
-        padding: isMobile ? '6px 8px 84px' : '10px 16px 24px',
-        backgroundColor: '#f1f5f9',
+        padding: isMobile ? '6px 8px 88px' : '10px 16px 24px',
+        backgroundColor: '#f8fafc',
         display: 'flex',
         flexDirection: 'column',
-        gap: isMobile ? '0px' : '12px',
+        gap: isMobile ? '6px' : '12px',
         boxSizing: 'border-box',
-        }}    
+        fontSize: isMobile ? '14px' : '14px',
+        lineHeight: '1.4',
+      }}
     >
-      
       {/* 1. SECCIÓN FIJA SUPERIOR */}
-      <AtencionMedicaHeader 
+      <AtencionMedicaHeader
         patientData={patientData}
         estadoGuardado={estadoGuardado}
         onOpenAgenda={() => setIsAgendaOpen(true)}
@@ -166,45 +166,48 @@ function AtencionMedicaForm() {
       />
 
       {/* 2. ÁREA CENTRAL */}
-      <div className="scrollable-content-container-hce" 
-          style={{ 
-          padding: isMobile ? '0 0 88px 0' : '16px',
-          backgroundColor: '#f1f5f9',
+      <div
+        className="scrollable-content-container-hce"
+        style={{
+          padding: isMobile ? '4px 0 92px 0' : '16px',
+          backgroundColor: '#f8fafc',
           flex: 1,
           minHeight: 0,
           width: '100%',
           maxWidth: '100%',
           display: 'flex',
           flexDirection: 'column',
-          boxSizing: 'border-box',            
-         }}>
+          boxSizing: 'border-box',
+        }}
+      >
         {patientData.id ? (
           isMobile ? (
             /* ================= VISTA MÓVIL (Pestañas / Tabs) ================= */
-            <div 
-                style={{ 
+            <div
+              style={{
                 display: 'flex',
                 flexDirection: 'column',
-                gap: '8px',
+                gap: '10px',
                 flex: 1,
                 minHeight: 0,
-                }}>
+              }}
+            >
               {activeTab === 'triaje' && (
                 <div style={cardStyle}>
                   <h3 style={titleStyle}><span style={dotStyle} /> 1. TRIAJE & SIGNOS VITALES</h3>
                   {cargandoTriaje ? (
-                    <div style={{ display: 'flex', justifyContent: 'center', alignItems: 'center', padding: '20px', color: '#64748b' }}>
+                    <div style={{ display: 'flex', justifyContent: 'center', alignItems: 'center', padding: '20px', color: '#64748b', fontSize: '13px' }}>
                       <RefreshCw size={16} className="spinner-sync" style={{ marginRight: '8px' }} />
                       <span>Cargando Signos Vitales...</span>
                     </div>
                   ) : (
-                    <AtencionMedicaTriajePanel 
+                    <AtencionMedicaTriajePanel
                       key={`triaje-${patientData.id}-${patientData.idCita || 'nuevo'}`}
                       content={sectionsData.PanelTriaje || []}
                       onContentChange={handleTriajeChange}
                       onModalMessage={showModalMessage}
-                      idPacienteSeleccionado={patientData.id} 
-                    /> 
+                      idPacienteSeleccionado={patientData.id}
+                    />
                   )}
                 </div>
               )}
@@ -277,7 +280,7 @@ function AtencionMedicaForm() {
                     content={sectionsData.PanelAlta}
                     onContentChange={(newList) => handleSectionContentChange('PanelAlta', newList)}
                     onModalMessage={showModalMessage}
-                    idUsuarioPaciente={idUsuarioPaciente}                    
+                    idUsuarioPaciente={idUsuarioPaciente}
                   />
                 </div>
               )}
@@ -296,9 +299,8 @@ function AtencionMedicaForm() {
                     documentosPdf={documentosPdf}
                     guardarAtencionBorrador={guardarAtencionBorrador}
                     refrescarEstadoFirma={refrescarEstadoFirma}
-                  /> 
+                  />
                 </div>
-               
               )}
 
               <AtencionMedicaHistoriaClinicaDrawer
@@ -311,19 +313,28 @@ function AtencionMedicaForm() {
                 onCopiarReceta={handleCopiarReceta}
               />
 
-
               {/* BARRA INFERIOR DE NAVEGACIÓN EN MÓVIL */}
-              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginTop: '8px' }}>
+              <div
+                style={{
+                  display: 'flex',
+                  justifyContent: 'space-between',
+                  alignItems: 'center',
+                  marginTop: '6px',
+                  padding: '6px 4px',
+                  borderTop: '1px solid #e2e8f0',
+                }}
+              >
                 <button
                   type="button"
                   onClick={handlePrevTab}
                   disabled={currentIndex === 0}
                   style={{
-                    display: 'flex',
+                    display: 'inline-flex',
                     alignItems: 'center',
                     gap: '6px',
-                    padding: '8px 16px',
-                    borderRadius: '6px',
+                    minHeight: '38px',
+                    padding: '8px 14px',
+                    borderRadius: '8px',
                     border: '1px solid #cbd5e1',
                     backgroundColor: currentIndex === 0 ? '#f8fafc' : '#ffffff',
                     color: currentIndex === 0 ? '#94a3b8' : '#334155',
@@ -335,7 +346,7 @@ function AtencionMedicaForm() {
                   <ArrowLeft size={16} /> Anterior
                 </button>
 
-                <span style={{ fontSize: '12px', fontWeight: '600', color: '#64748b' }}>
+                <span style={{ fontSize: '13px', fontWeight: '600', color: '#475569' }}>
                   Paso {currentIndex + 1} de {TABS_ORDER.length}
                 </span>
 
@@ -344,11 +355,12 @@ function AtencionMedicaForm() {
                   onClick={handleNextTab}
                   disabled={currentIndex === TABS_ORDER.length - 1}
                   style={{
-                    display: 'flex',
+                    display: 'inline-flex',
                     alignItems: 'center',
                     gap: '6px',
-                    padding: '8px 16px',
-                    borderRadius: '6px',
+                    minHeight: '38px',
+                    padding: '8px 14px',
+                    borderRadius: '8px',
                     border: 'none',
                     backgroundColor: currentIndex === TABS_ORDER.length - 1 ? '#e2e8f0' : '#0284c7',
                     color: currentIndex === TABS_ORDER.length - 1 ? '#94a3b8' : '#ffffff',
@@ -362,38 +374,35 @@ function AtencionMedicaForm() {
               </div>
             </div>
           ) : (
-            /* ================= VISTA ESCRITORIO / PC (Grid Simétrico de 3 Columnas x 2 Filas + Firma) ================= */
+            /* ================= VISTA ESCRITORIO / PC ================= */
             <div style={{
               display: 'grid',
               gridTemplateColumns: 'repeat(3, 1fr)',
               gap: '16px',
               alignItems: 'stretch'
             }}>
-
-              {/* 1. TRIAJE & SIGNOS VITALES */}
               <div style={cardStylePCFixed}>
                 <div style={cardHeaderStyle}>
                   <h3 style={titleStyle}><span style={dotStyle} /> 1. TRIAJE & SIGNOS VITALES</h3>
                 </div>
                 <div style={{ flex: 1, overflowY: 'auto' }}>
                   {cargandoTriaje ? (
-                    <div style={{ display: 'flex', justifyContent: 'center', alignItems: 'center', padding: '20px', color: '#64748b' }}>
+                    <div style={{ display: 'flex', justifyContent: 'center', alignItems: 'center', padding: '20px', color: '#64748b', fontSize: '13px' }}>
                       <RefreshCw size={16} className="spinner-sync" style={{ marginRight: '8px' }} />
                       <span>Cargando Signos Vitales...</span>
                     </div>
                   ) : (
-                    <AtencionMedicaTriajePanel 
+                    <AtencionMedicaTriajePanel
                       key={`triaje-${patientData.id}-${patientData.idCita || 'nuevo'}`}
                       content={sectionsData.PanelTriaje || []}
                       onContentChange={handleTriajeChange}
                       onModalMessage={showModalMessage}
-                      idPacienteSeleccionado={patientData.id} 
-                    /> 
+                      idPacienteSeleccionado={patientData.id}
+                    />
                   )}
                 </div>
               </div>
 
-              {/* 2. ANAMNESIS / EXAMEN FÍSICO */}
               <div style={cardStylePCFixed}>
                 <div style={cardHeaderStyle}>
                   <h3 style={titleStyle}><span style={dotStyle} /> 2. ANAMNESIS / EXAMEN FÍSICO</h3>
@@ -417,7 +426,6 @@ function AtencionMedicaForm() {
                 </div>
               </div>
 
-              {/* 3. DIAGNÓSTICOS (CIE-10) */}
               <div style={cardStylePCFixed}>
                 <div style={cardHeaderStyle}>
                   <h3 style={titleStyle}><span style={dotStyle} /> 3. DIAGNÓSTICOS (CIE-10)</h3>
@@ -431,7 +439,6 @@ function AtencionMedicaForm() {
                 </div>
               </div>
 
-              {/* 4. ÓRDENES MÉDICAS / PLAN DE TRABAJO */}
               <div style={cardStylePCFixed}>
                 <div style={cardHeaderStyle}>
                   <h3 style={titleStyle}><span style={dotStyle} /> 4. ÓRDENES MÉDICAS / PLAN DE TRABAJO</h3>
@@ -446,7 +453,6 @@ function AtencionMedicaForm() {
                 </div>
               </div>
 
-              {/* 5. RECETA MÉDICA */}
               <div style={cardStylePCFixed}>
                 <div style={cardHeaderStyle}>
                   <h3 style={titleStyle}><span style={dotStyle} /> 5. RECETA MÉDICA</h3>
@@ -461,7 +467,6 @@ function AtencionMedicaForm() {
                 </div>
               </div>
 
-              {/* 6. ALTA Y DESTINO */}
               <div style={cardStylePCFixed}>
                 <div style={cardHeaderStyle}>
                   <h3 style={titleStyle}><span style={dotStyle} /> 6. ALTA Y DESTINO</h3>
@@ -481,7 +486,6 @@ function AtencionMedicaForm() {
                 </div>
               </div>
 
-              {/* 7. CIERRE Y FIRMA DIGITAL (ANCHO COMPLETO INFERIOR) */}
               <div style={{ gridColumn: '1 / -1', ...cardStyle, display: 'flex', flexDirection: 'column', gap: '12px' }}>
                 <div style={cardHeaderStyle}>
                   <h3 style={titleStyle}><span style={dotStyle} /> 7. CIERRE Y FIRMA DIGITAL</h3>
@@ -498,19 +502,18 @@ function AtencionMedicaForm() {
                   documentosPdf={documentosPdf}
                   guardarAtencionBorrador={guardarAtencionBorrador}
                   refrescarEstadoFirma={refrescarEstadoFirma}
-                /> 
+                />
               </div>
 
-            <AtencionMedicaHistoriaClinicaDrawer
-              isOpen={isHistoriaClinicaOpen}
-              onClose={() => setIsHistoriaClinicaOpen(false)}
-              patientData={patientData}
-              historiaClinicaData={historiaClinicaData}
-              alertasMedicas={alertasMedicas}
-              onCopiarAnamnesis={handleCopiarAnamnesis}
-              onCopiarReceta={handleCopiarReceta}
-            />
-
+              <AtencionMedicaHistoriaClinicaDrawer
+                isOpen={isHistoriaClinicaOpen}
+                onClose={() => setIsHistoriaClinicaOpen(false)}
+                patientData={patientData}
+                historiaClinicaData={historiaClinicaData}
+                alertasMedicas={alertasMedicas}
+                onCopiarAnamnesis={handleCopiarAnamnesis}
+                onCopiarReceta={handleCopiarReceta}
+              />
             </div>
           )
         ) : (
@@ -527,13 +530,12 @@ function AtencionMedicaForm() {
                 gap: '8px',
                 backgroundColor: '#0066FF',
                 color: '#FFFFFF',
-                fontSize: '13.5px',
+                fontSize: '14px',
                 fontWeight: '600',
-                padding: '9px 18px',
+                padding: '10px 18px',
                 borderRadius: '8px',
                 border: 'none',
                 cursor: 'pointer',
-                boxShadow: '0 2px 6px rgba(0, 102, 255, 0.2)'
               }}
             >
               <Calendar size={16} />
@@ -544,11 +546,9 @@ function AtencionMedicaForm() {
         )}
       </div>
 
-
       {/* 3. BOTÓN GUARDAR FLOTANTE */}
       {patientData?.idPaciente && (estadoFirma === "BORRADOR" || !estadoFirma) && (
-        
-        <button 
+        <button
           type="button"
           onClick={guardarAtencionBorrador}
           className="hce-floating-action-button"
@@ -558,8 +558,7 @@ function AtencionMedicaForm() {
           <Save size={28} color="#ffffff" strokeWidth={2} />
           <span className="fab-tooltip">{"Guardar atencion borrador" || "Guardar nueva atencion"}</span>
         </button>
-      )}      
-
+      )}
 
       {/* 4. MODAL FLOTANTE DE CITAS */}
       {isAgendaOpen && (
@@ -586,13 +585,13 @@ function AtencionMedicaForm() {
             }}>
               <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
                 <Calendar size={18} color="#0066FF" />
-                <h3 style={{ margin: 0, fontSize: '15.5px', fontWeight: '700', color: '#0F172A' }}>
+                <h3 style={{ margin: 0, fontSize: '16px', fontWeight: '700', color: '#0F172A' }}>
                   Lista de Citas Médicas
                 </h3>
               </div>
               {patientData.id && (
-                <button 
-                  type="button" 
+                <button
+                  type="button"
                   onClick={() => setIsAgendaOpen(false)}
                   style={{ background: 'transparent', border: 'none', color: '#64748B', cursor: 'pointer', padding: '4px' }}
                   aria-label="Cerrar Citas"
@@ -636,10 +635,10 @@ function AtencionMedicaForm() {
       `}</style>
 
       <MessageModal message={modalMessage} onClose={closeModal} />
-      <ModalExitoFirma 
-        isOpen={mostrarModalExito} 
-        documentos={datosGuardadosExito?.documentos} 
-        onCerrar={handleFinalizarFlujoYRegresar} 
+      <ModalExitoFirma
+        isOpen={mostrarModalExito}
+        documentos={datosGuardadosExito?.documentos}
+        onCerrar={handleFinalizarFlujoYRegresar}
       />
     </div>
   );
@@ -648,16 +647,16 @@ function AtencionMedicaForm() {
 const cardStyle = {
   backgroundColor: '#ffffff',
   border: '1px solid #e2e8f0',
-  borderRadius: '8px',
-  padding: '16px',
-  boxShadow: '0 1px 3px rgba(0,0,0,0.05)',
+  borderRadius: '12px',
+  padding: '14px',
+  boxShadow: 'none',
   display: 'flex',
   flexDirection: 'column',
   gap: '12px'
 };
 
 const titleStyle = {
-  fontSize: '13px',
+  fontSize: '13.5px',
   fontWeight: '700',
   color: '#0f172a',
   margin: '0 0 4px 0',
@@ -676,23 +675,3 @@ const dotStyle = {
 };
 
 export default AtencionMedicaForm;
-
-//      {/* 3. BOTÓN GUARDAR FLOTANTE */}
-//      {patientData?.idPaciente && (estadoFirma === "BORRADOR" || !estadoFirma) && (        
-//      { patientData.id  && estadoFirma === "BORRADOR"  && (
-//      {patientData.estadoFirma === "BORRADOR" && patientData.id && (
-//       {patientData.estadoFirma !== "PENDIENTE_FIRMA" && ((patientData.estadoFirma === "BORRADOR" && patientData.id)) && (
-//          <span className="fab-tooltip">Finalizar Atención</span>
-
-/*        <button 
-          type="button"
-          onClick={guardarAtencionBorrador}
-          className="hce-floating-action-button"
-          title="Finalizar y Guardar Atención"
-          aria-label="Finalizar y Guardar Atención"
-        >
-          <Save size={28} color="#ffffff" strokeWidth={2} />
-          <span className="fab-tooltip">{estadoFirma}</span>
-        </button>
-      )}
-*/

@@ -7,6 +7,28 @@ import { v4 as uuidv4 } from 'uuid';
 import { Pencil, Trash2, Layers, CheckSquare, Square, Search, X } from 'lucide-react'; 
 import { AtencionMedicaMedicamentoService } from './AtencionMedicaMedicamentoService';
 
+const chipPosologiaStyle = {
+  display: 'inline-flex',
+  alignItems: 'center',
+  gap: '4px',
+  fontSize: '12px',
+  backgroundColor: '#f8fafc',
+  border: '1px solid #e2e8f0',
+  borderRadius: '6px',
+  padding: '2px 7px',
+  lineHeight: '1.35',
+};
+
+const subtituloNegritaStyle = {
+  color: '#0f172a',
+  fontWeight: '700',
+};
+
+const datoGrisStyle = {
+  color: '#475569',
+  fontWeight: '500',
+};
+
 function AtencionMedicaMedicamentoPanel({ 
   content = [], 
   onContentChange, 
@@ -458,23 +480,35 @@ function AtencionMedicaMedicamentoPanel({
                   <div style={{ display: 'flex', alignItems: 'center', gap: '4px', flexWrap: 'wrap' }}>
                     
                     {/* Badges Posológicos */}
-                    <span style={{ fontSize: '10px', backgroundColor: '#f0fdf4', color: '#16a34a', padding: '1px 5px', borderRadius: '4px', border: '1px solid #bbf7d0', fontWeight: '500', textTransform: 'capitalize' }}>
-                      Vía: {item.via || 'N/A'}
-                    </span>
-                    <span style={{ fontSize: '10px', backgroundColor: '#eff6ff', color: '#2563eb', padding: '1px 5px', borderRadius: '4px', border: '1px solid #bfdbfe', fontWeight: '500' }}>
-                      Dosis: {item.dosis || 'N/A'}
-                    </span>
-                    <span style={{ fontSize: '10px', backgroundColor: '#fff7ed', color: '#ea580c', padding: '1px 5px', borderRadius: '4px', border: '1px solid #ffedd5', fontWeight: '500' }}>
-                      Frecuencia: {item.frecuenciaEtiqueta || (item.frecuencia ? `Cada ${Math.round(24 / item.frecuencia)} hrs` : 'N/A')}
+                    <span style={chipPosologiaStyle}>
+                      <span style={subtituloNegritaStyle}>Vía:</span>
+                      <span style={{ ...datoGrisStyle, textTransform: 'capitalize' }}>
+                        {item.via || 'N/A'}
+                      </span>
                     </span>
 
-                    <span style={{ fontSize: '10px', backgroundColor: '#f3e8ff', color: '#9333ea', padding: '1px 5px', borderRadius: '4px', border: '1px solid #e9d5ff', fontWeight: '500' }}>
-                      Durante: {item.periodo || '0'} días
-                    </span>
-                    <span style={{ fontSize: '10px', backgroundColor: '#f1f5f9', color: '#475569', padding: '1px 5px', borderRadius: '4px', border: '1px solid #e2e8f0', fontWeight: '600' }}>
-                      Total: {item.cantidad || 0} und.
+                    <span style={chipPosologiaStyle}>
+                      <span style={subtituloNegritaStyle}>Dosis:</span>
+                      <span style={datoGrisStyle}>{item.dosis || 'N/A'}</span>
                     </span>
 
+                    <span style={chipPosologiaStyle}>
+                      <span style={subtituloNegritaStyle}>Frecuencia:</span>
+                      <span style={datoGrisStyle}>
+                        {item.frecuenciaEtiqueta || (item.frecuencia ? `Cada ${Math.round(24 / item.frecuencia)} hrs` : 'N/A')}
+                      </span>
+                    </span>
+
+                    <span style={chipPosologiaStyle}>
+                      <span style={subtituloNegritaStyle}>Durante:</span>
+                      <span style={datoGrisStyle}>{item.periodo || '0'} días</span>
+                    </span>
+
+                    <span style={chipPosologiaStyle}>
+                      <span style={subtituloNegritaStyle}>Total:</span>
+                      <span style={datoGrisStyle}>{item.cantidad || 0} und.</span>
+                    </span>
+                    
                     {/* Botón Vinculador de Diagnóstico */}
                     <div style={{ position: 'relative' }} ref={dropdownAbiertoId === item.id ? dropdownRef : null}>
                       <button
@@ -610,3 +644,25 @@ export default AtencionMedicaMedicamentoPanel;
 //                    <span style={{ fontSize: '10px', backgroundColor: '#fff7ed', color: '#ea580c', padding: '1px 5px', borderRadius: '4px', border: '1px solid #ffedd5', fontWeight: '500' }}>
 //                      Cada: {item.frecuencia ? `Cada ${Math.round(24 / item.frecuencia)} hrs` : 'N/A'} ({item.frecuencia || 0} v/d)
 //                    </span>
+
+
+/**
+ * 
+                     <span style={{ fontSize: '10px', backgroundColor: '#f0fdf4', color: '#16a34a', padding: '1px 5px', borderRadius: '4px', border: '1px solid #bbf7d0', fontWeight: '500', textTransform: 'capitalize' }}>
+                      Vía: {item.via || 'N/A'}
+                    </span>
+                    <span style={{ fontSize: '10px', backgroundColor: '#eff6ff', color: '#2563eb', padding: '1px 5px', borderRadius: '4px', border: '1px solid #bfdbfe', fontWeight: '500' }}>
+                      Dosis: {item.dosis || 'N/A'}
+                    </span>
+                    <span style={{ fontSize: '10px', backgroundColor: '#fff7ed', color: '#ea580c', padding: '1px 5px', borderRadius: '4px', border: '1px solid #ffedd5', fontWeight: '500' }}>
+                      Frecuencia: {item.frecuenciaEtiqueta || (item.frecuencia ? `Cada ${Math.round(24 / item.frecuencia)} hrs` : 'N/A')}
+                    </span>
+
+                    <span style={{ fontSize: '10px', backgroundColor: '#f3e8ff', color: '#9333ea', padding: '1px 5px', borderRadius: '4px', border: '1px solid #e9d5ff', fontWeight: '500' }}>
+                      Durante: {item.periodo || '0'} días
+                    </span>
+                    <span style={{ fontSize: '10px', backgroundColor: '#f1f5f9', color: '#475569', padding: '1px 5px', borderRadius: '4px', border: '1px solid #e2e8f0', fontWeight: '600' }}>
+                      Total: {item.cantidad || 0} und.
+                    </span>
+
+ */
