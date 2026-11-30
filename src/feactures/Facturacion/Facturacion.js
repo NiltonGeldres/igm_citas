@@ -13,7 +13,7 @@ const Facturacion = () => {
           <CreditCard size={24} />
         </div>
         <div className="texto-pago">
-          <h4 className="titulo-pago">Verificación de Pagos</h4>
+          <h4 className="titulo-pago">Gestion de Pagos</h4>
           <p className="subtitulo-pago">Confirma transferencias y gestiona citas separadas</p>
         </div>
         <div className="d-flex justify-content-between align-items-center">

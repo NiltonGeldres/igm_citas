@@ -89,6 +89,56 @@ function AtencionMedicaHeader({
         boxSizing: 'border-box',
       }}
     >
+
+      {/* Cabecera del Atencion */}
+      <div style={{
+                   display: 'flex',
+                   alignItems: 'center',
+                    gap: '8px',
+                    minWidth: 0,
+                    flex: 1,
+                    minHeight:  '60px',
+                    paddingTop:  '8px',
+                    paddingBottom:  '8px',                    
+                  }}
+       >
+                <button  style={{
+                            display: 'flex',
+                            alignItems: 'center',
+                            justifyContent: 'center',
+                            width: isMobile ? '34px' : '40px',
+                            height: isMobile ? '34px' : '40px',
+                            borderRadius: '50%',
+                            backgroundColor: isMobile ? 'rgba(2, 132, 199, 0.12)' : '#eff6ff',
+                            border: isMobile ? '1px solid rgba(2, 132, 199, 0.25)' : '1px solid #bfdbfe',
+                            cursor: 'pointer',
+                            flexShrink: 0,
+                            padding: 0,
+                          }}
+                    type="button"
+                    onClick={onOpenAgenda}
+                    title="Cambiar paciente de la lista"
+                >
+                <User size={isMobile ? 17 : 20} color="#0284c7" strokeWidth={2.2} />
+                </button>
+                <h2  style={{
+                          margin: 0,
+                          fontSize: isMobile ? '14px' : '15px',
+                          color: '#0f172a',
+                          fontWeight: '700',
+                          lineHeight: '1.2',
+                          whiteSpace: 'nowrap',
+                          overflow: 'hidden',
+                          textOverflow: 'ellipsis',
+                          minWidth: 0,
+                    }}
+                  >
+                    {formatCapitalize('Gestion de Atenciones')}
+                  </h2>
+
+      </div>
+
+      {/* Cuerpo del Atencion */}
       <div
         style={{
           backgroundColor: isMobile ? '#eff6ff' : '#ffffff',
@@ -123,6 +173,8 @@ function AtencionMedicaHeader({
                 minWidth: 0,
               }}
             >
+
+
               {/* Primera línea: Ícono del paciente + Nombre + Nube + Botón HC */}
               <div
                 style={{
@@ -143,6 +195,7 @@ function AtencionMedicaHeader({
                     flex: 1,
                   }}
                 >
+{/*                  
                   <button
                     type="button"
                     onClick={onOpenAgenda}
@@ -163,6 +216,7 @@ function AtencionMedicaHeader({
                   >
                     <User size={isMobile ? 17 : 20} color="#0284c7" strokeWidth={2.2} />
                   </button>
+          */}                  
 
                   <h2
                     style={{
@@ -203,6 +257,7 @@ function AtencionMedicaHeader({
                 </div>
 
                 {/* Botón HC */}
+
                 <button
                   type="button"
                   onClick={onOpenHistoriaClinica}
@@ -227,6 +282,7 @@ function AtencionMedicaHeader({
                   <FileText size={13} />
                   <span>{isMobile ? 'HC' : 'Historia Clínica'}</span>
                 </button>
+               
               </div>
 
               {/* Segunda sección: Datos de lado a lado (dato arriba / subtítulo en negrita y gris abajo) */}

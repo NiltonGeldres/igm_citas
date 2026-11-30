@@ -107,7 +107,6 @@ const Especialidad = ({ valueEspecialidad, textEspecialidad , setTiempoPromedioA
   return (
     <>
       <Form.Select   
-        style={{width: "400px"}} 
         aria-label="Default select example" 
         id="especialidad-select" // ID para asociar con FormLabel si se usa
         placeholder="Selecciona una Especialidad" // Texto por defecto
@@ -119,15 +118,16 @@ const Especialidad = ({ valueEspecialidad, textEspecialidad , setTiempoPromedioA
         shadow="sm" // Sombra sutil
         _focus={{ borderColor: 'blue.500', boxShadow: '0 0 0 1px var(--chakra-colors-blue-500)' }} // Estilo al enfocar
       >
-                        <option key={''} value={''}> 
-                            {'Especialidad'}
-                        </option>        
+            <option key={''} value={''}> 
+                      {'Especialidad'}
+            </option>        
         {posts.map(post => (
           <option key={post.idEspecialidad} value={post.idEspecialidad}>
             {post.descripcionEspecialidad}
           </option>
         ))}
       </Form.Select>
+
       {posts.length === 0 && !loading && (
         <Text mt={2} color="red.500" fontSize="sm">No hay especialidades disponibles.</Text>
       )}

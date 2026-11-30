@@ -355,21 +355,19 @@ export default function ProgramacionHorario() {
                 <div className="container-xl">
                     <div className="d-flex flex-column flex-md-row justify-content-between align-items-start align-items-md-center mb-5 gap-3">
                         <div>
-                            <h1 className="h2 fw-extrabold text-slate-900 mb-1 d-flex align-items-center">
+                            <h1 className="h5 fw-extrabold text-slate-900 mb-1 d-flex align-items-center">
                                 <Icono nombre="CalendarCheck" className="text-primary me-3" size={36} />
-                                Gestión de Horarios Médicos
+                                Gestion de Horarios 
                             </h1>
                             <p className="text-secondary small fw-medium mb-0">Configuración mensual y programación en lote por servicio.</p>
                         </div>
-
-                        <div className='mb-1' style={{width:400}}>
+                    </div>
+                   <div className="mb-3 w-100" style={{ maxWidth: '400px', minWidth: 0 }}>
                             <Especialidad
                                 valueEspecialidad={(val) => handleEspecialidadChange(val, null)}
                                 textEspecialidad={(txt) => setDescripcionEspecialidad(txt)}                                
                                 tiempoPromedioAtencion={(tiempo) => setTiempoPromedioAtencion(tiempo)}/>
-                        </div>           
-                
-                    </div>
+                   </div>           
     
                     {!listoParaProgramar ? (
                         <div className="text-center p-5 bg-white rounded-4 shadow-sm">

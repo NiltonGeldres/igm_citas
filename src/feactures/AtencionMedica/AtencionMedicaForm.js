@@ -141,8 +141,8 @@ function AtencionMedicaForm() {
 
   return (
     <div className="main-layout-hce fullscreen-process-mode"
-      style={{
-flex: 1,
+        style={{
+        flex: 1,
         minHeight: 0,
         width: '100%',
         maxWidth: '100%',

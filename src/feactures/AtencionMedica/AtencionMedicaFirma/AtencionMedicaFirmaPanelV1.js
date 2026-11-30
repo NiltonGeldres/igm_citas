@@ -28,7 +28,6 @@ export function AtencionMedicaFirmaPanelV1({
  // const estaSincronizado = !!(dirEntrada && dirSalida);
 //  const sourceDetails = Object.keys(attentionDetails).length > 0 ? attentionDetails : sectionsData;
   const sourceDetails = Object.keys(sectionsData).length > 0 ? sectionsData : sectionsData;
-  setVistaDocumento('hc')
   const handleGenerarPdfAccion = async () => {
     let entradaHandle = dirEntrada;
     let salidaHandle = dirSalida;
@@ -503,8 +502,9 @@ const handleGenerarPdfAccion = async () => {
           />
       */}
           <VisorPdfGCS
+            vistaDocumento={vistaDocumento}
+            setVistaDocumento={setVistaDocumento}
             urlPdfFirmado={urlPdfActual}
-           // titulo={TITULOS_DOCUMENTO[vistaDocumento]}
             estadoFirma={estadoFirma}
             atencionData={sourceDetails}
             documentosPdf={documentosPdf}
