@@ -2,6 +2,16 @@
    ESTRUCTURA GENERAL Y MODO ENFOQUE (ELIMINACIÓN DE FOOTER GLOBAL)
    ========================================================================== */
 
+:root {
+  --hce-font-sans: "Inter", "Roboto", "Helvetica Neue", sans-serif;
+  --hce-fs-body: 15px;     /* Texto clínico principal (anamnesis, notas, ítems) */
+  --hce-fs-label: 13px;    /* Etiquetas de campo y títulos de bloque */
+  --hce-fs-meta: 12px;     /* Chips, contadores, ayudas y botones compactos */
+  --hce-lh-body: 1.45;
+  --hce-lh-ui: 1.35;
+}
+
+
 /* 💡 Selector de alta prioridad para fulminar el menú basal de la app en este modo */
 body:has(.fullscreen-process-mode) .medico-footer-nav,
 body:has(.fullscreen-process-mode) footer,
