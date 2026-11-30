@@ -1,21 +1,20 @@
 import React, { useState, useRef, useEffect, useMemo, useCallback } from 'react';
 import Styles from '../../../Styles';
-import AutoCompleteInput from '../common/AutoCompleteInput'; 
+import AutoCompleteInput from '../common/AutoCompleteInput';
 import { AtencionMedicaTriajeService } from './AtencionMedicaTriajeService';
 import { v4 as uuidv4 } from 'uuid';
 import { Trash2, UserX, Search, X } from 'lucide-react';
 
-function AtencionMedicaTriajePanel({ 
-  content = [], 
-  onContentChange, 
-  onModalMessage, 
-  idPacienteSeleccionado 
+function AtencionMedicaTriajePanel({
+  content = [],
+  onContentChange,
+  onModalMessage,
+  idPacienteSeleccionado
 }) {
   const title = "Signos Vitales y Biometría";
   const [isSearchExpanded, setIsSearchExpanded] = useState(false);
   const searchRef = useRef(null);
 
-  // Auto-cierre de la barra de búsqueda al hacer clic por fuera
   useEffect(() => {
     function handleClickOutside(event) {
       if (searchRef.current && !searchRef.current.contains(event.target)) {
@@ -26,7 +25,6 @@ function AtencionMedicaTriajePanel({
     return () => document.removeEventListener("mousedown", handleClickOutside);
   }, []);
 
-  // 1. Memorizar contenido y ordenamiento secuencial
   const listaContenido = useMemo(() => {
     return Array.isArray(content) ? content : [];
   }, [content]);
@@ -35,14 +33,10 @@ function AtencionMedicaTriajePanel({
     return [...listaContenido].sort((a, b) => (a.prioridad || 0) - (b.prioridad || 0));
   }, [listaContenido]);
 
-  // Inyecta el contenido actual para que el Service oculte los duplicados
   const fetchTriajeSuggestions = useCallback(async (query) => {
     return await AtencionMedicaTriajeService.buscarEnCatalogo(query, listaContenido);
   }, [listaContenido]);
 
-  /**
-   * Agrega el nuevo parámetro clínico seleccionado desde el buscador
-   */
   const handleAddCustom = useCallback((item) => {
     const duplicado = listaContenido.some(
       (x) => x.nombre.toLowerCase() === item.label.toLowerCase()
@@ -50,7 +44,7 @@ function AtencionMedicaTriajePanel({
     if (duplicado) return;
 
     const maxPrioridad = listaContenido.reduce(
-      (max, x) => (x.prioridad > max ? x.prioridad : max), 
+      (max, x) => (x.prioridad > max ? x.prioridad : max),
       0
     );
 
@@ -70,9 +64,6 @@ function AtencionMedicaTriajePanel({
     setIsSearchExpanded(false);
   }, [listaContenido, onContentChange]);
 
-  /**
-   * Elimina de forma definitiva un parámetro
-   */
   const handleRemoveItem = useCallback((id) => {
     onContentChange(listaContenido.filter((x) => x.id !== id));
   }, [listaContenido, onContentChange]);
@@ -86,18 +77,20 @@ function AtencionMedicaTriajePanel({
   if (!idPacienteSeleccionado) {
     return (
       <div style={Styles.medicalSection}>
-        <div style={{
-          textAlign: 'center',
-          padding: '0px 0px',
-          backgroundColor: '#f8fafc',
-          border: '1px dashed #cbd5e1',
-          borderRadius: '6px'
-        }}>
-          <UserX size={24} color="#94a3b8" />
-          <h4 style={{ fontSize: '12px', color: '#475569', margin: '4px 0 2px 0', fontWeight: '600' }}>
+        <div
+          style={{
+            textAlign: 'center',
+            padding: '18px 12px',
+            backgroundColor: '#f8fafc',
+            border: '1px dashed #cbd5e1',
+            borderRadius: '8px'
+          }}
+        >
+          <UserX size={24} strokeWidth={1.8} color="#64748b" />
+          <h4 style={{ fontSize: '14px', color: '#334155', margin: '6px 0 3px 0', fontWeight: '600' }}>
             Paciente no seleccionado
           </h4>
-          <p style={{ fontSize: '10.5px', color: '#94a3b8', margin: 0 }}>
+          <p style={{ fontSize: '12.5px', color: '#64748b', margin: 0 }}>
             Seleccione una cita para iniciar el registro.
           </p>
         </div>
@@ -108,25 +101,30 @@ function AtencionMedicaTriajePanel({
   return (
     <div style={Styles.medicalSection}>
       {/* HEADER DEL PANEL */}
-      <div style={{
-        display: 'flex',
-        justifyContent: 'space-between',
-        alignItems: 'center',
-        marginBottom: '6px',
-        minHeight: '24px'
-      }}>
-        <label style={{
-          fontSize: '11px',
-          fontWeight: '600',
-          color: '#475569',
-          letterSpacing: '0.025em'
-        }}>
+      <div
+        style={{
+          display: 'flex',
+          justifyContent: 'space-between',
+          alignItems: 'center',
+          marginBottom: '10px',
+          minHeight: '32px',
+          gap: '8px'
+        }}
+      >
+        <label
+          style={{
+            fontSize: '13px',
+            fontWeight: '700',
+            color: '#334155',
+            lineHeight: '1.3'
+          }}
+        >
           {title}
         </label>
 
         <div ref={searchRef} style={{ display: 'flex', alignItems: 'center', justifyContent: 'flex-end' }}>
           {isSearchExpanded ? (
-            <div style={{ display: 'flex', alignItems: 'center', gap: '4px', width: '220px' }}>
+            <div style={{ display: 'flex', alignItems: 'center', gap: '6px', width: '230px', maxWidth: '100%' }}>
               <AutoCompleteInput
                 placeholder="Añadir parámetro..."
                 onSelectSuggestion={handleAddCustom}
@@ -136,17 +134,20 @@ function AtencionMedicaTriajePanel({
               <button
                 type="button"
                 onClick={() => setIsSearchExpanded(false)}
+                aria-label="Cerrar buscador de parámetros"
                 style={{
-                  border: 'none',
-                  background: 'transparent',
-                  color: '#94a3b8',
+                  border: '1px solid #e2e8f0',
+                  background: '#ffffff',
+                  color: '#475569',
                   cursor: 'pointer',
-                  padding: '2px',
+                  padding: '6px',
+                  borderRadius: '6px',
                   display: 'flex',
-                  alignItems: 'center'
+                  alignItems: 'center',
+                  justifyContent: 'center'
                 }}
               >
-                <X size={14} />
+                <X size={14} strokeWidth={1.8} />
               </button>
             </div>
           ) : (
@@ -156,19 +157,19 @@ function AtencionMedicaTriajePanel({
               style={{
                 display: 'inline-flex',
                 alignItems: 'center',
-                gap: '4px',
+                gap: '5px',
+                minHeight: '32px',
                 backgroundColor: '#ffffff',
                 border: '1px solid #cbd5e1',
-                borderRadius: '12px',
-                padding: '2px 8px',
-                color: '#2563eb',
-                fontSize: '11px',
-                fontWeight: '500',
-                cursor: 'pointer',
-                transition: 'all 0.15s ease'
+                borderRadius: '8px',
+                padding: '4px 10px',
+                color: '#0284c7',
+                fontSize: '12.5px',
+                fontWeight: '600',
+                cursor: 'pointer'
               }}
             >
-              <Search size={12} strokeWidth={2.5} />
+              <Search size={13} strokeWidth={2} />
               <span>Añadir</span>
             </button>
           )}
@@ -176,15 +177,17 @@ function AtencionMedicaTriajePanel({
       </div>
 
       {/* LISTA DINÁMICA DE SIGNOS VITALES */}
-      <div style={{
-        backgroundColor: '#ffffff',
-        borderRadius: '6px',
-        border: '1px solid #e2e8f0',
-        overflow: 'hidden'
-      }}>
+      <div
+        style={{
+          backgroundColor: '#ffffff',
+          borderRadius: '8px',
+          border: '1px solid #e2e8f0',
+          overflow: 'hidden'
+        }}
+      >
         {contenidoOrdenado.length === 0 ? (
-          <div style={{ padding: '16px', textAlign: 'center' }}>
-            <p style={{ fontSize: '11px', color: '#64748b', margin: 0 }}>
+          <div style={{ padding: '18px 12px', textAlign: 'center' }}>
+            <p style={{ fontSize: '13px', color: '#64748b', margin: 0 }}>
               No hay parámetros clínicos cargados. Use el buscador para añadir.
             </p>
           </div>
@@ -196,75 +199,82 @@ function AtencionMedicaTriajePanel({
                 display: 'flex',
                 alignItems: 'center',
                 justifyContent: 'space-between',
-                padding: '4px 8px',
-                borderBottom: index === contenidoOrdenado.length - 1 ? 'none' : '1px solid #f1f5f9'
+                padding: '8px 10px',
+                gap: '8px',
+                backgroundColor: index % 2 === 0 ? '#ffffff' : '#f8fafc',
+                borderBottom: index === contenidoOrdenado.length - 1 ? 'none' : '1px solid #e2e8f0'
               }}
             >
-              {/* ÁREA IZQUIERDA: Eliminar + Número + Nombre */}
+              {/* ÁREA IZQUIERDA: Eliminar + Correlativo + Nombre y Unidad */}
               <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flex: 1, minWidth: 0 }}>
                 <button
                   type="button"
                   onClick={() => handleRemoveItem(item.id)}
                   title={`Quitar ${item.nombre}`}
+                  aria-label={`Quitar ${item.nombre}`}
                   style={{
-                    border: 'none',
+                    border: '1px solid transparent',
                     background: 'transparent',
-                    color: '#94a3b8',
+                    color: '#64748b',
                     cursor: 'pointer',
-                    padding: '2px',
+                    padding: '5px',
                     display: 'flex',
                     alignItems: 'center',
-                    borderRadius: '4px',
-                    transition: 'all 0.15s ease'
+                    justifyContent: 'center',
+                    borderRadius: '6px',
+                    flexShrink: 0
                   }}
                   onMouseEnter={(e) => {
                     e.currentTarget.style.backgroundColor = '#fef2f2';
-                    e.currentTarget.style.color = '#ef4444';
+                    e.currentTarget.style.color = '#dc2626';
                   }}
                   onMouseLeave={(e) => {
                     e.currentTarget.style.backgroundColor = 'transparent';
-                    e.currentTarget.style.color = '#94a3b8';
+                    e.currentTarget.style.color = '#64748b';
                   }}
                 >
-                  <Trash2 size={13} />
+                  <Trash2 size={14} strokeWidth={1.8} />
                 </button>
 
-                {/* Badge Correlativo */}
-                <span style={{
-                  display: 'inline-flex',
-                  alignItems: 'center',
-                  justifyContent: 'center',
-                  width: '18px',
-                  height: '18px',
-                  borderRadius: '4px',
-                  fontSize: '10px',
-                  fontWeight: '700',
-                  backgroundColor: '#f1f5f9',
-                  color: '#64748b',
-                  flexShrink: 0
-                }}>
+                <span
+                  style={{
+                    display: 'inline-flex',
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                    width: '22px',
+                    height: '22px',
+                    borderRadius: '6px',
+                    fontSize: '12px',
+                    fontWeight: '700',
+                    backgroundColor: '#f1f5f9',
+                    color: '#334155',
+                    border: '1px solid #e2e8f0',
+                    flexShrink: 0
+                  }}
+                >
                   {index + 1}
                 </span>
 
-                <div style={{ display: 'flex', alignItems: 'baseline', gap: '6px', overflow: 'hidden' }}>
-                  <span style={{
-                    fontSize: '12px',
-                    fontWeight: '500',
-                    color: '#1e293b',
-                    whiteSpace: 'nowrap',
-                    overflow: 'hidden',
-                    textOverflow: 'ellipsis'
-                  }}>
+                <div style={{ display: 'flex', alignItems: 'baseline', gap: '6px', minWidth: 0, flexWrap: 'wrap' }}>
+                  <span
+                    style={{
+                      fontSize: '13.5px',
+                      fontWeight: '600',
+                      color: '#0f172a',
+                      lineHeight: '1.35',
+                      wordBreak: 'break-word'
+                    }}
+                  >
                     {item.nombre}
                   </span>
-                  <span style={{ fontSize: '10px', color: '#94a3b8', fontWeight: '500', flexShrink: 0 }}>
+                  <span style={{ fontSize: '12px', color: '#64748b', fontWeight: '500', flexShrink: 0 }}>
                     ({item.unidad})
                   </span>
                 </div>
               </div>
 
-              {/* ÁREA DERECHA: Input de Valor Compacto */}
-              <div style={{ width: '85px', flexShrink: 0 }}>
+              {/* ÁREA DERECHA: Input de Valor */}
+              <div style={{ width: '96px', flexShrink: 0 }}>
                 <input
                   type="text"
                   placeholder={item.placeholder || '---'}
@@ -272,15 +282,16 @@ function AtencionMedicaTriajePanel({
                   onChange={(e) => handleValueChange(item.id, e.target.value)}
                   style={{
                     width: '100%',
-                    padding: '3px 6px',
-                    fontSize: '12px',
+                    minHeight: '36px',
+                    padding: '6px 8px',
+                    fontSize: '14px',
                     textAlign: 'center',
-                    fontWeight: '600',
+                    fontWeight: '700',
                     border: '1px solid #cbd5e1',
-                    borderRadius: '4px',
+                    borderRadius: '6px',
                     outline: 'none',
                     color: '#0f172a',
-                    backgroundColor: '#f8fafc',
+                    backgroundColor: '#ffffff',
                     boxSizing: 'border-box'
                   }}
                 />
