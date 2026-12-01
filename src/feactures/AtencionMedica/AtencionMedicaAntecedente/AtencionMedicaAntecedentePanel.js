@@ -49,6 +49,21 @@ const AtencionMedicaAntecedentesPanel = ({
     onContentChange(listaActualizada);
   }, [listaAntecedentes, onContentChange]);
 
+
+const textoActualRef = useRef(textoActual);
+useEffect(() => {
+  textoActualRef.current = textoActual;
+}, [textoActual]);
+
+const { startListening, stopListening, isListening, error } = useVoiceRecognition(
+  useCallback((transcript) => {
+    const base = textoActualRef.current || '';
+    const nuevoContenido = base.trim() ? `${base.trim()} ${transcript}` : transcript;
+    actualizarTextoLibre(nuevoContenido);
+  }, [actualizarTextoLibre]),
+  onModalMessage
+);
+/*
   const { startListening, stopListening, isListening, error } = useVoiceRecognition(
     (transcript) => {
       const nuevoContenido = textoActual
@@ -58,14 +73,15 @@ const AtencionMedicaAntecedentesPanel = ({
     },
     onModalMessage
   );
-
+*/
+  /*
   useEffect(() => {
     if (textareaRef.current) {
       textareaRef.current.style.height = 'auto';
       textareaRef.current.style.height = `${textareaRef.current.scrollHeight}px`;
     }
   }, [textoActual]);
-
+*/
   const handleInput = (e) => {
     e.target.style.height = 'auto';
     e.target.style.height = `${e.target.scrollHeight}px`;
