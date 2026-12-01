@@ -1,7 +1,5 @@
-// src/components/AtencionMedica/AtencionMedicaSintomasPanel.js
 import React, { useMemo, useCallback, useRef, useEffect } from 'react';
-import Styles from '../../../Styles';
-import useVoiceRecognition from "../../../hooks/useVoiceRecognition";
+import useVoiceRecognition from '../../../hooks/useVoiceRecognition';
 import { Mic, MicOff, HeartPulse } from 'lucide-react';
 
 /**
@@ -11,9 +9,11 @@ import { Mic, MicOff, HeartPulse } from 'lucide-react';
 const AtencionMedicaSintomasPanel = ({
   content = [],
   onContentChange,
-  onModalMessage
+  onModalMessage,
+  version = 'v1',
+  variant = 'default',
 }) => {
-  const title = "Enfermedad / Síntomas / Motivo de Consulta";
+  const title = 'Enfermedad / Síntomas / Motivo de Consulta';
   const textareaRef = useRef(null);
 
   const listaSintomas = useMemo(() => {
@@ -28,9 +28,9 @@ const AtencionMedicaSintomasPanel = ({
 
   const textoActual = useMemo(() => {
     if (itemTextoLibre) {
-      return itemTextoLibre.nombreSintoma || itemTextoLibre.descripcion || "";
+      return itemTextoLibre.nombreSintoma || itemTextoLibre.descripcion || '';
     }
-    return typeof content === 'string' ? content : "";
+    return typeof content === 'string' ? content : '';
   }, [itemTextoLibre, content]);
 
   const actualizarTextoLibre = useCallback((nuevoTexto) => {
@@ -60,40 +60,43 @@ const AtencionMedicaSintomasPanel = ({
     onModalMessage
   );
 
+  const ajustarAlturaTextarea = useCallback((elemento) => {
+    if (!elemento) return;
+    elemento.style.height = 'auto';
+    elemento.style.height = `${elemento.scrollHeight}px`;
+  }, []);
+
   useEffect(() => {
-    if (textareaRef.current) {
-      textareaRef.current.style.height = 'auto';
-      textareaRef.current.style.height = `${textareaRef.current.scrollHeight}px`;
-    }
-  }, [textoActual]);
+    ajustarAlturaTextarea(textareaRef.current);
+  }, [textoActual, ajustarAlturaTextarea]);
 
   const handleInput = (e) => {
-    e.target.style.height = 'auto';
-    e.target.style.height = `${e.target.scrollHeight}px`;
+    ajustarAlturaTextarea(e.target);
   };
 
+  const voiceButtonClassName = [
+    'hce-panel-sintomas__voice-btn',
+    isListening ? 'is-listening' : '',
+  ]
+    .filter(Boolean)
+    .join(' ');
+
+  const textareaClassName = [
+    'hce-panel-sintomas__textarea',
+    isListening ? 'is-listening' : '',
+  ]
+    .filter(Boolean)
+    .join(' ');
+
   return (
-    <div style={Styles.medicalSection}>
+    <div
+      className="hce-panel-sintomas"
+      data-version={version}
+      data-variant={variant}
+    >
       {/* Cabecera del Panel */}
-      <div
-        style={{
-          display: 'flex',
-          justifyContent: 'space-between',
-          alignItems: 'flex-start',
-          gap: '8px',
-          marginBottom: '8px'
-        }}
-      >
-        <label
-          style={{
-            fontSize: '15px',
-            fontWeight: '700',
-            color: '#334155',
-            lineHeight: 'var(--hce-lh-ui, 1.35)',
-            flex: 1,
-            minWidth: 0
-          }}
-        >
+      <div className="hce-panel-sintomas__header">
+        <label className="hce-panel-sintomas__title">
           {title}
         </label>
 
@@ -101,22 +104,7 @@ const AtencionMedicaSintomasPanel = ({
         <button
           type="button"
           onClick={isListening ? stopListening : startListening}
-          style={{
-            display: 'inline-flex',
-            alignItems: 'center',
-            gap: '5px',
-            minHeight: '32px',
-            backgroundColor: isListening ? '#fef2f2' : '#ffffff',
-            border: isListening ? '1px solid #fecaca' : '1px solid #cbd5e1',
-            borderRadius: '8px',
-            padding: '4px 10px',
-            color: isListening ? '#dc2626' : '#0284c7',
-            fontSize: '15px',
-            fontWeight: '600',
-            cursor: 'pointer',
-            flexShrink: 0,
-            transition: 'border-color 0.15s ease, background-color 0.15s ease, color 0.15s ease'
-          }}
+          className={voiceButtonClassName}
         >
           {isListening ? (
             <>
@@ -133,73 +121,26 @@ const AtencionMedicaSintomasPanel = ({
       </div>
 
       {/* Contenedor del Área de Texto */}
-      <div style={{ position: 'relative', width: '100%' }}>
+      <div className="hce-panel-sintomas__editor-wrapper">
         <textarea
           ref={textareaRef}
           rows={1}
-          style={{
-            width: '100%',
-            minHeight: '56px',
-            padding: '10px 52px 24px 12px',
-            borderRadius: '8px',
-            border: isListening ? '1.5px solid #dc2626' : '1px solid #cbd5e1',
-            backgroundColor: isListening ? '#fffafa' : '#ffffff',
-            fontSize: 'var(--hce-fs-body, 15px)',
-            color: '#0f172a',
-            lineHeight: 'var(--hce-lh-body, 1.45)',
-            outline: 'none',
-            resize: 'none',
-            overflowY: 'hidden',
-            fontFamily: 'var(--hce-font-sans, inherit)',
-            boxSizing: 'border-box',
-            transition: 'border-color 0.15s ease, background-color 0.15s ease'
-          }}
+          className={textareaClassName}
           onInput={handleInput}
           value={textoActual}
           onChange={(e) => actualizarTextoLibre(e.target.value)}
-       //   placeholder="Escriba o dicte los signos y síntomas cardinales referidos por el paciente (ej: cefalea, alzas térmicas, dolor abdominal...)"
         />
 
         {/* Contador de caracteres */}
-        <div
-          style={{
-            position: 'absolute',
-            bottom: '6px',
-            right: '10px',
-            display: 'flex',
-            alignItems: 'center',
-            gap: '4px',
-            pointerEvents: 'none'
-          }}
-        >
-          <HeartPulse size={12} strokeWidth={1.8} color="#64748b" />
-          <span
-            style={{
-              fontSize: 'var(--hce-fs-meta, 12px)',
-              color: '#475569',
-              fontWeight: '500',
-              fontVariantNumeric: 'tabular-nums'
-            }}
-          >
-            {textoActual ? `${textoActual.length}` : '0'}
-          </span>
+        <div className="hce-panel-sintomas__counter">
+          <HeartPulse size={12} strokeWidth={1.8} />
+          <span>{textoActual ? `${textoActual.length}` : '0'}</span>
         </div>
       </div>
 
       {/* Manejo de Errores de Micrófono */}
       {error && (
-        <div
-          style={{
-            marginTop: '6px',
-            padding: '6px 10px',
-            backgroundColor: '#fef2f2',
-            border: '1px solid #fecaca',
-            borderRadius: '6px',
-            color: '#dc2626',
-            fontSize: 'var(--hce-fs-meta, 12px)',
-            fontWeight: '500'
-          }}
-        >
+        <div className="hce-panel-sintomas__error">
           {error}
         </div>
       )}

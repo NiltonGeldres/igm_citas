@@ -1,5 +1,4 @@
 import React, { useState, useRef, useEffect, useMemo, useCallback } from 'react';
-import Styles from '../../../Styles';
 import AutoCompleteInput from '../common/AutoCompleteInput';
 import { AtencionMedicaTriajeService } from './AtencionMedicaTriajeService';
 import { v4 as uuidv4 } from 'uuid';
@@ -9,7 +8,9 @@ function AtencionMedicaTriajePanel({
   content = [],
   onContentChange,
   onModalMessage,
-  idPacienteSeleccionado
+  idPacienteSeleccionado,
+  version = 'v1',
+  variant = 'default',
 }) {
   const title = "Signos Vitales y Biometría";
   const [isSearchExpanded, setIsSearchExpanded] = useState(false);
@@ -76,21 +77,17 @@ function AtencionMedicaTriajePanel({
 
   if (!idPacienteSeleccionado) {
     return (
-      <div style={Styles.medicalSection}>
-        <div
-          style={{
-            textAlign: 'center',
-            padding: '18px 12px',
-            backgroundColor: '#f8fafc',
-            border: '1px dashed #cbd5e1',
-            borderRadius: '8px'
-          }}
-        >
-          <UserX size={24} strokeWidth={1.8} color="#64748b" />
-          <h4 style={{ fontSize: '14px', color: '#334155', margin: '6px 0 3px 0', fontWeight: '600' }}>
+      <div
+        className="hce-panel-triaje"
+        data-version={version}
+        data-variant={variant}
+      >
+        <div className="hce-panel-triaje__empty-state">
+          <UserX size={24} strokeWidth={1.8} className="hce-panel-triaje__empty-icon" />
+          <h4 className="hce-panel-triaje__empty-title">
             Paciente no seleccionado
           </h4>
-          <p style={{ fontSize: '12.5px', color: '#64748b', margin: 0 }}>
+          <p className="hce-panel-triaje__empty-desc">
             Seleccione una cita para iniciar el registro.
           </p>
         </div>
@@ -99,32 +96,20 @@ function AtencionMedicaTriajePanel({
   }
 
   return (
-    <div style={Styles.medicalSection}>
+    <div
+      className="hce-panel-triaje"
+      data-version={version}
+      data-variant={variant}
+    >
       {/* HEADER DEL PANEL */}
-      <div
-        style={{
-          display: 'flex',
-          justifyContent: 'space-between',
-          alignItems: 'center',
-          marginBottom: '10px',
-          minHeight: '32px',
-          gap: '8px'
-        }}
-      >
-        <label
-          style={{
-            fontSize: '15px',
-            fontWeight: '700',
-            color: '#334155',
-            lineHeight: '1.3'
-          }}
-        >
+      <div className="hce-panel-triaje__header">
+        <label className="hce-panel-triaje__title">
           {title}
         </label>
 
-        <div ref={searchRef} style={{ display: 'flex', alignItems: 'center', justifyContent: 'flex-end' }}>
+        <div ref={searchRef} className="hce-panel-triaje__search-area">
           {isSearchExpanded ? (
-            <div style={{ display: 'flex', alignItems: 'center', gap: '6px', width: '230px', maxWidth: '100%' }}>
+            <div className="hce-panel-triaje__search-expanded">
               <AutoCompleteInput
                 placeholder="Añadir parámetro..."
                 onSelectSuggestion={handleAddCustom}
@@ -135,17 +120,7 @@ function AtencionMedicaTriajePanel({
                 type="button"
                 onClick={() => setIsSearchExpanded(false)}
                 aria-label="Cerrar buscador de parámetros"
-                style={{
-                  border: '1px solid #e2e8f0',
-                  background: '#ffffff',
-                  color: '#475569',
-                  cursor: 'pointer',
-                  padding: '6px',
-                  borderRadius: '6px',
-                  display: 'flex',
-                  alignItems: 'center',
-                  justifyContent: 'center'
-                }}
+                className="hce-panel-triaje__close-btn"
               >
                 <X size={14} strokeWidth={1.8} />
               </button>
@@ -154,20 +129,7 @@ function AtencionMedicaTriajePanel({
             <button
               type="button"
               onClick={() => setIsSearchExpanded(true)}
-              style={{
-                display: 'inline-flex',
-                alignItems: 'center',
-                gap: '5px',
-                minHeight: '32px',
-                backgroundColor: '#ffffff',
-                border: '1px solid #cbd5e1',
-                borderRadius: '8px',
-                padding: '4px 10px',
-                color: '#0284c7',
-                fontSize: '12.5px',
-                fontWeight: '600',
-                cursor: 'pointer'
-              }}
+              className="hce-panel-triaje__add-btn"
             >
               <Search size={13} strokeWidth={2} />
               <span>Añadir</span>
@@ -177,127 +139,60 @@ function AtencionMedicaTriajePanel({
       </div>
 
       {/* LISTA DINÁMICA DE SIGNOS VITALES */}
-      <div
-        style={{
-          backgroundColor: '#ffffff',
-          borderRadius: '8px',
-          border: '1px solid #e2e8f0',
-          overflow: 'hidden'
-        }}
-      >
+      <div className="hce-panel-triaje__list">
         {contenidoOrdenado.length === 0 ? (
-          <div style={{ padding: '18px 12px', textAlign: 'center' }}>
-            <p style={{ fontSize: '13px', color: '#64748b', margin: 0 }}>
+          <div className="hce-panel-triaje__list-empty">
+            <p className="hce-panel-triaje__list-empty-text">
               No hay parámetros clínicos cargados. Use el buscador para añadir.
             </p>
           </div>
         ) : (
-          contenidoOrdenado.map((item, index) => (
-            <div
-              key={item.id}
-              style={{
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'space-between',
-                padding: '0px 0px',
-                gap: '8px',
-                backgroundColor: index % 2 === 0 ? '#ffffff' : '#f8fafc',
-                borderBottom: index === contenidoOrdenado.length - 1 ? 'none' : '1px solid #e2e8f0'
-              }}
-            >
-              {/* ÁREA IZQUIERDA: Eliminar + Correlativo + Nombre y Unidad */}
-              <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flex: 1, minWidth: 0 }}>
-                <button
-                  type="button"
-                  onClick={() => handleRemoveItem(item.id)}
-                  title={`Quitar ${item.nombre}`}
-                  aria-label={`Quitar ${item.nombre}`}
-                  style={{
-                    border: '1px solid transparent',
-                    background: 'transparent',
-                    color: '#64748b',
-                    cursor: 'pointer',
-                    padding: '5px',
-                    display: 'flex',
-                    alignItems: 'center',
-                    justifyContent: 'center',
-                    borderRadius: '6px',
-                    flexShrink: 0
-                  }}
-                  onMouseEnter={(e) => {
-                    e.currentTarget.style.backgroundColor = '#fef2f2';
-                    e.currentTarget.style.color = '#dc2626';
-                  }}
-                  onMouseLeave={(e) => {
-                    e.currentTarget.style.backgroundColor = 'transparent';
-                    e.currentTarget.style.color = '#64748b';
-                  }}
-                >
-                  <Trash2 size={14} strokeWidth={1.8} />
-                </button>
+          contenidoOrdenado.map((item, index) => {
+            const mostrarUnidad = item.unidad && item.unidad !== '---';
 
-                <span
-                  style={{
-                    display: 'inline-flex',
-                    alignItems: 'center',
-                    justifyContent: 'center',
-                    width: '22px',
-                    height: '22px',
-                    borderRadius: '6px',
-                    fontSize: '12px',
-                    fontWeight: '700',
-                    backgroundColor: '#f1f5f9',
-                    color: '#334155',
-                    border: '1px solid #e2e8f0',
-                    flexShrink: 0
-                  }}
-                >
-                  {index + 1}
-                </span>
-
-                <div style={{ display: 'flex', alignItems: 'baseline', gap: '6px', minWidth: 0, flexWrap: 'wrap' }}>
-                  <span
-                    style={{
-                      fontSize: '13.5px',
-                      fontWeight: '600',
-                      color: '#0f172a',
-                      lineHeight: '1.35',
-                      wordBreak: 'break-word'
-                    }}
+            return (
+              <div key={item.id} className="hce-panel-triaje__row">
+                {/* ÁREA IZQUIERDA: Eliminar + Correlativo + Nombre y Unidad */}
+                <div className="hce-panel-triaje__row-left">
+                  <button
+                    type="button"
+                    onClick={() => handleRemoveItem(item.id)}
+                    title={`Quitar ${item.nombre}`}
+                    aria-label={`Quitar ${item.nombre}`}
+                    className="hce-panel-triaje__remove-btn"
                   >
-                    {item.nombre}
+                    <Trash2 size={14} strokeWidth={1.8} />
+                  </button>
+
+                  <span className="hce-panel-triaje__index">
+                    {index + 1}
                   </span>
-                  <span style={{ fontSize: '12px', color: '#64748b', fontWeight: '500', flexShrink: 0 }}>
-                    ({item.unidad})
-                  </span>
+
+                  <div className="hce-panel-triaje__label-group">
+                    <span className="hce-panel-triaje__item-name">
+                      {item.nombre}
+                    </span>
+                    {mostrarUnidad && (
+                      <span className="hce-panel-triaje__item-unit">
+                        ({item.unidad})
+                      </span>
+                    )}
+                  </div>
+                </div>
+
+                {/* ÁREA DERECHA: Input de Valor */}
+                <div className="hce-panel-triaje__input-wrapper">
+                  <input
+                    type="text"
+                    placeholder={item.placeholder || '---'}
+                    value={item.valor}
+                    onChange={(e) => handleValueChange(item.id, e.target.value)}
+                    className="hce-panel-triaje__value-input"
+                  />
                 </div>
               </div>
-
-              {/* ÁREA DERECHA: Input de Valor */}
-              <div style={{ width: '96px', flexShrink: 0 }}>
-                <input
-                  type="text"
-                  placeholder={item.placeholder || '---'}
-                  value={item.valor}
-                  onChange={(e) => handleValueChange(item.id, e.target.value)}
-                  style={{
-                    width: '100%',
-                    minHeight: '36px',
-                    padding: '6px 8px',
-                    fontSize: '14px',
-                    textAlign: 'center',
-                    fontWeight: '700',
-                    border: '1px solid #cbd5e1',
-                    borderRadius: '6px',
-                    outline: 'none',
-                    color: '#0f172a',
-                    backgroundColor: '#ffffff',
-                    boxSizing: 'border-box'
-                  }}
-                />
-              </div>
-            </div>
-          ))
+            );
+          })
         )}
       </div>
     </div>

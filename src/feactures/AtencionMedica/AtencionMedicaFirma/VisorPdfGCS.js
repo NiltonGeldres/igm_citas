@@ -405,7 +405,7 @@ export function VisorPdfGCS({
                   ? isNarrow
                     ? `Preparando (${progreso}%)...`
                     : `Preparando lote (${progreso}%)...`
-                  : 'PREPARAR Y FIRMAR'}
+                  : 'BAJAR PARA FIRMA'}
               </span>
             </button>
 

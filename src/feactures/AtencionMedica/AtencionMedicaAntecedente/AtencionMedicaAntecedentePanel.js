@@ -1,7 +1,5 @@
-// src/components/AtencionMedica/AtencionMedicaAntecedentesPanel.js
 import React, { useMemo, useCallback, useRef, useEffect } from 'react';
-import Styles from '../../../Styles';
-import useVoiceRecognition from "../../../hooks/useVoiceRecognition";
+import useVoiceRecognition from '../../../hooks/useVoiceRecognition';
 import { Mic, MicOff, FileText } from 'lucide-react';
 
 /**
@@ -10,9 +8,11 @@ import { Mic, MicOff, FileText } from 'lucide-react';
 const AtencionMedicaAntecedentesPanel = ({
   content = [],
   onContentChange,
-  onModalMessage
+  onModalMessage,
+  version = 'v1',
+  variant = 'default',
 }) => {
-  const title = "Antecedentes";
+  const title = 'Antecedentes';
   const textareaRef = useRef(null);
 
   const listaAntecedentes = useMemo(() => {
@@ -27,9 +27,9 @@ const AtencionMedicaAntecedentesPanel = ({
 
   const textoActual = useMemo(() => {
     if (itemTextoLibre) {
-      return itemTextoLibre.nombreAntecedente || itemTextoLibre.descripcion || "";
+      return itemTextoLibre.nombreAntecedente || itemTextoLibre.descripcion || '';
     }
-    return typeof content === 'string' ? content : "";
+    return typeof content === 'string' ? content : '';
   }, [itemTextoLibre, content]);
 
   const actualizarTextoLibre = useCallback((nuevoTexto) => {
@@ -49,64 +49,59 @@ const AtencionMedicaAntecedentesPanel = ({
     onContentChange(listaActualizada);
   }, [listaAntecedentes, onContentChange]);
 
+  const textoActualRef = useRef(textoActual);
+  useEffect(() => {
+    textoActualRef.current = textoActual;
+  }, [textoActual]);
 
-const textoActualRef = useRef(textoActual);
-useEffect(() => {
-  textoActualRef.current = textoActual;
-}, [textoActual]);
-
-const { startListening, stopListening, isListening, error } = useVoiceRecognition(
-  useCallback((transcript) => {
+  const handleTranscript = useCallback((transcript) => {
     const base = textoActualRef.current || '';
     const nuevoContenido = base.trim() ? `${base.trim()} ${transcript}` : transcript;
     actualizarTextoLibre(nuevoContenido);
-  }, [actualizarTextoLibre]),
-  onModalMessage
-);
-/*
+  }, [actualizarTextoLibre]);
+
   const { startListening, stopListening, isListening, error } = useVoiceRecognition(
-    (transcript) => {
-      const nuevoContenido = textoActual
-        ? `${textoActual.trim()} ${transcript}`
-        : transcript;
-      actualizarTextoLibre(nuevoContenido);
-    },
+    handleTranscript,
     onModalMessage
   );
-*/
-  /*
+
+  const ajustarAlturaTextarea = useCallback((elemento) => {
+    if (!elemento) return;
+    elemento.style.height = 'auto';
+    elemento.style.height = `${elemento.scrollHeight}px`;
+  }, []);
+
   useEffect(() => {
-    if (textareaRef.current) {
-      textareaRef.current.style.height = 'auto';
-      textareaRef.current.style.height = `${textareaRef.current.scrollHeight}px`;
-    }
-  }, [textoActual]);
-*/
+    ajustarAlturaTextarea(textareaRef.current);
+  }, [textoActual, ajustarAlturaTextarea]);
+
   const handleInput = (e) => {
-    e.target.style.height = 'auto';
-    e.target.style.height = `${e.target.scrollHeight}px`;
+    ajustarAlturaTextarea(e.target);
   };
 
+  const voiceButtonClassName = [
+    'hce-panel-antecedentes__voice-btn',
+    isListening ? 'is-listening' : '',
+  ]
+    .filter(Boolean)
+    .join(' ');
+
+  const textareaClassName = [
+    'hce-panel-antecedentes__textarea',
+    isListening ? 'is-listening' : '',
+  ]
+    .filter(Boolean)
+    .join(' ');
+
   return (
-    <div style={Styles.medicalSection}>
+    <div
+      className="hce-panel-antecedentes"
+      data-version={version}
+      data-variant={variant}
+    >
       {/* Cabecera del Panel */}
-      <div
-        style={{
-          display: 'flex',
-          justifyContent: 'space-between',
-          alignItems: 'center',
-          gap: '8px',
-          marginBottom: '8px'
-        }}
-      >
-        <label
-          style={{
-            fontSize: '15px',
-            fontWeight: '700',
-            color: '#334155',
-            lineHeight: 'var(--hce-lh-ui, 1.35)'
-          }}
-        >
+      <div className="hce-panel-antecedentes__header">
+        <label className="hce-panel-antecedentes__title">
           {title}
         </label>
 
@@ -114,22 +109,7 @@ const { startListening, stopListening, isListening, error } = useVoiceRecognitio
         <button
           type="button"
           onClick={isListening ? stopListening : startListening}
-          style={{
-            display: 'inline-flex',
-            alignItems: 'center',
-            gap: '5px',
-            minHeight: '32px',
-            backgroundColor: isListening ? '#fef2f2' : '#ffffff',
-            border: isListening ? '1px solid #fecaca' : '1px solid #cbd5e1',
-            borderRadius: '8px',
-            padding: '4px 10px',
-            color: isListening ? '#dc2626' : '#0284c7',
-            fontSize: '15px',
-            fontWeight: '600',
-            cursor: 'pointer',
-            flexShrink: 0,
-            transition: 'border-color 0.15s ease, background-color 0.15s ease, color 0.15s ease'
-          }}
+          className={voiceButtonClassName}
         >
           {isListening ? (
             <>
@@ -146,73 +126,26 @@ const { startListening, stopListening, isListening, error } = useVoiceRecognitio
       </div>
 
       {/* Contenedor del Área de Texto */}
-      <div style={{ position: 'relative', width: '100%' }}>
+      <div className="hce-panel-antecedentes__editor-wrapper">
         <textarea
           ref={textareaRef}
           rows={1}
-          style={{
-           width: '100%',
-            minHeight: '56px',
-            padding: '10px 52px 24px 12px',
-            borderRadius: '8px',
-            border: isListening ? '1.5px solid #dc2626' : '1px solid #cbd5e1',
-            backgroundColor: isListening ? '#fffafa' : '#ffffff',
-            fontSize: '15px',
-            color: '#0f172a',
-            lineHeight: 'var(--hce-lh-body, 1.45)',
-            outline: 'none',
-            resize: 'none',
-            overflowY: 'hidden',
-            fontFamily: 'var(--hce-font-sans, inherit)',
-            boxSizing: 'border-box',
-            transition: 'border-color 0.15s ease, background-color 0.15s ease'
-          }}
+          className={textareaClassName}
           onInput={handleInput}
           value={textoActual}
           onChange={(e) => actualizarTextoLibre(e.target.value)}
-         // placeholder="HTA, RAM: Penicilina, cirugías previas..."
         />
 
         {/* Contador de caracteres */}
-        <div
-          style={{
-            position: 'absolute',
-            bottom: '6px',
-            right: '10px',
-            display: 'flex',
-            alignItems: 'center',
-            gap: '4px',
-            pointerEvents: 'none'
-          }}
-        >
-          <FileText size={12} strokeWidth={1.8} color="#64748b" />
-          <span
-            style={{
-              fontSize: 'var(--hce-fs-meta, 12px)',
-              color: '#475569',
-              fontWeight: '500',
-              fontVariantNumeric: 'tabular-nums'
-            }}
-          >
-            {textoActual ? `${textoActual.length}` : '0'}
-          </span>
+        <div className="hce-panel-antecedentes__counter">
+          <FileText size={12} strokeWidth={1.8} />
+          <span>{textoActual ? `${textoActual.length}` : '0'}</span>
         </div>
       </div>
 
       {/* Manejo de Errores de Micrófono */}
       {error && (
-        <div
-          style={{
-            marginTop: '6px',
-            padding: '6px 10px',
-            backgroundColor: '#fef2f2',
-            border: '1px solid #fecaca',
-            borderRadius: '6px',
-            color: '#dc2626',
-            fontSize: 'var(--hce-fs-meta, 12px)',
-            fontWeight: '500'
-          }}
-        >
+        <div className="hce-panel-antecedentes__error">
           {error}
         </div>
       )}

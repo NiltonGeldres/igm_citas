@@ -37,6 +37,8 @@ function AtencionMedicaHeader({
   onOpenHistoriaClinica,
   activeTab,
   setActiveTab,
+  version = 'v1',
+  variant = 'default',
 }) {
   const isMobile = useIsMobile();
 
@@ -76,160 +78,212 @@ function AtencionMedicaHeader({
     },
   ];
 
+  const metricasEscritorio = [
+    {
+      key: 'nro',
+      valor: nroAtencion,
+      subtitulo: 'ATENCION',
+      isHc: false,
+      onClick: undefined,
+    },
+    {
+      key: 'hc',
+      valor: patientData?.hc || 'Sin HC',
+      subtitulo: 'HC',
+      isHc: true,
+      onClick: onOpenHistoriaClinica,
+    },
+    {
+      key: 'sexo',
+      valor: sexoCorto,
+      subtitulo: 'SEXO',
+      isHc: false,
+      onClick: undefined,
+    },
+    {
+      key: 'edad',
+      valor: edadCorta,
+      subtitulo: 'EDAD',
+      isHc: false,
+      onClick: undefined,
+    },
+  ];
+
   const mobileBg = 'linear-gradient(180deg, #e0f2fe 0%, #eff6ff 100%)';
 
   return (
     <div
-      className="fixed-header-wrapper-hce"
+      className={`fixed-header-wrapper-hce ${!isMobile ? 'hce-header-desktop-shell' : ''}`}
+      data-version={!isMobile ? version : undefined}
+      data-variant={!isMobile ? variant : undefined}
       style={{
-        padding: isMobile ? '0' : '8px 12px 0 12px',
+        padding: isMobile ? '0' : undefined,
         width: '100%',
         maxWidth: '100%',
         minWidth: 0,
         boxSizing: 'border-box',
       }}
     >
-
       {/* Cabecera del Atencion */}
-      <div style={{
-                   display: 'flex',
-                   alignItems: 'center',
-                    gap: '8px',
-                    minWidth: 0,
-                    flex: 1,
-                    minHeight:  '60px',
-                    paddingTop:  '8px',
-                    paddingBottom:  '8px',                    
-                  }}
-       >
-                <button  style={{
-                            display: 'flex',
-                            alignItems: 'center',
-                            justifyContent: 'center',
-                            width: isMobile ? '34px' : '40px',
-                            height: isMobile ? '34px' : '40px',
-                            borderRadius: '50%',
-                            backgroundColor: isMobile ? 'rgba(2, 132, 199, 0.12)' : '#eff6ff',
-                            border: isMobile ? '1px solid rgba(2, 132, 199, 0.25)' : '1px solid #bfdbfe',
-                            cursor: 'pointer',
-                            flexShrink: 0,
-                            padding: 0,
-                          }}
-                    type="button"
-                    onClick={onOpenAgenda}
-                    title="Cambiar paciente de la lista"
-                >
-                <User size={isMobile ? 17 : 20} color="#0284c7" strokeWidth={2.2} />
-                </button>
-                <h2  style={{
-                          margin: 0,
-                          fontSize: isMobile ? '14px' : '15px',
-                          color: '#0f172a',
-                          fontWeight: '700',
-                          lineHeight: '1.2',
-                          whiteSpace: 'nowrap',
-                          overflow: 'hidden',
-                          textOverflow: 'ellipsis',
-                          minWidth: 0,
-                    }}
-                  >
-                    {formatCapitalize('Gestion de Atenciones')}
-                  </h2>
-
+      <div
+        className={!isMobile ? 'hce-header-top-bar' : undefined}
+        style={
+          isMobile
+            ? {
+                display: 'flex',
+                alignItems: 'center',
+                gap: '8px',
+                minWidth: 0,
+                flex: 1,
+                minHeight: '60px',
+                paddingTop: '8px',
+                paddingBottom: '8px',
+              }
+            : undefined
+        }
+      >
+        <button
+          className={!isMobile ? 'hce-header-agenda-btn' : undefined}
+          style={
+            isMobile
+              ? {
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  width: '34px',
+                  height: '34px',
+                  borderRadius: '50%',
+                  backgroundColor: 'rgba(2, 132, 199, 0.12)',
+                  border: '1px solid rgba(2, 132, 199, 0.25)',
+                  cursor: 'pointer',
+                  flexShrink: 0,
+                  padding: 0,
+                }
+              : undefined
+          }
+          type="button"
+          onClick={onOpenAgenda}
+          title="Cambiar paciente de la lista"
+        >
+          <User size={isMobile ? 17 : 20} color="#0284c7" strokeWidth={2.2} />
+        </button>
+        <h2
+          className={!isMobile ? 'hce-header-module-title' : undefined}
+          style={
+            isMobile
+              ? {
+                  margin: 0,
+                  fontSize: '14px',
+                  color: '#0f172a',
+                  fontWeight: '700',
+                  lineHeight: '1.2',
+                  whiteSpace: 'nowrap',
+                  overflow: 'hidden',
+                  textOverflow: 'ellipsis',
+                  minWidth: 0,
+                }
+              : undefined
+          }
+        >
+          {formatCapitalize('Gestion de Atenciones')}
+        </h2>
       </div>
 
       {/* Cuerpo del Atencion */}
       <div
-        style={{
-          backgroundColor: isMobile ? '#eff6ff' : '#ffffff',
-          backgroundImage: isMobile ? mobileBg : 'none',
-          borderRadius: isMobile ? '0 0 14px 14px' : '12px',
-          border: isMobile ? 'none' : '1px solid #e2e8f0',
-          borderBottom: isMobile ? '1px solid #bae6fd' : '1px solid #e2e8f0',
-          boxShadow: isMobile
-            ? '0 2px 8px rgba(2, 132, 199, 0.08)'
-            : '0 2px 4px rgba(0,0,0,0.04)',
-          overflow: 'hidden',
-          width: '100%',
-          maxWidth: '100%',
-          minWidth: 0,
-          boxSizing: 'border-box',
-        }}
+        className={!isMobile ? 'hce-header-card' : undefined}
+        style={
+          isMobile
+            ? {
+                backgroundColor: '#eff6ff',
+                backgroundImage: mobileBg,
+                borderRadius: '0 0 14px 14px',
+                border: 'none',
+                borderBottom: '1px solid #bae6fd',
+                boxShadow: '0 2px 8px rgba(2, 132, 199, 0.08)',
+                overflow: 'hidden',
+                width: '100%',
+                maxWidth: '100%',
+                minWidth: 0,
+                boxSizing: 'border-box',
+              }
+            : undefined
+        }
       >
         {/* CABECERA PRINCIPAL DEL PACIENTE */}
         <div
-          style={{
-            padding: isMobile ? '10px 12px 8px' : '12px 16px',
-            backgroundColor: isMobile ? 'transparent' : '#ffffff',
-          }}
+          className={!isMobile ? 'hce-header-patient-box' : undefined}
+          style={
+            isMobile
+              ? {
+                  padding: '10px 12px 8px',
+                  backgroundColor: 'transparent',
+                }
+              : undefined
+          }
         >
           {patientData?.id ? (
             <div
-              style={{
-                display: 'flex',
-                flexDirection: 'column',
-                gap: isMobile ? '8px' : '6px',
-                width: '100%',
-                minWidth: 0,
-              }}
+              className={!isMobile ? 'hce-header-patient-stack' : undefined}
+              style={
+                isMobile
+                  ? {
+                      display: 'flex',
+                      flexDirection: 'column',
+                      gap: '8px',
+                      width: '100%',
+                      minWidth: 0,
+                    }
+                  : undefined
+              }
             >
-
-
-              {/* Primera línea: Ícono del paciente + Nombre + Nube + Botón HC */}
+              {/* Primera línea: Nombre + Nube + Botón HC */}
               <div
-                style={{
-                  display: 'flex',
-                  alignItems: 'center',
-                  justifyContent: 'space-between',
-                  gap: '8px',
-                  width: '100%',
-                  minWidth: 0,
-                }}
+                className={!isMobile ? 'hce-header-patient-top' : undefined}
+                style={
+                  isMobile
+                    ? {
+                        display: 'flex',
+                        alignItems: 'center',
+                        justifyContent: 'space-between',
+                        gap: '8px',
+                        width: '100%',
+                        minWidth: 0,
+                      }
+                    : undefined
+                }
               >
                 <div
-                  style={{
-                    display: 'flex',
-                    alignItems: 'center',
-                    gap: '8px',
-                    minWidth: 0,
-                    flex: 1,
-                  }}
+                  className={!isMobile ? 'hce-header-patient-identity' : undefined}
+                  style={
+                    isMobile
+                      ? {
+                          display: 'flex',
+                          alignItems: 'center',
+                          gap: '8px',
+                          minWidth: 0,
+                          flex: 1,
+                        }
+                      : undefined
+                  }
                 >
-{/*                  
-                  <button
-                    type="button"
-                    onClick={onOpenAgenda}
-                    title="Cambiar paciente de la lista"
-                    style={{
-                      display: 'flex',
-                      alignItems: 'center',
-                      justifyContent: 'center',
-                      width: isMobile ? '34px' : '40px',
-                      height: isMobile ? '34px' : '40px',
-                      borderRadius: '50%',
-                      backgroundColor: isMobile ? 'rgba(2, 132, 199, 0.12)' : '#eff6ff',
-                      border: isMobile ? '1px solid rgba(2, 132, 199, 0.25)' : '1px solid #bfdbfe',
-                      cursor: 'pointer',
-                      flexShrink: 0,
-                      padding: 0,
-                    }}
-                  >
-                    <User size={isMobile ? 17 : 20} color="#0284c7" strokeWidth={2.2} />
-                  </button>
-          */}                  
-
                   <h2
-                    style={{
-                      margin: 0,
-                      fontSize: isMobile ? '14px' : '15px',
-                      color: '#0f172a',
-                      fontWeight: '700',
-                      lineHeight: '1.2',
-                      whiteSpace: 'nowrap',
-                      overflow: 'hidden',
-                      textOverflow: 'ellipsis',
-                      minWidth: 0,
-                    }}
+                    className={!isMobile ? 'hce-header-patient-name' : undefined}
+                    style={
+                      isMobile
+                        ? {
+                            margin: 0,
+                            fontSize: '14px',
+                            color: '#0f172a',
+                            fontWeight: '700',
+                            lineHeight: '1.2',
+                            whiteSpace: 'nowrap',
+                            overflow: 'hidden',
+                            textOverflow: 'ellipsis',
+                            minWidth: 0,
+                          }
+                        : undefined
+                    }
                     title={patientData.name || patientData.nombre}
                   >
                     {formatCapitalize(patientData.name || patientData.nombre || '')}
@@ -257,35 +311,38 @@ function AtencionMedicaHeader({
                 </div>
 
                 {/* Botón HC */}
-
                 <button
                   type="button"
                   onClick={onOpenHistoriaClinica}
                   title="Abrir Historia Clínica"
-                  style={{
-                    display: 'inline-flex',
-                    alignItems: 'center',
-                    justifyContent: 'center',
-                    gap: '4px',
-                    flexShrink: 0,
-                    backgroundColor: '#0284c7',
-                    color: '#ffffff',
-                    border: 'none',
-                    borderRadius: '7px',
-                    padding: isMobile ? '5px 9px' : '7px 14px',
-                    fontSize: '12px',
-                    fontWeight: '700',
-                    cursor: 'pointer',
-                    boxShadow: '0 1px 3px rgba(2, 132, 199, 0.25)',
-                  }}
+                  className={!isMobile ? 'hce-header-hc-btn' : undefined}
+                  style={
+                    isMobile
+                      ? {
+                          display: 'inline-flex',
+                          alignItems: 'center',
+                          justifyContent: 'center',
+                          gap: '4px',
+                          flexShrink: 0,
+                          backgroundColor: '#0284c7',
+                          color: '#ffffff',
+                          border: 'none',
+                          borderRadius: '7px',
+                          padding: '5px 9px',
+                          fontSize: '12px',
+                          fontWeight: '700',
+                          cursor: 'pointer',
+                          boxShadow: '0 1px 3px rgba(2, 132, 199, 0.25)',
+                        }
+                      : undefined
+                  }
                 >
                   <FileText size={13} />
                   <span>{isMobile ? 'HC' : 'Historia Clínica'}</span>
                 </button>
-               
               </div>
 
-              {/* Segunda sección: Datos de lado a lado (dato arriba / subtítulo en negrita y gris abajo) */}
+              {/* Segunda sección */}
               {isMobile ? (
                 <div
                   style={{
@@ -348,83 +405,66 @@ function AtencionMedicaHeader({
                   ))}
                 </div>
               ) : (
-                <div style={{ display: 'flex', alignItems: 'center', gap: '6px', flexWrap: 'wrap' }}>
-                  <span
-                    style={{
-                      backgroundColor: '#f1f5f9',
-                      color: '#334155',
-                      padding: '2px 7px',
-                      borderRadius: '4px',
-                      fontSize: '11.5px',
-                      fontWeight: '500',
-                    }}
-                  >
-                    <strong>Nro Atención:</strong> {nroAtencion}
-                  </span>
-                  <span
-                    style={{
-                      backgroundColor: '#f1f5f9',
-                      color: '#334155',
-                      padding: '2px 7px',
-                      borderRadius: '4px',
-                      fontSize: '11.5px',
-                      fontWeight: '500',
-                    }}
-                  >
-                    <strong>Sexo:</strong>{' '}
-                    {patientData.sexo ? formatCapitalize(patientData.sexo) : 'Femenino'}
-                  </span>
-                  <span
-                    style={{
-                      backgroundColor: '#f1f5f9',
-                      color: '#334155',
-                      padding: '2px 7px',
-                      borderRadius: '4px',
-                      fontSize: '11.5px',
-                      fontWeight: '500',
-                    }}
-                  >
-                    <strong>Edad:</strong> {patientData.edad || '—'}
-                  </span>
-                  <span
-                    onClick={onOpenHistoriaClinica}
-                    style={{
-                      backgroundColor: '#eff6ff',
-                      color: '#1d4ed8',
-                      padding: '2px 7px',
-                      borderRadius: '4px',
-                      fontSize: '11.5px',
-                      fontWeight: '700',
-                      border: '1px solid #dbeafe',
-                      cursor: 'pointer',
-                    }}
-                  >
-                    HC: {patientData.hc || 'Sin HC'}
-                  </span>
+                <div className="hce-header-metrics-grid">
+                  {metricasEscritorio.map((item) => {
+                    const cellClass = [
+                      'hce-header-metric-cell',
+                      item.onClick ? 'hce-header-metric-cell--clickable' : '',
+                    ]
+                      .filter(Boolean)
+                      .join(' ');
+
+                    const valueClass = [
+                      'hce-header-metric-value',
+                      item.isHc ? 'hce-header-metric-value--hc' : '',
+                    ]
+                      .filter(Boolean)
+                      .join(' ');
+
+                    return (
+                      <div
+                        key={item.key}
+                        onClick={item.onClick}
+                        className={cellClass}
+                      >
+                        <span className={valueClass} title={String(item.valor)}>
+                          {item.valor}
+                        </span>
+                        <span className="hce-header-metric-label">
+                          {item.subtitulo}
+                        </span>
+                      </div>
+                    );
+                  })}
                 </div>
               )}
             </div>
           ) : (
-            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
-              <h2 style={{ margin: 0, fontSize: '14px', color: '#64748b', fontWeight: '500' }}>
+            <div className={!isMobile ? 'hce-header-empty-state' : undefined} style={isMobile ? { display: 'flex', alignItems: 'center', justifyContent: 'space-between' } : undefined}>
+              <h2 className={!isMobile ? 'hce-header-empty-title' : undefined} style={isMobile ? { margin: 0, fontSize: '14px', color: '#64748b', fontWeight: '500' } : undefined}>
                 Ningún paciente seleccionado
               </h2>
               <button
                 type="button"
                 onClick={onOpenAgenda}
-                style={{
-                  display: 'inline-flex',
-                  alignItems: 'center',
-                  gap: '6px',
-                  padding: '6px 12px',
-                  borderRadius: '6px',
-                  backgroundColor: '#0284c7',
-                  border: 'none',
-                  color: '#ffffff',
-                  fontSize: '12px',
-                  fontWeight: '600',
-                  cursor: 'pointer',
-                }}
+                className={!isMobile ? 'hce-header-empty-btn' : undefined}
+                style={
+                  isMobile
+                    ? {
+                        display: 'inline-flex',
+                        alignItems: 'center',
+                        gap: '6px',
+                        padding: '6px 12px',
+                        borderRadius: '6px',
+                        backgroundColor: '#0284c7',
+                        border: 'none',
+                        color: '#ffffff',
+                        fontSize: '12px',
+                        fontWeight: '600',
+                        cursor: 'pointer',
+                      }
+                    : undefined
+                }
               >
                 <Calendar size={15} />
                 Lista de Citas

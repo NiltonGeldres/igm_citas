@@ -1,33 +1,31 @@
-// src/components/AtencionExamen/AtencionMedicaExamen.js
 import React, { useState, useEffect, useRef, useMemo, useCallback } from 'react';
-import AutoCompleteInput from '../common/AutoCompleteInput'; 
-import Styles from '../../../Styles'; 
-import { Trash2, Layers, CheckSquare, Square, Search, X } from 'lucide-react'; 
+import AutoCompleteInput from '../common/AutoCompleteInput';
+import { Trash2, Layers, CheckSquare, Square, Search, X } from 'lucide-react';
 import { AtencionMedicaExamenService } from './AtencionMedicaExamenService';
 import { v4 as uuidv4 } from 'uuid';
 
-function AtencionMedicaExamenPanel({ 
-  content = [], 
-  onContentChange, 
-  onModalMessage, 
-  diagnosticosDisponibles = [] 
+function AtencionMedicaExamenPanel({
+  content = [],
+  onContentChange,
+  onModalMessage,
+  diagnosticosDisponibles = [],
+  version = 'v1',
+  variant = 'default',
 }) {
-  const title = "Plan de Trabajo / Exámenes";
+  const title = 'Plan de Trabajo / Exámenes';
   const [mostrarBuscador, setMostrarBuscador] = useState(false);
   const [tipoBusqueda, setTipoBusqueda] = useState('INDIVIDUAL'); // 'INDIVIDUAL' | 'PAQUETE'
-  const [dropdownAbiertoId, setDropdownAbiertoId] = useState(null); 
+  const [dropdownAbiertoId, setDropdownAbiertoId] = useState(null);
   const [paquetesDisponibles, setPaquetesDisponibles] = useState([]);
   const [cargandoPaquete, setCargandoPaquete] = useState(false);
 
   const searchRef = useRef(null);
   const dropdownRef = useRef(null);
 
-  // Normalización memorizada de contenidos
   const listaExamenes = useMemo(() => {
     return Array.isArray(content) ? content : [];
   }, [content]);
 
-  // Cargar paquetes al montar
   useEffect(() => {
     let isMounted = true;
     const cargarPaquetes = async () => {
@@ -35,14 +33,13 @@ function AtencionMedicaExamenPanel({
         const lista = await AtencionMedicaExamenService.obtenerListaPaquetes();
         if (isMounted) setPaquetesDisponibles(lista || []);
       } catch (error) {
-        console.error("Error al cargar lista de paquetes:", error);
+        console.error('Error al cargar lista de paquetes:', error);
       }
     };
     cargarPaquetes();
     return () => { isMounted = false; };
   }, []);
 
-  // Cierre de dropdowns y buscador al hacer clic fuera del componente
   useEffect(() => {
     function handleClickOutside(event) {
       if (searchRef.current && !searchRef.current.contains(event.target)) {
@@ -52,8 +49,8 @@ function AtencionMedicaExamenPanel({
         setDropdownAbiertoId(null);
       }
     }
-    document.addEventListener("mousedown", handleClickOutside);
-    return () => document.removeEventListener("mousedown", handleClickOutside);
+    document.addEventListener('mousedown', handleClickOutside);
+    return () => document.removeEventListener('mousedown', handleClickOutside);
   }, []);
 
   const fetchExamSuggestions = useCallback(async (query) => {
@@ -65,7 +62,6 @@ function AtencionMedicaExamenPanel({
     }
   }, [onModalMessage]);
 
-  // Agregar examen individual
   const handleAddExam = useCallback((examItem) => {
     if (!examItem) return;
 
@@ -73,7 +69,7 @@ function AtencionMedicaExamenPanel({
     const codigoReal = examItem.codigo || examItem.codigoExamen || 'S/C';
     const nombreReal = examItem.nombre || examItem.examen || examItem.label;
 
-    const existingExam = listaExamenes.find(item => 
+    const existingExam = listaExamenes.find(item =>
       String(item.idProducto) === String(idProdReal)
     );
 
@@ -97,7 +93,6 @@ function AtencionMedicaExamenPanel({
     setMostrarBuscador(false);
   }, [listaExamenes, onContentChange, onModalMessage]);
 
-  // Cargar exámenes por paquete
   const handleCargarPaquete = useCallback(async (e) => {
     const paqueteId = e.target.value;
     if (!paqueteId) return;
@@ -113,7 +108,7 @@ function AtencionMedicaExamenPanel({
       if (!examenesDelPaquete || examenesDelPaquete.length === 0) {
         if (onModalMessage) onModalMessage('El paquete seleccionado no contiene exámenes registrados.');
         setCargandoPaquete(false);
-        e.target.value = "";
+        e.target.value = '';
         return;
       }
 
@@ -151,11 +146,10 @@ function AtencionMedicaExamenPanel({
       if (onModalMessage) onModalMessage('Error al obtener el detalle del paquete seleccionado.');
     } finally {
       setCargandoPaquete(false);
-      e.target.value = "";
+      e.target.value = '';
     }
   }, [listaExamenes, paquetesDisponibles, onContentChange, onModalMessage]);
 
-  // Vinculación de Diagnóstico (Relación 1 a 1)
   const handleSelectDiagnostico = useCallback((examId, diagObj) => {
     const listaActualizada = listaExamenes.map(item => {
       if (item.id === examId) {
@@ -163,10 +157,10 @@ function AtencionMedicaExamenPanel({
         if (item.idDiagnostico === targetDiagId) {
           return { ...item, idDiagnostico: null, codigoCIE: '' };
         }
-        return { 
-          ...item, 
-          idDiagnostico: targetDiagId, 
-          codigoCIE: diagObj.codigoCIE || diagObj.codigo || 'S/C' 
+        return {
+          ...item,
+          idDiagnostico: targetDiagId,
+          codigoCIE: diagObj.codigoCIE || diagObj.codigo || 'S/C'
         };
       }
       return item;
@@ -180,70 +174,49 @@ function AtencionMedicaExamenPanel({
     onContentChange(listaActualizada);
   }, [listaExamenes, onContentChange]);
 
+  const individualModeClass = [
+    'hce-panel-examen__mode-btn',
+    tipoBusqueda === 'INDIVIDUAL' ? 'is-active' : '',
+  ]
+    .filter(Boolean)
+    .join(' ');
+
+  const paqueteModeClass = [
+    'hce-panel-examen__mode-btn',
+    tipoBusqueda === 'PAQUETE' ? 'is-active' : '',
+  ]
+    .filter(Boolean)
+    .join(' ');
+
   return (
-    <div style={Styles.medicalSection}>
-      {/* Cabecera Principal Compacta */}
-      <div style={{
-        display: 'flex',
-        justify: 'space-between',
-        alignItems: 'center',
-        marginBottom: '6px',
-        minHeight: '24px'
-      }}>
-        <label style={{ 
-          fontSize: '15px',
-          fontWeight: '600', 
-          color: '#475569', 
-          letterSpacing: '0.025em'
-        }}>
+    <div
+      className="hce-panel-examen"
+      data-version={version}
+      data-variant={variant}
+    >
+      {/* Cabecera Principal */}
+      <div className="hce-panel-examen__header">
+        <label className="hce-panel-examen__title">
           {title}
         </label>
 
         {/* Botón / Desplegable de Búsqueda */}
-        <div ref={searchRef} style={{ display: 'flex', alignItems: 'center', justifyContent: 'flex-end' }}>
+        <div ref={searchRef} className="hce-panel-examen__search-area">
           {mostrarBuscador ? (
-            <div style={{
-              display: 'flex',
-              flexDirection: 'column',
-              gap: '6px',
-              backgroundColor: '#f8fafc',
-              border: '1px solid #cbd5e1',
-              borderRadius: '6px',
-              padding: '6px',
-              width: '280px',
-              boxShadow: '0 2px 6px rgba(0,0,0,0.05)'
-            }}>
-              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                <div style={{ display: 'flex', gap: '4px' }}>
+            <div className="hce-panel-examen__search-box">
+              <div className="hce-panel-examen__search-top">
+                <div className="hce-panel-examen__mode-group">
                   <button
                     type="button"
                     onClick={() => setTipoBusqueda('INDIVIDUAL')}
-                    style={{
-                      padding: '2px 6px',
-                      fontSize: '15px',
-                      fontWeight: '600',
-                      borderRadius: '4px',
-                      border: 'none',
-                      cursor: 'pointer',
-                      backgroundColor: tipoBusqueda === 'INDIVIDUAL' ? '#e0f2fe' : 'transparent',
-                      color: tipoBusqueda === 'INDIVIDUAL' ? '#0369a1' : '#64748b'
-                    }}
+                    className={individualModeClass}
                   >
                     Examen
                   </button>
                   <button
                     type="button"
                     onClick={() => setTipoBusqueda('PAQUETE')}
-                    style={{
-                      padding: '2px 6px',
-                      fontSize: '15px',
-                      fontWeight: '600',
-                      borderRadius: '4px',
-                      border: 'none',
-                      cursor: 'pointer',
-                      backgroundColor: tipoBusqueda === 'PAQUETE' ? '#e0f2fe' : 'transparent',
-                      color: tipoBusqueda === 'PAQUETE' ? '#0369a1' : '#64748b'
-                    }}
+                    className={paqueteModeClass}
                   >
                     Paquete
                   </button>
@@ -251,9 +224,10 @@ function AtencionMedicaExamenPanel({
                 <button
                   type="button"
                   onClick={() => setMostrarBuscador(false)}
-                  style={{ border: 'none', background: 'transparent', color: '#94a3b8', cursor: 'pointer', padding: '0' }}
+                  aria-label="Cerrar buscador de exámenes"
+                  className="hce-panel-examen__close-btn"
                 >
-                  <X size={14} />
+                  <X size={14} strokeWidth={1.8} />
                 </button>
               </div>
 
@@ -269,18 +243,7 @@ function AtencionMedicaExamenPanel({
                   onChange={handleCargarPaquete}
                   defaultValue=""
                   disabled={cargandoPaquete}
-                  style={{
-                    width: '100%',
-                    height: '26px',
-                    padding: '0 6px',
-                    borderRadius: '4px',
-                    border: '1px solid #cbd5e1',
-                    backgroundColor: cargandoPaquete ? '#f1f5f9' : '#ffffff',
-                    fontSize: '15px',
-                    color: '#334155',
-                    outline: 'none',
-                    cursor: cargandoPaquete ? 'wait' : 'pointer'
-                  }}
+                  className="hce-panel-examen__package-select"
                 >
                   <option value="" disabled>
                     {cargandoPaquete ? 'Cargando...' : '-- Seleccionar Paquete --'}
@@ -300,22 +263,9 @@ function AtencionMedicaExamenPanel({
             <button
               type="button"
               onClick={() => setMostrarBuscador(true)}
-              style={{
-                display: 'inline-flex',
-                alignItems: 'center',
-                gap: '4px',
-                backgroundColor: '#ffffff',
-                border: '1px solid #cbd5e1',
-                borderRadius: '12px',
-                padding: '2px 8px',
-                color: '#2563eb',
-                fontSize: '11px',
-                fontWeight: '500',
-                cursor: 'pointer',
-                transition: 'all 0.15s ease'
-              }}
+              className="hce-panel-examen__add-btn"
             >
-              <Search size={12} strokeWidth={2.5} />
+              <Search size={13} strokeWidth={2} />
               <span>Añadir</span>
             </button>
           )}
@@ -324,176 +274,96 @@ function AtencionMedicaExamenPanel({
 
       {/* Lista de Registros */}
       {listaExamenes.length > 0 && (
-        <div style={{
-          border: '1px solid #e2e8f0',
-          borderRadius: '6px',
-          backgroundColor: '#ffffff'
-        }}>
+        <div className="hce-panel-examen__list">
           {listaExamenes.map((item, index) => {
             const tieneDxIncompleto = !item.idDiagnostico;
+            const dxButtonClass = [
+              'hce-panel-examen__dx-btn',
+              tieneDxIncompleto ? 'is-missing' : 'is-linked',
+            ]
+              .filter(Boolean)
+              .join(' ');
 
             return (
-              <div 
-                key={item.id} 
-                style={{
-                  position: 'relative',
-                  display: 'flex',
-                  alignItems: 'center',
-                  padding: '5px 8px',
-                  borderBottom: index === listaExamenes.length - 1 ? 'none' : '1px solid #f1f5f9',
-                  gap: '8px'
-                }}
-              >
-                {/* Action Button: Eliminar */}
+              <div key={item.id} className="hce-panel-examen__row">
+                {/* Eliminar */}
                 <button
                   type="button"
                   onClick={() => handleDeleteExam(item.id)}
                   title="Eliminar examen"
-                  style={{
-                    border: 'none',
-                    background: 'transparent',
-                    color: '#94a3b8',
-                    cursor: 'pointer',
-                    padding: '2px',
-                    display: 'flex',
-                    alignItems: 'center',
-                    borderRadius: '4px',
-                    transition: 'all 0.15s ease'
-                  }}
-                  onMouseEnter={(e) => {
-                    e.currentTarget.style.backgroundColor = '#fef2f2';
-                    e.currentTarget.style.color = '#ef4444';
-                  }}
-                  onMouseLeave={(e) => {
-                    e.currentTarget.style.backgroundColor = 'transparent';
-                    e.currentTarget.style.color = '#94a3b8';
-                  }}
+                  aria-label="Eliminar examen"
+                  className="hce-panel-examen__remove-btn"
                 >
-                  <Trash2 size={13} />
+                  <Trash2 size={14} strokeWidth={1.8} />
                 </button>
 
-                {/* Badge Correlativo */}
-                <span style={{
-                  display: 'inline-flex',
-                  alignItems: 'center',
-                  justify: 'center',
-                  width: '18px',
-                  height: '18px',
-                  borderRadius: '4px',
-                  fontSize: '15px',
-                  fontWeight: '700',
-                  backgroundColor: '#f1f5f9',
-                  color: '#64748b',
-                  flexShrink: 0
-                }}>
+                {/* Correlativo */}
+                <span className="hce-panel-examen__index">
                   {index + 1}
                 </span>
 
                 {/* Bloque Clínico */}
-                <div style={{ flex: 1, display: 'flex', flexDirection: 'column', gap: '2px', minWidth: 0 }}>
-                  
-                  {/* Fila 1: Descripción */}
-                  <div style={{ 
-                    fontSize: '15px',
-                    color: '#1e293b', 
-                    fontWeight: '500', 
-                    lineHeight: '1.3',
-                    whiteSpace: 'nowrap',
-                    overflow: 'hidden',
-                    textOverflow: 'ellipsis'
-                  }}>
+                <div className="hce-panel-examen__body">
+                  <div className="hce-panel-examen__label">
                     {item.label}
                   </div>
-                  
-                  {/* Fila 2: Metadata y Vinculación */}
-                  <div style={{ display: 'flex', alignItems: 'center', gap: '6px', flexWrap: 'wrap' }}>
-                    
-                    {/* Código de Examen */}
-                    <span style={{ 
-                      color: '#475569', 
-                      backgroundColor: '#f1f5f9', 
-                      padding: '1px 5px', 
-                      borderRadius: '4px', 
-                      fontSize: '15px',                      fontWeight: '600',
-                      border: '1px solid #e2e8f0',
-                      flexShrink: 0
-                    }}>
+
+                  <div className="hce-panel-examen__meta">
+                    <span className="hce-panel-examen__code-badge">
                       Cod: {item.codigoExamen}
                     </span>
 
-                    {/* Botón Vinculador de Diagnóstico */}
-                    <div style={{ position: 'relative' }} ref={dropdownAbiertoId === item.id ? dropdownRef : null}>
+                    <div
+                      className="hce-panel-examen__dx-wrapper"
+                      ref={dropdownAbiertoId === item.id ? dropdownRef : null}
+                    >
                       <button
                         type="button"
                         onClick={() => setDropdownAbiertoId(dropdownAbiertoId === item.id ? null : item.id)}
-                        style={{
-                          display: 'inline-flex',
-                          alignItems: 'center',
-                          gap: '3px',
-                          padding: '1px 5px',
-                          borderRadius: '4px',
-                          backgroundColor: tieneDxIncompleto ? '#fef2f2' : '#f0fdf4',
-                          border: tieneDxIncompleto ? '1px solid #fca5a5' : '1px solid #bbf7d0',
-                          color: tieneDxIncompleto ? '#dc2626' : '#16a34a',
-                          fontSize: '15px',
-                          fontWeight: '500',
-                          cursor: 'pointer'
-                        }}
+                        className={dxButtonClass}
                       >
-                        <Layers size={10} />
-                        {tieneDxIncompleto 
-                          ? 'Vincular Dx (Requerido)' 
-                          : `Dx: [${item.codigoCIE}]`}
+                        <Layers size={12} strokeWidth={2} />
+                        <span>
+                          {tieneDxIncompleto
+                            ? 'Vincular Dx (Requerido)'
+                            : `Dx: [${item.codigoCIE}]`}
+                        </span>
                       </button>
 
-                      {/* Dropdown de Diagnósticos Disponibles */}
                       {dropdownAbiertoId === item.id && (
-                        <div style={{
-                          position: 'absolute',
-                          top: '20px',
-                          left: 0,
-                          zIndex: 100,
-                          backgroundColor: '#ffffff',
-                          border: '1px solid #cbd5e1',
-                          borderRadius: '6px',
-                          boxShadow: '0 4px 12px rgba(0,0,0,0.1)',
-                          padding: '6px',
-                          width: '250px',
-                          maxHeight: '160px',
-                          overflowY: 'auto'
-                        }}>
-                          <div style={{ fontSize: '10px', color: '#64748b', fontWeight: '600', marginBottom: '4px', paddingBottom: '3px', borderBottom: '1px solid #f1f5f9' }}>
+                        <div className="hce-panel-examen__dropdown">
+                          <div className="hce-panel-examen__dropdown-title">
                             Seleccione el diagnóstico asociado:
                           </div>
                           {diagnosticosDisponibles.length === 0 ? (
-                            <div style={{ fontSize: '10px', color: '#94a3b8', padding: '4px', textAlign: 'center' }}>
-                              ⚠️ Registre diagnósticos en el panel superior.
+                            <div className="hce-panel-examen__dropdown-empty">
+                              Registre diagnósticos en el panel superior.
                             </div>
                           ) : (
                             diagnosticosDisponibles.map((diag) => {
                               const diagId = diag.idDiagnostico || diag.id;
                               const codigo = diag.codigoCIE || diag.codigo || 'S/C';
                               const seleccionado = String(item.idDiagnostico) === String(diagId);
+                              const optionClass = [
+                                'hce-panel-examen__dropdown-option',
+                                seleccionado ? 'is-selected' : '',
+                              ]
+                                .filter(Boolean)
+                                .join(' ');
 
                               return (
                                 <div
                                   key={diagId}
                                   onClick={() => handleSelectDiagnostico(item.id, diag)}
-                                  style={{
-                                    display: 'flex',
-                                    alignItems: 'center',
-                                    gap: '6px',
-                                    padding: '4px',
-                                    borderRadius: '4px',
-                                    cursor: 'pointer',
-                                    backgroundColor: seleccionado ? '#eff6ff' : 'transparent',
-                                    fontSize: '11px',
-                                    color: '#334155'
-                                  }}
+                                  className={optionClass}
                                 >
-                                  {seleccionado ? <CheckSquare size={12} color="#2563eb" /> : <Square size={12} color="#94a3b8" />}
-                                  <span style={{ fontWeight: '600', color: '#1e3a8a' }}>[{codigo}]</span>
-                                  <span style={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
+                                  {seleccionado
+                                    ? <CheckSquare size={13} color="#2563eb" />
+                                    : <Square size={13} color="#94a3b8" />}
+                                  <span className="hce-panel-examen__dropdown-code">
+                                    [{codigo}]
+                                  </span>
+                                  <span className="hce-panel-examen__dropdown-text">
                                     {diag.label || diag.diagnostico || diag.descripcion}
                                   </span>
                                 </div>
@@ -504,31 +374,20 @@ function AtencionMedicaExamenPanel({
                       )}
                     </div>
 
-                    {/* Desvincular Diagnóstico rápido */}
                     {item.idDiagnostico && (
-                      <span 
+                      <button
+                        type="button"
                         onClick={() => handleSelectDiagnostico(item.id, { idDiagnostico: item.idDiagnostico })}
                         title="Eliminar vinculación"
-                        style={{
-                          backgroundColor: '#eff6ff',
-                          color: '#2563eb',
-                          border: '1px solid #bfdbfe',
-                          borderRadius: '4px',
-                          padding: '0 4px',
-                          fontSize: '10px',
-                          fontWeight: '600',
-                          cursor: 'pointer',
-                          display: 'inline-flex',
-                          alignItems: 'center'
-                        }}
+                        aria-label={`Desvincular diagnóstico ${item.codigoCIE}`}
+                        className="hce-panel-examen__unlink-btn"
                       >
-                        {item.codigoCIE} <span style={{ marginLeft: '3px', color: '#ef4444' }}>×</span>
-                      </span>
+                        <span>{item.codigoCIE}</span>
+                        <span className="hce-panel-examen__unlink-x">×</span>
+                      </button>
                     )}
-
                   </div>
                 </div>
-
               </div>
             );
           })}
