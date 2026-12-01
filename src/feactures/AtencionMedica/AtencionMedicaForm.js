@@ -392,13 +392,27 @@ function AtencionMedicaForm() {
                       <span>Cargando Signos Vitales...</span>
                     </div>
                   ) : (
-                    <AtencionMedicaTriajePanel
+                /*    <AtencionMedicaTriajePanel
                       key={`triaje-${patientData.id}-${patientData.idCita || 'nuevo'}`}
                       content={sectionsData.PanelTriaje || []}
                       onContentChange={handleTriajeChange}
                       onModalMessage={showModalMessage}
                       idPacienteSeleccionado={patientData.id}
                     />
+                    */
+                <AtencionMedicaFirmaPanelV1
+                  sectionsData={sectionsData}
+                  patientData={patientData}
+                  crearPdfBorrador={crearPdfBorrador}
+                  showModalMessage={showModalMessage}
+                  estadoFirma={estadoFirma}
+                  jsonFirmadoUrl={urlJsonFirmadoBackend}
+                  rutaPdfFirmado={rutaPdfFirmado}
+                  documentosPdf={documentosPdf}
+                  guardarAtencionBorrador={guardarAtencionBorrador}
+                  refrescarEstadoFirma={refrescarEstadoFirma}
+                />
+
                   )}
                 </div>
               </div>
@@ -408,6 +422,13 @@ function AtencionMedicaForm() {
                   <h3 style={titleStyle}><span style={dotStyle} /> 2. ANAMNESIS / EXAMEN FÍSICO</h3>
                 </div>
                 <div style={{ flex: 1, overflowY: 'auto', display: 'flex', flexDirection: 'column', gap: '12px', paddingRight: '4px' }}>
+                    <AtencionMedicaTriajePanel
+                      key={`triaje-${patientData.id}-${patientData.idCita || 'nuevo'}`}
+                      content={sectionsData.PanelTriaje || []}
+                      onContentChange={handleTriajeChange}
+                      onModalMessage={showModalMessage}
+                      idPacienteSeleccionado={patientData.id}
+                    />                  
                   <AtencionMedicaSintomaPanel
                     content={sectionsData.PanelSintomas}
                     onContentChange={(newList) => handleSectionContentChange('PanelSintomas', newList)}

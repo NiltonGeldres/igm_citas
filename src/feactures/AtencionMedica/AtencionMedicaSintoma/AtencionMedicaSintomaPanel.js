@@ -136,7 +136,7 @@ const AtencionMedicaSintomasPanel = ({
       <div style={{ position: 'relative', width: '100%' }}>
         <textarea
           ref={textareaRef}
-          rows={2}
+          rows={1}
           style={{
             width: '100%',
             minHeight: '56px',
@@ -157,7 +157,7 @@ const AtencionMedicaSintomasPanel = ({
           onInput={handleInput}
           value={textoActual}
           onChange={(e) => actualizarTextoLibre(e.target.value)}
-          placeholder="Escriba o dicte los signos y síntomas cardinales referidos por el paciente (ej: cefalea, alzas térmicas, dolor abdominal...)"
+       //   placeholder="Escriba o dicte los signos y síntomas cardinales referidos por el paciente (ej: cefalea, alzas térmicas, dolor abdominal...)"
         />
 
         {/* Contador de caracteres */}

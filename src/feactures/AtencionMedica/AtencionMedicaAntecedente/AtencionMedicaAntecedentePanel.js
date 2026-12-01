@@ -149,9 +149,9 @@ const { startListening, stopListening, isListening, error } = useVoiceRecognitio
       <div style={{ position: 'relative', width: '100%' }}>
         <textarea
           ref={textareaRef}
-          rows={2}
+          rows={1}
           style={{
-            width: '100%',
+           width: '100%',
             minHeight: '56px',
             padding: '10px 52px 24px 12px',
             borderRadius: '8px',
@@ -170,7 +170,7 @@ const { startListening, stopListening, isListening, error } = useVoiceRecognitio
           onInput={handleInput}
           value={textoActual}
           onChange={(e) => actualizarTextoLibre(e.target.value)}
-          placeholder="HTA, RAM: Penicilina, cirugías previas..."
+         // placeholder="HTA, RAM: Penicilina, cirugías previas..."
         />
 
         {/* Contador de caracteres */}

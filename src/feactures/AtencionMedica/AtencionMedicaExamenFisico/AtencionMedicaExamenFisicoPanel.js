@@ -13,7 +13,7 @@ const AtencionMedicaExamenFisicoPanel = ({
   onContentChange,
   onModalMessage
 }) => {
-  const title = "Examen Físico Dirigido";
+  const title = "Examen Físico";
   const textareaRef = useRef(null);
 
   const listaExamenFisico = useMemo(() => {
@@ -134,7 +134,7 @@ const AtencionMedicaExamenFisicoPanel = ({
       <div style={{ position: 'relative', width: '100%' }}>
         <textarea
           ref={textareaRef}
-          rows={2}
+          rows={1}
           style={{
             width: '100%',
             minHeight: '56px',
@@ -155,7 +155,7 @@ const AtencionMedicaExamenFisicoPanel = ({
           onInput={handleInput}
           value={textoActual}
           onChange={(e) => actualizarTextoLibre(e.target.value)}
-          placeholder="Registre la evaluación de sistemas (cabeza, cuello, tórax, abdomen, extremidades), hallazgos patológicos relevantes o constantes vitales..."
+        //  placeholder="Registre la evaluación de sistemas (cabeza, cuello, tórax, abdomen, extremidades), hallazgos patológicos relevantes o constantes vitales..."
         />
 
         {/* Contador de caracteres */}

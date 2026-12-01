@@ -199,7 +199,7 @@ function AtencionMedicaTriajePanel({
                 display: 'flex',
                 alignItems: 'center',
                 justifyContent: 'space-between',
-                padding: '8px 10px',
+                padding: '0px 0px',
                 gap: '8px',
                 backgroundColor: index % 2 === 0 ? '#ffffff' : '#f8fafc',
                 borderBottom: index === contenidoOrdenado.length - 1 ? 'none' : '1px solid #e2e8f0'
