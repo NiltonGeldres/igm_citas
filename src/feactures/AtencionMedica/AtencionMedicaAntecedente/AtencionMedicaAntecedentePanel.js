@@ -85,7 +85,7 @@ const AtencionMedicaAntecedentesPanel = ({
       >
         <label
           style={{
-            fontSize: 'var(--hce-fs-label, 13px)',
+            fontSize: '15px',
             fontWeight: '700',
             color: '#334155',
             lineHeight: 'var(--hce-lh-ui, 1.35)'
@@ -108,7 +108,7 @@ const AtencionMedicaAntecedentesPanel = ({
             borderRadius: '8px',
             padding: '4px 10px',
             color: isListening ? '#dc2626' : '#0284c7',
-            fontSize: 'var(--hce-fs-meta, 12px)',
+            fontSize: '15px',
             fontWeight: '600',
             cursor: 'pointer',
             flexShrink: 0,
@@ -141,7 +141,7 @@ const AtencionMedicaAntecedentesPanel = ({
             borderRadius: '8px',
             border: isListening ? '1.5px solid #dc2626' : '1px solid #cbd5e1',
             backgroundColor: isListening ? '#fffafa' : '#ffffff',
-            fontSize: 'var(--hce-fs-body, 15px)',
+            fontSize: '15px',
             color: '#0f172a',
             lineHeight: 'var(--hce-lh-body, 1.45)',
             outline: 'none',

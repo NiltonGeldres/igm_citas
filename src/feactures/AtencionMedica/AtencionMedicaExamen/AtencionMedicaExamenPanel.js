@@ -191,7 +191,7 @@ function AtencionMedicaExamenPanel({
         minHeight: '24px'
       }}>
         <label style={{ 
-          fontSize: '11px', 
+          fontSize: '15px',
           fontWeight: '600', 
           color: '#475569', 
           letterSpacing: '0.025em'
@@ -220,7 +220,7 @@ function AtencionMedicaExamenPanel({
                     onClick={() => setTipoBusqueda('INDIVIDUAL')}
                     style={{
                       padding: '2px 6px',
-                      fontSize: '10px',
+                      fontSize: '15px',
                       fontWeight: '600',
                       borderRadius: '4px',
                       border: 'none',
@@ -236,7 +236,7 @@ function AtencionMedicaExamenPanel({
                     onClick={() => setTipoBusqueda('PAQUETE')}
                     style={{
                       padding: '2px 6px',
-                      fontSize: '10px',
+                      fontSize: '15px',
                       fontWeight: '600',
                       borderRadius: '4px',
                       border: 'none',
@@ -276,7 +276,7 @@ function AtencionMedicaExamenPanel({
                     borderRadius: '4px',
                     border: '1px solid #cbd5e1',
                     backgroundColor: cargandoPaquete ? '#f1f5f9' : '#ffffff',
-                    fontSize: '11px',
+                    fontSize: '15px',
                     color: '#334155',
                     outline: 'none',
                     cursor: cargandoPaquete ? 'wait' : 'pointer'
@@ -380,7 +380,7 @@ function AtencionMedicaExamenPanel({
                   width: '18px',
                   height: '18px',
                   borderRadius: '4px',
-                  fontSize: '10px',
+                  fontSize: '15px',
                   fontWeight: '700',
                   backgroundColor: '#f1f5f9',
                   color: '#64748b',
@@ -394,7 +394,7 @@ function AtencionMedicaExamenPanel({
                   
                   {/* Fila 1: Descripción */}
                   <div style={{ 
-                    fontSize: '12px', 
+                    fontSize: '15px',
                     color: '#1e293b', 
                     fontWeight: '500', 
                     lineHeight: '1.3',
@@ -414,8 +414,7 @@ function AtencionMedicaExamenPanel({
                       backgroundColor: '#f1f5f9', 
                       padding: '1px 5px', 
                       borderRadius: '4px', 
-                      fontSize: '10px',
-                      fontWeight: '600',
+                      fontSize: '15px',                      fontWeight: '600',
                       border: '1px solid #e2e8f0',
                       flexShrink: 0
                     }}>
@@ -436,7 +435,7 @@ function AtencionMedicaExamenPanel({
                           backgroundColor: tieneDxIncompleto ? '#fef2f2' : '#f0fdf4',
                           border: tieneDxIncompleto ? '1px solid #fca5a5' : '1px solid #bbf7d0',
                           color: tieneDxIncompleto ? '#dc2626' : '#16a34a',
-                          fontSize: '10px',
+                          fontSize: '15px',
                           fontWeight: '500',
                           cursor: 'pointer'
                         }}

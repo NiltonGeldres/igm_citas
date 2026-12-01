@@ -113,7 +113,7 @@ function AtencionMedicaTriajePanel({
       >
         <label
           style={{
-            fontSize: '13px',
+            fontSize: '15px',
             fontWeight: '700',
             color: '#334155',
             lineHeight: '1.3'

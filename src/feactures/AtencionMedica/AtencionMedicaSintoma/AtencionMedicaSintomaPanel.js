@@ -13,7 +13,7 @@ const AtencionMedicaSintomasPanel = ({
   onContentChange,
   onModalMessage
 }) => {
-  const title = "Enfermedad Actual / Síntomas Principales / Motivo de Consulta";
+  const title = "Enfermedad / Síntomas / Motivo de Consulta";
   const textareaRef = useRef(null);
 
   const listaSintomas = useMemo(() => {
@@ -86,7 +86,7 @@ const AtencionMedicaSintomasPanel = ({
       >
         <label
           style={{
-            fontSize: 'var(--hce-fs-label, 13px)',
+            fontSize: '15px',
             fontWeight: '700',
             color: '#334155',
             lineHeight: 'var(--hce-lh-ui, 1.35)',
@@ -111,7 +111,7 @@ const AtencionMedicaSintomasPanel = ({
             borderRadius: '8px',
             padding: '4px 10px',
             color: isListening ? '#dc2626' : '#0284c7',
-            fontSize: 'var(--hce-fs-meta, 12px)',
+            fontSize: '15px',
             fontWeight: '600',
             cursor: 'pointer',
             flexShrink: 0,

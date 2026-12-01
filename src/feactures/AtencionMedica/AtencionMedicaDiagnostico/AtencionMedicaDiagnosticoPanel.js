@@ -94,9 +94,9 @@ function AtencionMedicaDiagnosticoPanel({
         minHeight: '24px'
       }}>
         <label style={{ 
-          fontSize: '11px', 
+          fontSize: '15px', 
           fontWeight: '600', 
-          color: '#475569', 
+          color: '#334155', 
           letterSpacing: '0.025em'
         }}>
           {title}
@@ -141,7 +141,7 @@ function AtencionMedicaDiagnosticoPanel({
                 borderRadius: '12px',
                 padding: '2px 8px',
                 color: '#2563eb',
-                fontSize: '11px',
+                fontSize: '15px',
                 fontWeight: '500',
                 cursor: 'pointer',
                 transition: 'all 0.15s ease'
@@ -214,7 +214,7 @@ function AtencionMedicaDiagnosticoPanel({
                   width: '18px',
                   height: '18px',
                   borderRadius: '4px',
-                  fontSize: '10px',
+                  fontSize: '15px',
                   fontWeight: '700',
                   backgroundColor: '#f1f5f9',
                   color: '#64748b',
@@ -228,7 +228,7 @@ function AtencionMedicaDiagnosticoPanel({
                   
                   {/* Fila 1: Descripción del Diagnóstico */}
                   <div style={{ 
-                    fontSize: '12px', 
+                    fontSize: 'var(--hce-fs-body, 15px)',
                     color: '#1e293b', 
                     fontWeight: '500', 
                     lineHeight: '1.3',
@@ -248,7 +248,7 @@ function AtencionMedicaDiagnosticoPanel({
                       backgroundColor: '#f1f5f9', 
                       padding: '1px 5px', 
                       borderRadius: '4px', 
-                      fontSize: '10px',
+                      fontSize: 'var(--hce-fs-body, 15px)',
                       fontWeight: '600',
                       border: '1px solid #e2e8f0',
                       flexShrink: 0
@@ -264,7 +264,7 @@ function AtencionMedicaDiagnosticoPanel({
                         ...selectStyle,
                         padding: '2px 6px',
                         borderRadius: '4px',
-                        fontSize: '11px',
+                        fontSize: 'var(--hce-fs-body, 15px)',
                         color: '#334155',
                         width: '120px',
                         outline: 'none',
@@ -285,7 +285,7 @@ function AtencionMedicaDiagnosticoPanel({
 
                     {/* Alerta en línea */}
                     {!item.clasificacion && (
-                      <span style={{ color: '#dc2626', fontSize: '10px', fontWeight: '600' }}>
+                      <span style={{ color: '#dc2626', fontSize: 'var(--hce-fs-body, 15px)', fontWeight: '600' }}>
                         ⚠️ Requerido
                       </span>
                     )}

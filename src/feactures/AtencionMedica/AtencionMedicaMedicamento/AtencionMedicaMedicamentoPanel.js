@@ -237,7 +237,7 @@ function AtencionMedicaMedicamentoPanel({
         minHeight: '24px'
       }}>
         <label style={{ 
-          fontSize: '11px', 
+          fontSize: '15px', 
           fontWeight: '600', 
           color: '#475569', 
           letterSpacing: '0.025em'
@@ -266,7 +266,7 @@ function AtencionMedicaMedicamentoPanel({
                     onClick={() => setTipoBusqueda('INDIVIDUAL')}
                     style={{
                       padding: '2px 6px',
-                      fontSize: '10px',
+                      fontSize: '15px',
                       fontWeight: '600',
                       borderRadius: '4px',
                       border: 'none',
@@ -282,7 +282,7 @@ function AtencionMedicaMedicamentoPanel({
                     onClick={() => setTipoBusqueda('PAQUETE')}
                     style={{
                       padding: '2px 6px',
-                      fontSize: '10px',
+                      fontSize: '15px',
                       fontWeight: '600',
                       borderRadius: '4px',
                       border: 'none',
@@ -322,7 +322,7 @@ function AtencionMedicaMedicamentoPanel({
                     borderRadius: '4px',
                     border: '1px solid #cbd5e1',
                     backgroundColor: cargandoPaquete ? '#f1f5f9' : '#ffffff',
-                    fontSize: '11px',
+                    fontSize: '15px',
                     color: '#334155',
                     outline: 'none',
                     cursor: cargandoPaquete ? 'wait' : 'pointer'
@@ -355,7 +355,7 @@ function AtencionMedicaMedicamentoPanel({
                 borderRadius: '12px',
                 padding: '2px 8px',
                 color: '#2563eb',
-                fontSize: '11px',
+                fontSize: '15px',
                 fontWeight: '500',
                 cursor: 'pointer',
                 transition: 'all 0.15s ease'
@@ -451,7 +451,7 @@ function AtencionMedicaMedicamentoPanel({
                   width: '18px',
                   height: '18px',
                   borderRadius: '4px',
-                  fontSize: '10px',
+                  fontSize: '15px',
                   fontWeight: '700',
                   backgroundColor: '#f1f5f9',
                   color: '#64748b',
@@ -465,9 +465,9 @@ function AtencionMedicaMedicamentoPanel({
                   
                   {/* Fila 1: Descripción */}
                   <div style={{ 
-                    fontSize: '12px', 
-                    color: '#1e293b', 
-                    fontWeight: '500', 
+                    color: '#0f172a',
+                    fontSize: '15px', 
+                    fontWeight: '700',
                     lineHeight: '1.3',
                     whiteSpace: 'nowrap',
                     overflow: 'hidden',
