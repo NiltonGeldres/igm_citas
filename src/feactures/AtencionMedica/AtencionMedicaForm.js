@@ -148,7 +148,7 @@ function AtencionMedicaForm() {
         lineHeight: '1.4',
       }}
     >
-      {/* 1. SECCIÓN FIJA SUPERIOR */}
+      {/* 1. SECCIÓN FIJA SUPERIOR 
       <AtencionMedicaHeader
         patientData={patientData}
         estadoGuardado={estadoGuardado}
@@ -157,7 +157,7 @@ function AtencionMedicaForm() {
         activeTab={activeTab}
         setActiveTab={setActiveTab}
       />
-
+*/}
       {/* 2. ÁREA CENTRAL */}
       <div
         className="scrollable-content-container-hce"
@@ -176,6 +176,11 @@ function AtencionMedicaForm() {
         {patientData.id ? (
           isMobile ? (
             <VistaMovilV1
+              handleOpenHistoriaClinica={handleOpenHistoriaClinica}
+              setIsAgendaOpen={setIsAgendaOpen}
+              estadoGuardado={estadoGuardado}
+              onOpenHistoriaClinica={handleOpenHistoriaClinica}
+              setActiveTab={setActiveTab}
               activeTab={activeTab}
               tabsOrder={TABS_ORDER}
               currentIndex={currentIndex}
@@ -208,7 +213,13 @@ function AtencionMedicaForm() {
             />
           ) : (
             <VistaEscritorioV1
+              handleOpenHistoriaClinica={handleOpenHistoriaClinica}
+              setIsAgendaOpen={setIsAgendaOpen}
+              setActiveTab={setActiveTab}
+              activeTab={activeTab}
               patientData={patientData}
+              estadoGuardado={estadoGuardado}
+              onOpenHistoriaClinica={handleOpenHistoriaClinica}
               sectionsData={sectionsData}
               cargandoTriaje={cargandoTriaje}
               handleTriajeChange={handleTriajeChange}
@@ -266,6 +277,7 @@ function AtencionMedicaForm() {
           </div>
         )}
       </div>
+
 
       {/* 3. BOTÓN GUARDAR FLOTANTE */}
       {patientData?.idPaciente && (estadoFirma === "BORRADOR" || !estadoFirma) && (

@@ -10,10 +10,19 @@ import AtencionMedicaMedicamentoPanel from '../AtencionMedicaMedicamento/Atencio
 import AtencionMedicaAltaPanel from '../AtencionMedicaAlta/AtencionMedicaAltaPanel';
 import AtencionMedicaFirmaPanelV1 from '../AtencionMedicaFirma/AtencionMedicaFirmaPanelV1';
 import AtencionMedicaHistoriaClinicaDrawer from '../AtencionMedicaHistoriaCllinica/AtencionMedicaHistoriaClinicaDrawer';
-
+import AtencionMedicaHeader from './AtencionMedicaHeader';
+import AtencionMedicaHeaderEscritorio from './AtencionMedicaHeaderEscritorio';
 
 
 function VistaEscritorioV1({
+  onOpenAgenda,
+  setActiveTab,
+  activeTab,
+  estadoGuardado,
+  handleOpenHistoriaClinica,
+
+
+  setIsAgendaOpen,              
   patientData,
   sectionsData,
   cargandoTriaje,
@@ -43,13 +52,28 @@ function VistaEscritorioV1({
   pkiBadgeStyle,
 }) {
   return (
-    /* ================= VISTA ESCRITORIO / PC ================= */
+    
+<div style={{ display: 'flex', flexDirection: 'column', gap: '16px', width: '100%' }}>
+      {/* 1. CABECERA SUPERIOR DE ESCRITORIO */}
+      <div style={{ width: '100%' }}>
+        <AtencionMedicaHeaderEscritorio
+          patientData={patientData}
+          estadoGuardado={estadoGuardado}
+          onOpenAgenda={() => setIsAgendaOpen(true)}
+          onOpenHistoriaClinica={handleOpenHistoriaClinica}
+          activeTab={activeTab}
+          setActiveTab={setActiveTab}
+        />
+      </div>
+
     <div style={{
       display: 'grid',
       gridTemplateColumns: 'repeat(3, 1fr)',
       gap: '16px',
       alignItems: 'stretch'
     }}>
+
+
       <div style={cardStylePCFixed}>
         <div style={cardHeaderStyle}>
           <h3 style={titleStyle}><span style={dotStyle} /> 1. TRIAJE & SIGNOS VITALES</h3>
@@ -61,6 +85,7 @@ function VistaEscritorioV1({
               <span>Cargando Signos Vitales...</span>
             </div>
           ) : (
+            
             <AtencionMedicaTriajePanel
               key={`triaje-${patientData.id}-${patientData.idCita || 'nuevo'}`}
               content={sectionsData.PanelTriaje || []}
@@ -184,6 +209,8 @@ function VistaEscritorioV1({
         onCopiarReceta={handleCopiarReceta}
       />
     </div>
+ </div>
+
   );
 }
 

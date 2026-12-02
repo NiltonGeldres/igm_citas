@@ -473,7 +473,7 @@ function AtencionMedicaHeader({
           )}
         </div>
 
-        {/* NAVEGACIÓN EN MÓVIL */}
+        {/* NAVEGACIÓN EN MÓVIL 
         {isMobile && (
           <div style={{ backgroundColor: 'transparent' }}>
             <div style={{ borderTop: '1px solid rgba(2, 132, 199, 0.14)' }} />
@@ -483,7 +483,7 @@ function AtencionMedicaHeader({
               isDisabled={!patientData?.id}
             />
           </div>
-        )}
+        )}*/}
       </div>
     </div>
   );
