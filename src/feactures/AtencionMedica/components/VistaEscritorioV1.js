@@ -1,4 +1,4 @@
-import { RefreshCw } from 'lucide-react';
+import { RefreshCw, Save } from 'lucide-react';
 
 import AtencionMedicaTriajePanel from '../AtencionMedicaTriaje/AtencionMedicaTriajePanel';
 import AtencionMedicaAntecedentePanel from '../AtencionMedicaAntecedente/AtencionMedicaAntecedentePanel';
@@ -10,9 +10,7 @@ import AtencionMedicaMedicamentoPanel from '../AtencionMedicaMedicamento/Atencio
 import AtencionMedicaAltaPanel from '../AtencionMedicaAlta/AtencionMedicaAltaPanel';
 import AtencionMedicaFirmaPanelV1 from '../AtencionMedicaFirma/AtencionMedicaFirmaPanelV1';
 import AtencionMedicaHistoriaClinicaDrawer from '../AtencionMedicaHistoriaCllinica/AtencionMedicaHistoriaClinicaDrawer';
-import AtencionMedicaHeader from './AtencionMedicaHeader';
 import AtencionMedicaHeaderEscritorio from './AtencionMedicaHeaderEscritorio';
-
 
 function VistaEscritorioV1({
   onOpenAgenda,
@@ -198,6 +196,21 @@ function VistaEscritorioV1({
           refrescarEstadoFirma={refrescarEstadoFirma}
         />
       </div>
+      
+      {/* 3. BOTÓN GUARDAR FLOTANTE */}
+      {patientData?.idPaciente && (estadoFirma === "BORRADOR" || !estadoFirma) && (
+        <button
+          type="button"
+          onClick={guardarAtencionBorrador}
+          className="hce-floating-action-button"
+          title="Finalizar y Guardar Atención"
+          aria-label="Finalizar y Guardar Atención"
+        >
+          <Save size={28} color="#ffffff" strokeWidth={2} />
+          <span className="fab-tooltip">{"Guardar atencion borrador" || "Guardar nueva atencion"}</span>
+        </button>
+      )}
+
 
       <AtencionMedicaHistoriaClinicaDrawer
         isOpen={isHistoriaClinicaOpen}

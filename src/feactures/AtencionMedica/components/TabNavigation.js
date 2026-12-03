@@ -1,4 +1,5 @@
 import React from 'react';
+
 import {
   Activity,
   Stethoscope,
@@ -32,7 +33,8 @@ function EstadoIndicador({ estado }) {
   return <Check size={14} color="#94a3b8" strokeWidth={2} style={{ flexShrink: 0, marginTop: '2px' }} />;
 }
 
-export const VistaMovilTabNavigationV1 = ({
+//export const VistaMovilTabNavigationV1 = ({
+export const TabNavigation = ({
   secciones = [],
   activeTab,
   onSelectTab,
@@ -41,8 +43,8 @@ export const VistaMovilTabNavigationV1 = ({
   version = 'v1',
   variant = 'default',
 }) => {
+  
   const handleSelect = onSelectTab || setActiveTab;
-
   const handleToggle = (id) => {
     if (isDisabled || typeof handleSelect !== 'function') return;
     handleSelect(activeTab === id ? null : id);
@@ -163,4 +165,5 @@ export const VistaMovilTabNavigationV1 = ({
   );
 };
 
-export default VistaMovilTabNavigationV1;
+//export default VistaMovilTabNavigationV1;
+export default TabNavigation;

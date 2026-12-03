@@ -1,5 +1,5 @@
-import React from 'react';
-import { RefreshCw, X } from 'lucide-react';
+import React, { useState, useEffect } from 'react';
+import { RefreshCw, X, Save, Check } from 'lucide-react';
 
 import AtencionMedicaTriajePanel from '../AtencionMedicaTriaje/AtencionMedicaTriajePanel';
 import AtencionMedicaAntecedentePanel from '../AtencionMedicaAntecedente/AtencionMedicaAntecedentePanel';
@@ -23,8 +23,44 @@ const TITULOS_VENTANA = {
   signature: '7. Firma Digital y Cierre',
 };
 
-function VentanaEmergenteMovil({  activeTab, onClose, titleStyle, dotStyle, children }) {
+function VentanaEmergenteMovil({
+  activeTab,
+  onClose,
+  titleStyle,
+  dotStyle,
+  estadoGuardado,
+  guardarAtencionBorrador,
+  children,
+}) {
+  const [confirmacionRapida, setConfirmacionRapida] = useState(false);
+
+  useEffect(() => {
+    setConfirmacionRapida(false);
+  }, [activeTab]);
+
+  useEffect(() => {
+    if (!confirmacionRapida) return;
+    const timer = setTimeout(() => setConfirmacionRapida(false), 2200);
+    return () => clearTimeout(timer);
+  }, [confirmacionRapida]);
+
   if (!activeTab) return null;
+/*
+  const handleGuardarRapido = async () => {
+    if (!guardarAtencionBorrador || estadoGuardado === 'saving') return;
+    setConfirmacionRapida(true);
+    await guardarAtencionBorrador(false);
+  };
+*/
+  const handleGuardarRapido = async () => {
+  if (!guardarAtencionBorrador || estadoGuardado === 'saving' || estadoGuardado === 'SAVING') {
+    return;
+  }
+  setConfirmacionRapida(true);
+  await guardarAtencionBorrador(false, { silencioso: true });
+};
+
+  const mostrarFooterGuardado = activeTab !== 'signature';
 
   return (
     <div
@@ -60,6 +96,7 @@ function VentanaEmergenteMovil({  activeTab, onClose, titleStyle, dotStyle, chil
           boxSizing: 'border-box',
         }}
       >
+        {/* Cabecera del modal */}
         <div
           style={{
             display: 'flex',
@@ -96,6 +133,7 @@ function VentanaEmergenteMovil({  activeTab, onClose, titleStyle, dotStyle, chil
           </button>
         </div>
 
+        {/* Cuerpo del panel */}
         <div
           style={{
             padding: '14px',
@@ -106,6 +144,91 @@ function VentanaEmergenteMovil({  activeTab, onClose, titleStyle, dotStyle, chil
         >
           {children}
         </div>
+
+        {/* Guardado rápido dentro del panel */}
+        {mostrarFooterGuardado && (
+          <div
+            style={{
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'space-between',
+              gap: '8px',
+              padding: '10px 14px',
+              borderTop: '1px solid #e2e8f0',
+              backgroundColor: '#f8fafc',
+            }}
+          >
+            <div
+              style={{
+                display: 'flex',
+                alignItems: 'center',
+                gap: '4px',
+                fontSize: '11px',
+                fontWeight: '600',
+                color:
+                  estadoGuardado === 'saving'
+                    ? '#0284c7'
+                    : estadoGuardado === 'saved' || confirmacionRapida
+                    ? '#16a34a'
+                    : '#64748b',
+                minWidth: 0,
+              }}
+            >
+              {(estadoGuardado === 'saved' || confirmacionRapida) &&
+                estadoGuardado !== 'saving' && <Check size={13} />}
+              <span>
+                {estadoGuardado === 'saving'
+                  ? 'Guardando...'
+                  : confirmacionRapida || estadoGuardado === 'saved'
+                  ? 'Borrador guardado'
+                  : 'Listo para guardar'}
+              </span>
+            </div>
+
+            <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flexShrink: 0 }}>
+              <button
+                type="button"
+                onClick={handleGuardarRapido}
+                disabled={estadoGuardado === 'saving'}
+                style={{
+                  display: 'inline-flex',
+                  alignItems: 'center',
+                  gap: '5px',
+                  padding: '7px 12px',
+                  borderRadius: '8px',
+                  border: '1px solid #0284c7',
+                  backgroundColor: estadoGuardado === 'saving' ? '#e2e8f0' : '#0284c7',
+                  color: estadoGuardado === 'saving' ? '#64748b' : '#ffffff',
+                  fontSize: '11.5px',
+                  fontWeight: '700',
+                  cursor: estadoGuardado === 'saving' ? 'not-allowed' : 'pointer',
+                  whiteSpace: 'nowrap',
+                }}
+              >
+                <Save size={13} />
+                <span>Guardar borrador</span>
+              </button>
+
+              <button
+                type="button"
+                onClick={onClose}
+                style={{
+                  padding: '7px 11px',
+                  borderRadius: '8px',
+                  border: '1px solid #cbd5e1',
+                  backgroundColor: '#ffffff',
+                  color: '#334155',
+                  fontSize: '11.5px',
+                  fontWeight: '600',
+                  cursor: 'pointer',
+                  whiteSpace: 'nowrap',
+                }}
+              >
+                Cerrar
+              </button>
+            </div>
+          </div>
+        )}
       </div>
     </div>
   );
@@ -147,7 +270,6 @@ function VistaMovilV1({
   const cerrarVentana = () => seleccionarTab?.(null);
 
   return (
-    /* ================= VISTA MÓVIL ================= */
     <div
       style={{
         display: 'flex',
@@ -159,7 +281,6 @@ function VistaMovilV1({
         boxSizing: 'border-box',
       }}
     >
-      {/* Cabecera Móvil */}
       <div style={{ width: '100%' }}>
         <AtencionMedicaHeaderMovil
           patientData={patientData}
@@ -169,7 +290,6 @@ function VistaMovilV1({
         />
       </div>
 
-      {/* Flujo principal: AtencionMedicaFirmaPanelV1 -> ResumenClinicoBorradorCard -> VistaMovilTabNavigationV1 */}
       <div style={{ backgroundColor: 'transparent' }}>
         <div style={{ borderTop: '1px solid rgba(2, 132, 199, 0.14)' }} />
         <AtencionMedicaFirmaPanelV1
@@ -189,12 +309,13 @@ function VistaMovilV1({
         />
       </div>
 
-      {/* Ventana emergente a demanda según la sección activa */}
       <VentanaEmergenteMovil
         activeTab={activeTab}
         onClose={cerrarVentana}
         titleStyle={titleStyle}
         dotStyle={dotStyle}
+        estadoGuardado={estadoGuardado}
+        guardarAtencionBorrador={guardarAtencionBorrador}
       >
         {activeTab === 'triaje' &&
           (cargandoTriaje ? (

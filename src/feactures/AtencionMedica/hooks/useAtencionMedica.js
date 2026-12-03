@@ -16,7 +16,6 @@ export const ESTADOS_ATENCION = {
 export const useAtencionMedica = () => {
   const { user } = useAuth();
   const [cargando, setCargando] = useState(false);
-
   const [rutaPdfFirmado, setRutaPdfFirmado] = useState(null);
   const [urlJsonFirmadoBackend] = useState(null);
 
@@ -31,7 +30,7 @@ export const useAtencionMedica = () => {
   const [estadoFirma, setEstadoFirma] = useState(ESTADOS_ATENCION.BORRADOR);
   const [estadoGuardado, setEstadoGuardado] = useState('IDLE');
   
-  const [activeTab, setActiveTab] = useState('triaje');
+  const [activeTab, setActiveTab] = useState(null);
   const [subTabFirma, setSubTabFirma] = useState('vista-ficha');
   const [modalMessage, setModalMessage] = useState('');
   const [isAgendaOpen, setIsAgendaOpen] = useState(false);
@@ -129,6 +128,64 @@ export const useAtencionMedica = () => {
     }
   }, [patientData.id]);
 
+  const guardarAtencionBorrador = useCallback(
+    async (esAutoSave = false, { silencioso = false } = {}) => {
+      const modoDiscreto = Boolean(esAutoSave || silencioso);
+
+      try {
+        if (modoDiscreto) {
+          setEstadoGuardado('SAVING');
+        } else {
+          setCargando(true);
+        }
+
+        const payload = AtencionMedicaMapper.uiToApiRequest(
+          patientData,
+          sectionsData,
+          contextoUsuario
+        );
+        payload.estado = ESTADOS_ATENCION.BORRADOR;
+
+        let respuesta;
+        const idAtencionExistente = patientData?.idAtencion;
+
+        if (!idAtencionExistente) {
+          respuesta = await AtencionMedicaService.crearAtencionBorrador(payload);
+          if (respuesta?.idAtencion) {
+            setPatientData((prev) => ({ ...prev, idAtencion: respuesta.idAtencion }));
+          }
+        } else {
+          respuesta = await AtencionMedicaService.actualizarAtencionBorrador(
+            idAtencionExistente,
+            payload
+          );
+        }
+
+        setEstadoFirma(respuesta.estadoFirma);
+        setDocumentosPdf(extraerDocumentosPdf(respuesta));
+
+        if (modoDiscreto) {
+          setEstadoGuardado('SAVED');
+        } else {
+          showModalMessage('Borrador guardado correctamente.');
+        }
+
+        return respuesta;
+      } catch (error) {
+        console.error('Error al guardar borrador:', error);
+        if (modoDiscreto) {
+          setEstadoGuardado('ERROR');
+        } else {
+          showModalMessage(`Error al guardar borrador: ${error.message}`);
+        }
+      } finally {
+        setCargando(false);
+      }
+    },
+    [patientData, sectionsData, contextoUsuario]
+  );
+
+  /*
   const guardarAtencionBorrador = useCallback(async (esAutoSave = false) => {
     try {
       if (esAutoSave) {
@@ -172,6 +229,8 @@ export const useAtencionMedica = () => {
       setCargando(false);
     }
   }, [patientData, sectionsData, contextoUsuario]);
+*/
+
 /*
   const crearPdfBorrador = async () => {
     const errores = validarCamposObligatoriosClinicos();

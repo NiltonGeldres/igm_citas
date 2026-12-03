@@ -196,7 +196,6 @@ export function AtencionMedicaFirmaPanelV1({
 
   return (
     <div style={{ width: '100%' }}>
-      {estadoFirma}
       {estadoFirma === "BORRADOR" ? (
         
         <div style={{ backgroundColor: '#ffffff', borderRadius: '12px', border: '1px solid #e2e8f0', padding: '20px', display: 'flex', flexDirection: 'column', gap: '20px' }}>

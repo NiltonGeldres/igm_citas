@@ -2724,3 +2724,81 @@
     background-color: transparent;
   }
 }
+
+
+
+/* ==========================================================================
+   BOTÓN FLOTANTE DE GUARDADO FIJO (FAB)
+   ========================================================================== */
+
+.hce-floating-action-button {
+  position: fixed;
+  bottom: 84px;
+  right: 16px;
+  width: 56px;
+  height: 56px;
+  background-color: #04417a;
+  border-radius: 50%;
+  border: none;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  box-shadow: 0 4px 20px rgba(4, 65, 122, 0.45), 0 2px 8px rgba(0, 0, 0, 0.15);
+  cursor: pointer;
+  z-index: 900;
+  transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.hce-floating-action-button:hover {
+  background-color: #03325e;
+  transform: scale(1.08) translateY(-2px);
+  box-shadow: 0 6px 20px rgba(4, 65, 122, 0.5);
+}
+
+.hce-floating-action-button:active {
+transform: scale(0.94) translateY(0);
+}
+
+/* Tooltip opcional descriptivo al mantener el mouse encima */
+.fab-tooltip {
+  position: absolute;
+  right: 72px;
+  background-color: #1e293b;
+  color: #ffffff;
+  padding: 6px 12px;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 500;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.15s ease;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+}
+
+.hce-floating-action-button:hover .fab-tooltip {
+  opacity: 1;
+}
+
+/* Sincronización visual refinada */
+.status-cloud-indicator {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: 12px;
+  font-size: 12px;
+  font-weight: 600;
+  background-color: #f1f5f9;
+  margin-left: auto;
+}
+.status-cloud-indicator.sync-saved { color: #16a34a; background-color: #dcfce7; }
+.status-cloud-indicator.sync-saving { color: #0284c7; background-color: #e0f2fe; }
+
+.spinner-sync {
+  animation: hceSpin 1.2s linear infinite;
+}
+@keyframes hceSpin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
