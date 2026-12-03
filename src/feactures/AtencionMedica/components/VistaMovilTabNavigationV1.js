@@ -154,7 +154,7 @@ export const VistaMovilTabNavigationV1 = ({
               <span
                 style={{
                   fontFamily: FUENTE_MOVIL,
-                  fontSize: '15px',
+                  fontSize: '16px',
                   fontWeight: '600',
                   color: '#111827',
                   lineHeight: '1.3',
@@ -223,7 +223,7 @@ export const VistaMovilTabNavigationV1 = ({
                   alignItems: 'flex-start',
                   gap: '6px',
                   fontFamily: FUENTE_MOVIL,
-                  fontSize: '13px',
+                  fontSize: '14px',
                   fontWeight: '400',
                   lineHeight: '1.38',
                   color: colorTextoEstado,
