@@ -23,10 +23,26 @@ const TITULOS_VENTANA = {
   signature: '7. Firma Digital y Cierre',
 };
 
+const FUENTE_MOVIL =
+  "-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif";
+
+const estiloTituloModalMovil = {
+  fontFamily: FUENTE_MOVIL,
+  fontSize: '14px',
+  fontWeight: '600',
+  lineHeight: '1.3',
+  letterSpacing: '-0.005em',
+  color: '#111827',
+  margin: 0,
+  display: 'flex',
+  alignItems: 'center',
+  gap: '7px',
+  textTransform: 'none',
+};
+
 function VentanaEmergenteMovil({
   activeTab,
   onClose,
-  titleStyle,
   dotStyle,
   estadoGuardado,
   guardarAtencionBorrador,
@@ -45,20 +61,16 @@ function VentanaEmergenteMovil({
   }, [confirmacionRapida]);
 
   if (!activeTab) return null;
-/*
+
+  const estadoNormalizado = String(estadoGuardado || '').toLowerCase();
+  const estaGuardando = estadoNormalizado === 'saving';
+  const estaGuardado = estadoNormalizado === 'saved';
+
   const handleGuardarRapido = async () => {
-    if (!guardarAtencionBorrador || estadoGuardado === 'saving') return;
+    if (!guardarAtencionBorrador || estaGuardando) return;
     setConfirmacionRapida(true);
-    await guardarAtencionBorrador(false);
+    await guardarAtencionBorrador(false, { silencioso: true });
   };
-*/
-  const handleGuardarRapido = async () => {
-  if (!guardarAtencionBorrador || estadoGuardado === 'saving' || estadoGuardado === 'SAVING') {
-    return;
-  }
-  setConfirmacionRapida(true);
-  await guardarAtencionBorrador(false, { silencioso: true });
-};
 
   const mostrarFooterGuardado = activeTab !== 'signature';
 
@@ -78,6 +90,9 @@ function VentanaEmergenteMovil({
         justifyContent: 'center',
         padding: '12px',
         boxSizing: 'border-box',
+        fontFamily: FUENTE_MOVIL,
+        WebkitFontSmoothing: 'antialiased',
+        MozOsxFontSmoothing: 'grayscale',
       }}
     >
       <div
@@ -94,6 +109,7 @@ function VentanaEmergenteMovil({
           flexDirection: 'column',
           overflow: 'hidden',
           boxSizing: 'border-box',
+          fontFamily: FUENTE_MOVIL,
         }}
       >
         {/* Cabecera del modal */}
@@ -108,7 +124,7 @@ function VentanaEmergenteMovil({
             backgroundColor: '#f8fafc',
           }}
         >
-          <h3 style={titleStyle}>
+          <h3 style={estiloTituloModalMovil}>
             <span style={dotStyle} /> {TITULOS_VENTANA[activeTab] || 'Panel Clínico'}
           </h3>
           <button
@@ -127,6 +143,7 @@ function VentanaEmergenteMovil({
               color: '#334155',
               cursor: 'pointer',
               flexShrink: 0,
+              fontFamily: FUENTE_MOVIL,
             }}
           >
             <X size={16} />
@@ -140,6 +157,10 @@ function VentanaEmergenteMovil({
             overflowY: 'auto',
             flex: 1,
             minHeight: 0,
+            fontFamily: FUENTE_MOVIL,
+            fontSize: '13px',
+            lineHeight: '1.4',
+            color: '#1f2937',
           }}
         >
           {children}
@@ -156,6 +177,7 @@ function VentanaEmergenteMovil({
               padding: '10px 14px',
               borderTop: '1px solid #e2e8f0',
               backgroundColor: '#f8fafc',
+              fontFamily: FUENTE_MOVIL,
             }}
           >
             <div
@@ -163,23 +185,22 @@ function VentanaEmergenteMovil({
                 display: 'flex',
                 alignItems: 'center',
                 gap: '4px',
-                fontSize: '11px',
+                fontSize: '11.5px',
                 fontWeight: '600',
-                color:
-                  estadoGuardado === 'saving'
-                    ? '#0284c7'
-                    : estadoGuardado === 'saved' || confirmacionRapida
-                    ? '#16a34a'
-                    : '#64748b',
+                lineHeight: '1.25',
+                color: estaGuardando
+                  ? '#0284c7'
+                  : estaGuardado || confirmacionRapida
+                  ? '#16a34a'
+                  : '#6b7280',
                 minWidth: 0,
               }}
             >
-              {(estadoGuardado === 'saved' || confirmacionRapida) &&
-                estadoGuardado !== 'saving' && <Check size={13} />}
+              {(estaGuardado || confirmacionRapida) && !estaGuardando && <Check size={13} />}
               <span>
-                {estadoGuardado === 'saving'
+                {estaGuardando
                   ? 'Guardando...'
-                  : confirmacionRapida || estadoGuardado === 'saved'
+                  : confirmacionRapida || estaGuardado
                   ? 'Borrador guardado'
                   : 'Listo para guardar'}
               </span>
@@ -189,7 +210,7 @@ function VentanaEmergenteMovil({
               <button
                 type="button"
                 onClick={handleGuardarRapido}
-                disabled={estadoGuardado === 'saving'}
+                disabled={estaGuardando}
                 style={{
                   display: 'inline-flex',
                   alignItems: 'center',
@@ -197,11 +218,13 @@ function VentanaEmergenteMovil({
                   padding: '7px 12px',
                   borderRadius: '8px',
                   border: '1px solid #0284c7',
-                  backgroundColor: estadoGuardado === 'saving' ? '#e2e8f0' : '#0284c7',
-                  color: estadoGuardado === 'saving' ? '#64748b' : '#ffffff',
-                  fontSize: '11.5px',
-                  fontWeight: '700',
-                  cursor: estadoGuardado === 'saving' ? 'not-allowed' : 'pointer',
+                  backgroundColor: estaGuardando ? '#e2e8f0' : '#0284c7',
+                  color: estaGuardando ? '#64748b' : '#ffffff',
+                  fontFamily: FUENTE_MOVIL,
+                  fontSize: '12px',
+                  fontWeight: '600',
+                  lineHeight: '1.2',
+                  cursor: estaGuardando ? 'not-allowed' : 'pointer',
                   whiteSpace: 'nowrap',
                 }}
               >
@@ -217,9 +240,11 @@ function VentanaEmergenteMovil({
                   borderRadius: '8px',
                   border: '1px solid #cbd5e1',
                   backgroundColor: '#ffffff',
-                  color: '#334155',
-                  fontSize: '11.5px',
-                  fontWeight: '600',
+                  color: '#374151',
+                  fontFamily: FUENTE_MOVIL,
+                  fontSize: '12px',
+                  fontWeight: '500',
+                  lineHeight: '1.2',
                   cursor: 'pointer',
                   whiteSpace: 'nowrap',
                 }}
@@ -279,6 +304,12 @@ function VistaMovilV1({
         minHeight: 0,
         width: '100%',
         boxSizing: 'border-box',
+        fontFamily: FUENTE_MOVIL,
+        fontSize: '13px',
+        lineHeight: '1.4',
+        color: '#111827',
+        WebkitFontSmoothing: 'antialiased',
+        MozOsxFontSmoothing: 'grayscale',
       }}
     >
       <div style={{ width: '100%' }}>
@@ -325,7 +356,8 @@ function VistaMovilV1({
                 justifyContent: 'center',
                 alignItems: 'center',
                 padding: '20px',
-                color: '#64748b',
+                color: '#6b7280',
+                fontFamily: FUENTE_MOVIL,
                 fontSize: '13px',
               }}
             >
