@@ -11,8 +11,8 @@ import {
 } from 'lucide-react';
 
 const FUENTE_MOVIL =
-  "-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif";
-
+  "'Inter', 'Roboto', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif";
+  
 const ICONOS_POR_SECCION = {
   triaje: Activity,
   diseaseAndExam: Stethoscope,
