@@ -2848,6 +2848,20 @@ transform: scale(0.94) translateY(0);
   color: #6b7280;
 }
 
+/* Tipografía móvil unificada */
+.hce-movil-scope,
+.hce-movil-scope * {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.hce-movil-scope {
+  font-size: 13px;
+  line-height: 1.4;
+  color: #111827;
+}
+
 /* Escala tipográfica para vista escritorio */
 .hce-desktop-typo {
   font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;

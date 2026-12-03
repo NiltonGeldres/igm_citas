@@ -295,7 +295,8 @@ function VistaMovilV1({
   const cerrarVentana = () => seleccionarTab?.(null);
 
   return (
-    <div
+<div
+      className="hce-movil-scope"
       style={{
         display: 'flex',
         flexDirection: 'column',

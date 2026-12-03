@@ -10,6 +10,9 @@ import {
   AlertCircle,
 } from 'lucide-react';
 
+const FUENTE_MOVIL =
+  "-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif";
+
 const ICONOS_POR_SECCION = {
   triaje: Activity,
   diseaseAndExam: Stethoscope,
@@ -69,7 +72,6 @@ export const VistaMovilTabNavigationV1 = ({
   version = 'v1',
   variant = 'default',
 }) => {
-  //alert(JSON.stringify(secciones))
   const handleSelect = onSelectTab || setActiveTab;
 
   const handleToggleSeccion = (tabId) => {
@@ -90,6 +92,9 @@ export const VistaMovilTabNavigationV1 = ({
         width: '100%',
         minWidth: 0,
         boxSizing: 'border-box',
+        fontFamily: FUENTE_MOVIL,
+        WebkitFontSmoothing: 'antialiased',
+        MozOsxFontSmoothing: 'grayscale',
         opacity: isDisabled ? 0.55 : 1,
         pointerEvents: isDisabled ? 'none' : 'auto',
       }}
@@ -109,8 +114,8 @@ export const VistaMovilTabNavigationV1 = ({
             : sec.estado === 'pendiente'
             ? '#b45309'
             : sec.tieneDatos
-            ? '#475569'
-            : '#64748b';
+            ? '#4b5563'
+            : '#6b7280';
 
         const lineas =
           Array.isArray(sec.lineas) && sec.lineas.length > 0
@@ -133,6 +138,7 @@ export const VistaMovilTabNavigationV1 = ({
                 : '0 1px 3px rgba(15, 23, 42, 0.04)',
               minWidth: 0,
               boxSizing: 'border-box',
+              fontFamily: FUENTE_MOVIL,
             }}
           >
             {/* Fila superior: Título a la izquierda + Botón a la derecha */}
@@ -147,10 +153,12 @@ export const VistaMovilTabNavigationV1 = ({
             >
               <span
                 style={{
-                  fontSize: '13px',
-                  fontWeight: '700',
-                  color: '#0f172a',
-                  lineHeight: '1.25',
+                  fontFamily: FUENTE_MOVIL,
+                  fontSize: '14px',
+                  fontWeight: '600',
+                  color: '#111827',
+                  lineHeight: '1.3',
+                  letterSpacing: '-0.005em',
                   flex: 1,
                   minWidth: 0,
                 }}
@@ -171,9 +179,10 @@ export const VistaMovilTabNavigationV1 = ({
                   border: isOpen ? '1px solid #0284c7' : 'none',
                   backgroundColor: isOpen ? '#0284c7' : '#e0f2fe',
                   color: isOpen ? '#ffffff' : '#0284c7',
-                  fontSize: '12px',
-                  fontWeight: '700',
-                  lineHeight: 1.1,
+                  fontFamily: FUENTE_MOVIL,
+                  fontSize: '12.5px',
+                  fontWeight: '600',
+                  lineHeight: 1.15,
                   cursor: isDisabled ? 'not-allowed' : 'pointer',
                   whiteSpace: 'nowrap',
                 }}
@@ -213,7 +222,9 @@ export const VistaMovilTabNavigationV1 = ({
                   display: 'flex',
                   alignItems: 'flex-start',
                   gap: '6px',
-                  fontSize: '11.5px',
+                  fontFamily: FUENTE_MOVIL,
+                  fontSize: '12.5px',
+                  fontWeight: '400',
                   lineHeight: '1.38',
                   color: colorTextoEstado,
                   flex: 1,
@@ -232,6 +243,7 @@ export const VistaMovilTabNavigationV1 = ({
                     whiteSpace: 'normal',
                     wordBreak: 'break-word',
                     overflowWrap: 'anywhere',
+                    fontFamily: FUENTE_MOVIL,
                   }}
                 >
                   {lineas.map((item, idx) => (
@@ -242,7 +254,7 @@ export const VistaMovilTabNavigationV1 = ({
                         <>
                           {item.etiqueta && (
                             <strong
-                              style={{ fontWeight: '600', color: '#334155' }}
+                              style={{ fontWeight: '500', color: '#374151' }}
                             >
                               {item.etiqueta}
                               {item.valor ? ': ' : ''}
