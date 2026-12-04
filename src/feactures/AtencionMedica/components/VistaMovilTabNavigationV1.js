@@ -116,8 +116,8 @@ export const VistaMovilTabNavigationV1 = ({
             : sec.estado === 'pendiente'
             ? '#b45309'
             : sec.tieneDatos
-            ? '#11182788'
-            : '#6b728080';
+            ? '#111827'
+            : '#6b7280';            
 //            ? '#4b5563'
 //            : '#6b7280';
 
@@ -204,8 +204,7 @@ export const VistaMovilTabNavigationV1 = ({
                 minWidth: 0,
               }}
             >
-              <div
-                style={{
+              <div style={{
                   width: '22px',
                   display: 'flex',
                   alignItems: 'center',
@@ -217,7 +216,7 @@ export const VistaMovilTabNavigationV1 = ({
                 <IconComponent
                   size={15}
                   strokeWidth={1.9}
-                  color={isOpen ? '#0284c7' : '#2563eb'}
+                  color={isOpen ? '#0284c7' : '#0f57f1'}
                 />
               </div>
 
@@ -227,10 +226,10 @@ export const VistaMovilTabNavigationV1 = ({
                   alignItems: 'flex-start',
                   gap: '6px',
                   fontFamily: FUENTE_MOVIL,
-                  fontSize: '15px',
-                  fontWeight: '400',
+                  fontSize: '15.1px',
+                  fontWeight: '450',
                   lineHeight: '1.38',
-//                  color: '#11182788',
+               //   color: '#111827',
                   color: colorTextoEstado,
                   flex: 1,
                   minWidth: 0,
