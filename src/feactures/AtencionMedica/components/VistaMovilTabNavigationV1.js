@@ -154,8 +154,8 @@ export const VistaMovilTabNavigationV1 = ({
               <span
                 style={{
                   fontFamily: FUENTE_MOVIL,
-                  fontSize: '16px',
-                  fontWeight: '600',
+                  fontSize: '17px',
+                  fontWeight: '400',
                   color: '#111827',
                   lineHeight: '1.3',
                   letterSpacing: '-0.005em',
