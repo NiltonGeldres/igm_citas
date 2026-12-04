@@ -230,7 +230,7 @@ export const VistaMovilTabNavigationV1 = ({
                   fontSize: '15px',
                   fontWeight: '400',
                   lineHeight: '1.38',
-                  color: '#11182788',
+//                  color: '#11182788',
                   color: colorTextoEstado,
                   flex: 1,
                   minWidth: 0,
