@@ -21,6 +21,7 @@ const ICONOS_POR_SECCION = {
   medication: Pill,
   discharge: CheckCircle2,
 };
+
 /*
 function EstadoIcono({ estado }) {
   if (estado === 'completo') {
@@ -33,6 +34,7 @@ function EstadoIcono({ estado }) {
       />
     );
   }
+  
   if (estado === 'critico') {
     return (
       <AlertCircle
@@ -53,7 +55,6 @@ function EstadoIcono({ estado }) {
       />
     );
   }
-  
   return (
     <Check
       size={13}
@@ -115,8 +116,10 @@ export const VistaMovilTabNavigationV1 = ({
             : sec.estado === 'pendiente'
             ? '#b45309'
             : sec.tieneDatos
-            ? '#4b5563'
-            : '#6b7280';
+            ? '#11182788'
+            : '#6b728080';
+//            ? '#4b5563'
+//            : '#6b7280';
 
         const lineas =
           Array.isArray(sec.lineas) && sec.lineas.length > 0
@@ -213,7 +216,7 @@ export const VistaMovilTabNavigationV1 = ({
               >
                 <IconComponent
                   size={15}
-                  strokeWidth={2.9}
+                  strokeWidth={1.9}
                   color={isOpen ? '#0284c7' : '#2563eb'}
                 />
               </div>
@@ -227,12 +230,13 @@ export const VistaMovilTabNavigationV1 = ({
                   fontSize: '15px',
                   fontWeight: '400',
                   lineHeight: '1.38',
+                  color: '#11182788',
                   color: colorTextoEstado,
                   flex: 1,
                   minWidth: 0,
                 }}
               >
-
+              {/*}  <EstadoIcono estado={sec.estado} />*/}
 
                 <div
                   style={{
