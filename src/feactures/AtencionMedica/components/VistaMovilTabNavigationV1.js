@@ -154,7 +154,7 @@ export const VistaMovilTabNavigationV1 = ({
               <span
                 style={{
                   fontFamily: FUENTE_MOVIL,
-                  fontSize: '17px',
+                  fontSize: '16px',
                   fontWeight: '400',
                   color: '#111827',
                   lineHeight: '1.3',
@@ -212,7 +212,7 @@ export const VistaMovilTabNavigationV1 = ({
               >
                 <IconComponent
                   size={15}
-                  strokeWidth={1.9}
+                  strokeWidth={2.9}
                   color={isOpen ? '#0284c7' : '#2563eb'}
                 />
               </div>
@@ -223,7 +223,7 @@ export const VistaMovilTabNavigationV1 = ({
                   alignItems: 'flex-start',
                   gap: '6px',
                   fontFamily: FUENTE_MOVIL,
-                  fontSize: '14px',
+                  fontSize: '15px',
                   fontWeight: '400',
                   lineHeight: '1.38',
                   color: colorTextoEstado,
@@ -231,7 +231,7 @@ export const VistaMovilTabNavigationV1 = ({
                   minWidth: 0,
                 }}
               >
-                <EstadoIcono estado={sec.estado} />
+
 
                 <div
                   style={{
