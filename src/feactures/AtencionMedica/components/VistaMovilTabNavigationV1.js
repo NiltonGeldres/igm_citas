@@ -6,8 +6,8 @@ import {
   TestTube,
   Pill,
   CheckCircle2,
-  Check,
-  AlertCircle,
+//  Check,
+//  AlertCircle,
 } from 'lucide-react';
 
 const FUENTE_MOVIL =
@@ -21,7 +21,7 @@ const ICONOS_POR_SECCION = {
   medication: Pill,
   discharge: CheckCircle2,
 };
-
+/*
 function EstadoIcono({ estado }) {
   if (estado === 'completo') {
     return (
@@ -53,6 +53,7 @@ function EstadoIcono({ estado }) {
       />
     );
   }
+  
   return (
     <Check
       size={13}
@@ -62,7 +63,7 @@ function EstadoIcono({ estado }) {
     />
   );
 }
-
+*/
 export const VistaMovilTabNavigationV1 = ({
   secciones = [],
   activeTab = null,
