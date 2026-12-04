@@ -116,7 +116,7 @@ export const VistaMovilTabNavigationV1 = ({
             : sec.estado === 'pendiente'
             ? '#b45309'
             : sec.tieneDatos
-            ? '#111827b2'
+            ? '#1118277a'
             : '#6b7280';            
 //            ? '#4b5563'
 //            : '#6b7280';
