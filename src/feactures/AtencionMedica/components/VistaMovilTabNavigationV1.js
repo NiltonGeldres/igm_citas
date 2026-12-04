@@ -116,7 +116,7 @@ export const VistaMovilTabNavigationV1 = ({
             : sec.estado === 'pendiente'
             ? '#b45309'
             : sec.tieneDatos
-            ? '#1118277a'
+            ? '#11182798'
             : '#6b7280';            
 //            ? '#4b5563'
 //            : '#6b7280';
@@ -226,8 +226,8 @@ export const VistaMovilTabNavigationV1 = ({
                   alignItems: 'flex-start',
                   gap: '6px',
                   fontFamily: FUENTE_MOVIL,
-                  fontSize: '15.1px',
-                  fontWeight: '450',
+                  fontSize: '15.2px',
+                  fontWeight: '400',
                   lineHeight: '1.38',
                //   color: '#111827',
                   color: colorTextoEstado,
