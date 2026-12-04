@@ -159,7 +159,7 @@ export const VistaMovilTabNavigationV1 = ({
                 style={{
                   fontFamily: FUENTE_MOVIL,
                   fontSize: '16px',
-                  fontWeight: '400',
+                  fontWeight: '500',
                   color: '#111827',
                   lineHeight: '1.3',
                   letterSpacing: '-0.005em',
