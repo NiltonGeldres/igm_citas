@@ -111,13 +111,13 @@ export const VistaMovilTabNavigationV1 = ({
           : 'Regístralo';
 
         const colorTextoEstado =
-sec.estado === 'critico'
-    ? '#dc2626'
-    : sec.estado === 'pendiente'
-    ? '#b45309'
-    : sec.tieneDatos
-    ? '#4b5563'
-    : '#6b7280';            
+          sec.estado === 'critico'
+            ? '#dc2626'
+            : sec.estado === 'pendiente'
+            ? '#b45309'
+            : sec.tieneDatos
+            ? '#11182798'
+            : '#6b7280';            
 //            ? '#4b5563'
 //            : '#6b7280';
 
@@ -226,13 +226,15 @@ style={{
     alignItems: 'flex-start',
     gap: '6px',
     fontFamily: FUENTE_MOVIL,
-    fontSize: '13.5px',
+    fontSize: '15.2px',
+//    fontSize: '14.5px',
     fontWeight: '400',
-    lineHeight: '1.35',
+    lineHeight: '1.38',
+//    lineHeight: '1.35',
     color: colorTextoEstado,
     flex: 1,
     minWidth: 0,
-  }}
+  }}              
               >
               {/*}  <EstadoIcono estado={sec.estado} />*/}
 
