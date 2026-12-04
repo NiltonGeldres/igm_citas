@@ -201,7 +201,7 @@ export function AtencionMedicaFirmaPanelV1({
         
         <div 
         style={{ 
-          backgroundColor: '#F2F4F7', 
+          backgroundColor: '#EAECEF', 
           borderRadius: '12px', 
           border: '1px solid #e2e8f0', 
           padding: '5px', 
