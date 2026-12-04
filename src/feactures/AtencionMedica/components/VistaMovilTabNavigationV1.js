@@ -85,6 +85,7 @@ export const VistaMovilTabNavigationV1 = ({
     <section
       aria-label="Secciones Clínicas Móvil"
       className="hce-mobile-resumen-lista"
+      
       data-version={version}
       data-variant={variant}
       style={{
@@ -136,7 +137,7 @@ export const VistaMovilTabNavigationV1 = ({
               padding: '12px 14px',
               backgroundColor: '#ffffff',
               borderRadius: '14px',
-              border: isOpen ? '1.5px solid #0284c7' : '1px solid #e2e8f0',
+              border: isOpen ? '1.5px solid #0066EE' : '1px solid #E2E8F0',              
               boxShadow: isOpen
                 ? '0 2px 8px rgba(2, 132, 199, 0.12)'
                 : '0 1px 3px rgba(15, 23, 42, 0.04)',
@@ -181,10 +182,12 @@ export const VistaMovilTabNavigationV1 = ({
                   padding: '6px 14px',
                   borderRadius: '10px',
                   border: isOpen ? '1px solid #0284c7' : 'none',
-                  backgroundColor: isOpen ? '#0284c7' : '#e0f2fe',
-                  color: isOpen ? '#ffffff' : '#0284c7',
+                  backgroundColor: isOpen ? '#0066EE' : '#E6F0FF',
+                  color: isOpen ? '#FFFFFF' : '#0066EE',                  
+                 // backgroundColor: isOpen ? '#0284c7' : '#e0f2fe',
+                 // color: isOpen ? '#ffffff' : '#0284c7',
                   fontFamily: FUENTE_MOVIL,
-                  fontSize: '12.5px',
+                  fontSize: '13px',
                   fontWeight: '600',
                   lineHeight: 1.15,
                   cursor: isDisabled ? 'not-allowed' : 'pointer',
@@ -219,22 +222,21 @@ export const VistaMovilTabNavigationV1 = ({
                   color={isOpen ? '#0284c7' : '#0f57f1'}
                 />
               </div>
-
               <div
-style={{
-    display: 'flex',
-    alignItems: 'flex-start',
-    gap: '6px',
-    fontFamily: FUENTE_MOVIL,
-    fontSize: '15.2px',
-//    fontSize: '14.5px',
-    fontWeight: '400',
-    lineHeight: '1.38',
-//    lineHeight: '1.35',
-    color: colorTextoEstado,
-    flex: 1,
-    minWidth: 0,
-  }}              
+                  style={{
+                      display: 'flex',
+                      alignItems: 'flex-start',
+                      gap: '6px',
+                      fontFamily: FUENTE_MOVIL,
+                      fontSize: '15px',
+                  //    fontSize: '14.5px',
+                      fontWeight: '400',
+                      lineHeight: '1.38',
+                  //    lineHeight: '1.35',
+                      color: colorTextoEstado,
+                      flex: 1,
+                      minWidth: 0,
+                    }}              
               >
               {/*}  <EstadoIcono estado={sec.estado} />*/}
 
