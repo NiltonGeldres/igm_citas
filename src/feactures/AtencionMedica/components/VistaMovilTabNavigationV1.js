@@ -85,7 +85,6 @@ export const VistaMovilTabNavigationV1 = ({
     <section
       aria-label="Secciones Clínicas Móvil"
       className="hce-mobile-resumen-lista"
-      
       data-version={version}
       data-variant={variant}
       style={{
@@ -102,6 +101,7 @@ export const VistaMovilTabNavigationV1 = ({
         pointerEvents: isDisabled ? 'none' : 'auto',
       }}
     >
+
       {secciones.map((sec) => {
         const IconComponent = ICONOS_POR_SECCION[sec.id] || FileText;
         const isOpen = activeTab === sec.id;
@@ -279,6 +279,7 @@ export const VistaMovilTabNavigationV1 = ({
         );
       })}
     </section>
+
   );
 };
 

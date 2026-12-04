@@ -196,9 +196,19 @@ export function AtencionMedicaFirmaPanelV1({
 
   return (
     <div style={{ width: '100%' }}>
+      
       {estadoFirma === "BORRADOR" ? (
         
-        <div style={{ backgroundColor: '#F2F4F7', borderRadius: '12px', border: '1px solid #e2e8f0', padding: '20px', display: 'flex', flexDirection: 'column', gap: '20px' }}>
+        <div 
+        style={{ 
+          backgroundColor: '#F2F4F7', 
+          borderRadius: '12px', 
+          border: '1px solid #e2e8f0', 
+          padding: '5px', 
+          display: 'flex', 
+          flexDirection: 'column', 
+          gap: '20px' 
+        }}>
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
             <h3 style={{ margin: 0, fontSize: '16px', color: '#0f172a', fontWeight: '700', display: 'flex', alignItems: 'center', gap: '8px' }}>
               <ShieldCheck size={20} color="#0284c7" /> Registro Médico 
