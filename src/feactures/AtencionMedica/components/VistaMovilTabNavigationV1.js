@@ -90,7 +90,7 @@ export const VistaMovilTabNavigationV1 = ({
       style={{
         display: 'flex',
         flexDirection: 'column',
-        gap: '10px',
+        gap: '4px',
         width: '100%',
         minWidth: 0,
         boxSizing: 'border-box',
@@ -106,7 +106,7 @@ export const VistaMovilTabNavigationV1 = ({
         const IconComponent = ICONOS_POR_SECCION[sec.id] || FileText;
         const isOpen = activeTab === sec.id;
         const labelBoton = isOpen
-          ? 'Cerrar'
+          ? 'Cerrar'+9
           : sec.tieneDatos
           ? 'Modificar'
           : 'Regístralo';
@@ -136,7 +136,7 @@ export const VistaMovilTabNavigationV1 = ({
               gap: '8px',
               padding: '12px 14px',
               backgroundColor: '#ffffff',
-              borderRadius: '14px',
+              borderRadius: '0px',
               border: isOpen ? '1.5px solid #0066EE' : '1px solid #E2E8F0',              
               boxShadow: isOpen
                 ? '0 2px 8px rgba(2, 132, 199, 0.12)'
@@ -156,6 +156,16 @@ export const VistaMovilTabNavigationV1 = ({
                 minWidth: 0,
               }}
             >
+         <div style={{
+               
+               width: '22px',
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  flexShrink: 0,
+                  paddingTop: '1px',
+                }}
+              ></div>              
               <span
                 style={{
                   fontFamily: FUENTE_MOVIL,
@@ -182,10 +192,10 @@ export const VistaMovilTabNavigationV1 = ({
                   padding: '6px 14px',
                   borderRadius: '10px',
                   border: isOpen ? '1px solid #0284c7' : 'none',
-                  backgroundColor: isOpen ? '#0066EE' : '#E6F0FF',
-                  color: isOpen ? '#FFFFFF' : '#0066EE',                  
-                 // backgroundColor: isOpen ? '#0284c7' : '#e0f2fe',
-                 // color: isOpen ? '#ffffff' : '#0284c7',
+                  //backgroundColor: isOpen ? '#0066EE' : '#E6F0FF',
+                  //color: isOpen ? '#FFFFFF' : '#0066EE',                  
+                 backgroundColor: isOpen ? '#0284c7' : '#e0f2fe',
+                  color: isOpen ? '#ffffff' : '#0284c7',
                   fontFamily: FUENTE_MOVIL,
                   fontSize: '13px',
                   fontWeight: '600',
@@ -217,9 +227,11 @@ export const VistaMovilTabNavigationV1 = ({
                 }}
               >
                 <IconComponent
-                  size={15}
-                  strokeWidth={1.9}
-                  color={isOpen ? '#0284c7' : '#0f57f1'}
+                  size={18}
+                  strokeWidth={2.9}
+//                  color={isOpen ? '#0284c7' : '#0f57f1'}
+                  color={isOpen ? '#ffffff' : '#0284c7'}
+  //                color: isOpen ? '#ffffff' : '#0284c7',                  
                 />
               </div>
               <div
