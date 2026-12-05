@@ -134,7 +134,7 @@ export const VistaMovilTabNavigationV1 = ({
               display: 'flex',
               flexDirection: 'column',
               gap: '5px',
-              padding: '12px 14px',
+              padding: '16px 14px 12px 14px',
               backgroundColor: '#ffffff',
               borderRadius: '0px',
               border: isOpen ? '1.5px solid #0066EE' : '1px solid #E2E8F0',              
