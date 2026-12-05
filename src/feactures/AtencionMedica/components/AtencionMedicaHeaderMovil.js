@@ -117,7 +117,10 @@ function AtencionMedicaHeaderMovil({
           boxSizing: 'border-box',
         }}
       >
-        <div style={{ padding: '10px 12px 8px', backgroundColor: 'transparent' }}>
+        <div style={{ 
+              padding: '10px 12px 8px', 
+              backgroundColor: 'transparent' 
+            }}>
           {patientData?.id ? (
             <div
               style={{
@@ -128,7 +131,7 @@ function AtencionMedicaHeaderMovil({
                 minWidth: 0,
               }}
             >
-              {/* Nombre + Nube + Botón HC */}
+              {/* Historia Clinica+ Botón HC */}
               <div
                 style={{
                   display: 'flex',
