@@ -195,7 +195,7 @@ export const VistaMovilTabNavigationV1 = ({
                   //backgroundColor: isOpen ? '#0066EE' : '#E6F0FF',
                   //color: isOpen ? '#FFFFFF' : '#0066EE',                  
                  backgroundColor: isOpen ? '#0284c7' : '#e0f2fe',
-                  color: isOpen ? '#ffffff' : '#0284c7',
+                  color: isOpen ? '#ffffff' : '#0078f5',
                   fontFamily: FUENTE_MOVIL,
                   fontSize: '13px',
                   fontWeight: '600',
@@ -227,10 +227,10 @@ export const VistaMovilTabNavigationV1 = ({
                 }}
               >
                 <IconComponent
-                  size={18}
+                  size={20}
                   strokeWidth={2.9}
-//                  color={isOpen ? '#0284c7' : '#0f57f1'}
-                  color={isOpen ? '#ffffff' : '#0284c7'}
+                  color={isOpen ?  "#0078f5" : "#0078f5"}
+//                  color={isOpen ? '#ffffff' : '#0284c7'}
   //                color: isOpen ? '#ffffff' : '#0284c7',                  
                 />
               </div>
