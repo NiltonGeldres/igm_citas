@@ -78,7 +78,7 @@ export const MedicoFooter = ({ user, onLogout }) => {
               }}
             >
               <IconComponent
-                size={22}
+                size={28}
                 color={isActive ? "#0078f5" : "#6c757d"}
               />
               <span

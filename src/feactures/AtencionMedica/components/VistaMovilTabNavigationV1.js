@@ -133,7 +133,7 @@ export const VistaMovilTabNavigationV1 = ({
             style={{
               display: 'flex',
               flexDirection: 'column',
-              gap: '8px',
+              gap: '5px',
               padding: '12px 14px',
               backgroundColor: '#ffffff',
               borderRadius: '0px',
@@ -152,13 +152,12 @@ export const VistaMovilTabNavigationV1 = ({
                 display: 'flex',
                 alignItems: 'center',
                 justifyContent: 'space-between',
-                gap: '10px',
+                gap: '5px',
                 minWidth: 0,
               }}
             >
-         <div style={{
-               
-               width: '22px',
+               <div style={{
+                  width: '22px',
                   display: 'flex',
                   alignItems: 'center',
                   justifyContent: 'center',
@@ -166,6 +165,7 @@ export const VistaMovilTabNavigationV1 = ({
                   paddingTop: '1px',
                 }}
               ></div>              
+              
               <span
                 style={{
                   fontFamily: FUENTE_MOVIL,
@@ -241,10 +241,8 @@ export const VistaMovilTabNavigationV1 = ({
                       gap: '6px',
                       fontFamily: FUENTE_MOVIL,
                       fontSize: '15px',
-                  //    fontSize: '14.5px',
                       fontWeight: '400',
-                      lineHeight: '1.38',
-                  //    lineHeight: '1.35',
+                      lineHeight: '1.28',
                       color: colorTextoEstado,
                       flex: 1,
                       minWidth: 0,
