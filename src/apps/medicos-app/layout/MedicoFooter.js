@@ -50,6 +50,9 @@ export const MedicoFooter = ({ user, onLogout }) => {
           minWidth: 0,
           boxSizing: "border-box",
           flexShrink: 0,
+          paddingTop: "15px",
+          paddingBottom: "calc(6px + env(safe-area-inset-bottom, 0px))",
+          height: "auto",
         }}
       >
         {menuItems.map((item) => {
