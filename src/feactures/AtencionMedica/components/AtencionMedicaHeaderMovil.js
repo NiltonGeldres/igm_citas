@@ -87,7 +87,7 @@ function AtencionMedicaHeaderMovil({
         <h2
           style={{
             margin: 0,
-            fontSize: '14px',
+            fontSize: '18px',
             color: '#0f172a',
             fontWeight: '700',
             lineHeight: '1.2',
@@ -151,7 +151,7 @@ function AtencionMedicaHeaderMovil({
                   <h2
                     style={{
                       margin: 0,
-                      fontSize: '14px',
+                      fontSize: '17px',
                       color: '#0f172a',
                       fontWeight: '700',
                       lineHeight: '1.2',
@@ -242,11 +242,11 @@ function AtencionMedicaHeaderMovil({
                   >
                     <span
                       style={{
-                        fontSize: '12.5px',
+                        fontSize: '14.5px',
                         fontWeight: '700',
                         lineHeight: '1.15',
-                        color: '#0f172a',
                         whiteSpace: 'nowrap',
+                        color: '#64748b',
                         overflow: 'hidden',
                         textOverflow: 'ellipsis',
                         maxWidth: '100%',
@@ -257,11 +257,11 @@ function AtencionMedicaHeaderMovil({
                     </span>
                     <span
                       style={{
-                        fontSize: '9px',
+                        fontSize: '11px',
                         fontWeight: '700',
                         lineHeight: '1.1',
                         letterSpacing: '0.4px',
-                        color: '#64748b',
+                        color: '#0f172a',
                         textTransform: 'uppercase',
                       }}
                     >
