@@ -35,7 +35,7 @@ function AtencionMedicaHeaderMovil({
     { key: 'edad', valor: edadCorta, subtitulo: 'EDAD' },
   ];
 
-  const mobileBg = 'linear-gradient(180deg, #e0f2fe 0%, #eff6ff 100%)';
+  const mobileBg = 'linear-gradient(180deg, #e0f2fe 0%, #DBEAFE 100%)';
 
   return (
     <div
@@ -74,21 +74,21 @@ function AtencionMedicaHeaderMovil({
             width: '34px',
             height: '34px',
             borderRadius: '50%',
-            backgroundColor: 'rgba(2, 132, 199, 0.12)',
-            border: '1px solid rgba(2, 132, 199, 0.25)',
+            backgroundColor: '#0066EE',
+            border: '1px solid rgb(247, 248, 248)',
             cursor: 'pointer',
             flexShrink: 0,
             padding: 0,
           }}
         >
-          <User size={17} color="#0284c7" strokeWidth={2.2} />
+          <User size={17} color="#FFFFFF" strokeWidth={2.2} />
         </button>
 
         <h2
           style={{
             margin: 0,
             fontSize: '18px',
-            color: '#0f172a',
+            color: '#0F172A',
             fontWeight: '700',
             lineHeight: '1.2',
             whiteSpace: 'nowrap',
@@ -155,7 +155,7 @@ function AtencionMedicaHeaderMovil({
                     style={{
                       margin: 0,
                       fontSize: '17px',
-                      color: '#0f172a',
+                      color: '#0F172A',
                       fontWeight: '700',
                       lineHeight: '1.2',
                       whiteSpace: 'nowrap',
@@ -198,7 +198,7 @@ function AtencionMedicaHeaderMovil({
                     justifyContent: 'center',
                     gap: '4px',
                     flexShrink: 0,
-                    backgroundColor: '#0284c7',
+                    backgroundColor: '#0066EE',
                     color: '#ffffff',
                     border: 'none',
                     borderRadius: '7px',
@@ -249,7 +249,7 @@ function AtencionMedicaHeaderMovil({
                         fontWeight: '700',
                         lineHeight: '1.15',
                         whiteSpace: 'nowrap',
-                        color: '#64748b',
+                        color: '#0F172A',
                         overflow: 'hidden',
                         textOverflow: 'ellipsis',
                         maxWidth: '100%',
@@ -264,7 +264,7 @@ function AtencionMedicaHeaderMovil({
                         fontWeight: '700',
                         lineHeight: '1.1',
                         letterSpacing: '0.4px',
-                        color: '#0f172a',
+                        color: '#64748B',
                         textTransform: 'uppercase',
                       }}
                     >
