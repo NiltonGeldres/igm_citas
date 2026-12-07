@@ -5,7 +5,7 @@ import { Calendar, ArrowRight, X } from 'lucide-react';
 import MessageModal from './common/MessageModal';
 import { AgendaPage } from '../../apps/medicos-app/pages/AgendaPage';
 import ModalExitoFirma from './AtencionMedicaFirma/ModalExitoFirma';
-import VistaEscritorioV1 from './components/VistaEscritorioV1';
+//import VistaEscritorioV1 from './components/VistaEscritorioV1';
 import VistaMovilV1 from './components/VistaMovilV1';
 
 import { useAtencionContext } from '../../apps/medicos-app/context/AtencionProvider';
@@ -182,8 +182,9 @@ function AtencionMedicaForm() {
         }}
       >
         {patientData.id ? (
-          isMobile ? (
+//          isMobile ? (
             <VistaMovilV1
+              isMobile={isMobile}
               handleOpenHistoriaClinica={handleOpenHistoriaClinica}
               setIsAgendaOpen={setIsAgendaOpen}
               estadoGuardado={estadoGuardado}
@@ -207,7 +208,6 @@ function AtencionMedicaForm() {
               urlJsonFirmadoBackend={urlJsonFirmadoBackend}
               rutaPdfFirmado={rutaPdfFirmado}
               documentosPdf={documentosPdf}
-//              guardarAtencionBorrador={guardarAtencionBorrador}
               guardarAtencionBorrador={handleGuardarBorradorContexto}              
               refrescarEstadoFirma={refrescarEstadoFirma}
               isHistoriaClinicaOpen={isHistoriaClinicaOpen}
@@ -220,7 +220,7 @@ function AtencionMedicaForm() {
               titleStyle={titleStyle}
               dotStyle={dotStyle}
             />
-          ) : (
+/*          ) : (
             <VistaEscritorioV1
               handleOpenHistoriaClinica={handleOpenHistoriaClinica}
               setIsAgendaOpen={setIsAgendaOpen}
@@ -255,8 +255,8 @@ function AtencionMedicaForm() {
               titleStyle={titleStyle}
               dotStyle={dotStyle}
               pkiBadgeStyle={pkiBadgeStyle}
-            />
-          )
+            />*/
+ //         )
         ) : (
           <div className="hce-waiting-placeholder" style={{ padding: '24px 16px', margin: '0' }}>
             <p style={{ margin: '0 0 16px 0', fontSize: '14px', color: '#475569' }}>

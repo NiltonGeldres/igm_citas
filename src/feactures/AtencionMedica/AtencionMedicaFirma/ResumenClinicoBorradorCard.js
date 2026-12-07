@@ -1,8 +1,10 @@
 import React from 'react';
-import { Check, AlertCircle } from 'lucide-react';
+//import { Check, AlertCircle } from 'lucide-react';
 //import VistaMovilTabNavigationV1 from '../components/TabNavigation';
 
 import VistaMovilTabNavigationV1 from '../components/VistaMovilTabNavigationV1';
+import VistaEscritorioTabNavigationV1 from '../components/VistaEscritorioTabNavigationV1';
+
 
 export function ResumenClinicoBorradorCard({
   sourceDetails = {},
@@ -13,6 +15,8 @@ export function ResumenClinicoBorradorCard({
   isDisabled = false,
   version = 'v1',
   variant = 'default',
+  isMobile,
+
 }) {
   const listaSignos = sourceDetails.PanelTriaje || [];
   const listaAntecedentes = sourceDetails.PanelAntecedentes || [];
@@ -338,19 +342,25 @@ const seccionesMovil = [
   },
 ];
 
-  if (modoNavegacion) {
+
+if (modoNavegacion) {
+    const NavegacionComponent =
+      isMobile === false ? VistaEscritorioTabNavigationV1 : VistaMovilTabNavigationV1;
+
     return (
-      <VistaMovilTabNavigationV1
+      <NavegacionComponent
         secciones={seccionesMovil}
         activeTab={activeTab}
         onSelectTab={onSelectTab}
         setActiveTab={setActiveTab}
         isDisabled={isDisabled}
         version={version}
-        variant={variant}
+        variant={isMobile === false ? 'compact' : variant}
       />
     );
   }
+
+
 
   return (
     <div style={{ backgroundColor: '#f8fafc', border: '1px solid #cbd5e1', borderRadius: '8px', padding: '16px' }}>
@@ -358,8 +368,8 @@ const seccionesMovil = [
         Detalle de Información Registrada
       </h4>
 
-      <div style={{ display: 'flex', flexDirection: 'column', gap: '12px', fontSize: '13px', color: '#334155' }}>
-        {/* 1. Triaje / Signos Vitales */}
+     {/* <div style={{ display: 'flex', flexDirection: 'column', gap: '12px', fontSize: '13px', color: '#334155' }}>
+        {// 1. Triaje / Signos Vitales /}
         <div style={{ display: 'flex', gap: '8px', alignItems: 'flex-start' }}>
           {listaSignos.length > 0 ? <Check size={16} color="#16a34a" style={{ marginTop: '2px', flexShrink: 0 }} /> : <AlertCircle size={16} color="#d97706" style={{ marginTop: '2px', flexShrink: 0 }} />}
           <div>
@@ -374,7 +384,7 @@ const seccionesMovil = [
           </div>
         </div>
 
-        {/* 2. Antecedentes */}
+        {//* 2. Antecedentes /}
         {listaAntecedentes.length > 0 && (
           <div style={{ display: 'flex', gap: '8px', alignItems: 'flex-start' }}>
             <Check size={16} color="#16a34a" style={{ marginTop: '2px', flexShrink: 0 }} />
@@ -387,7 +397,7 @@ const seccionesMovil = [
           </div>
         )}
 
-        {/* 3. Síntomas / Anamnesis */}
+        {//* 3. Síntomas / Anamnesis /}
         {listaSintomas.length > 0 && (
           <div style={{ display: 'flex', gap: '8px', alignItems: 'flex-start' }}>
             <Check size={16} color="#16a34a" style={{ marginTop: '2px', flexShrink: 0 }} />
@@ -400,7 +410,7 @@ const seccionesMovil = [
           </div>
         )}
 
-        {/* 4. Examen Físico */}
+        {//* 4. Examen Físico //}
         {listaExamenFisico.length > 0 && (
           <div style={{ display: 'flex', gap: '8px', alignItems: 'flex-start' }}>
             <Check size={16} color="#16a34a" style={{ marginTop: '2px', flexShrink: 0 }} />
@@ -413,7 +423,7 @@ const seccionesMovil = [
           </div>
         )}
 
-        {/* 5. Diagnósticos (CIE-10) */}
+        {//* 5. Diagnósticos (CIE-10) //}
         <div style={{ display: 'flex', gap: '8px', alignItems: 'flex-start' }}>
           {listaDiagnosticos.length > 0 ? <Check size={16} color="#16a34a" style={{ marginTop: '2px', flexShrink: 0 }} /> : <AlertCircle size={16} color="#dc2626" style={{ marginTop: '2px', flexShrink: 0 }} />}
           <div>
@@ -432,7 +442,7 @@ const seccionesMovil = [
           </div>
         </div>
 
-        {/* 6. Órdenes / Exámenes Auxiliares */}
+        {//* 6. Órdenes / Exámenes Auxiliares //}
         <div style={{ display: 'flex', gap: '8px', alignItems: 'flex-start' }}>
           {listaExamenes.length > 0 ? <Check size={16} color="#16a34a" style={{ marginTop: '2px', flexShrink: 0 }} /> : <Check size={16} color="#94a3b8" style={{ marginTop: '2px', flexShrink: 0 }} />}
           <div>
@@ -452,7 +462,7 @@ const seccionesMovil = [
           </div>
         </div>
 
-        {/* 7. Prescripción / Tratamiento */}
+        {// 7. Prescripción / Tratamiento /}
         <div style={{ display: 'flex', gap: '8px', alignItems: 'flex-start' }}>
           {listaMedicamentos.length > 0 ? <Check size={16} color="#16a34a" style={{ marginTop: '2px', flexShrink: 0 }} /> : <Check size={16} color="#94a3b8" style={{ marginTop: '2px', flexShrink: 0 }} />}
           <div>
@@ -475,7 +485,7 @@ const seccionesMovil = [
           </div>
         </div>
 
-        {/* 8. Alta / Recomendaciones */}
+        {//* 8. Alta / Recomendaciones /}
         {listaAlta.length > 0 && (
           <div style={{ display: 'flex', gap: '8px', alignItems: 'flex-start' }}>
             <Check size={16} color="#16a34a" style={{ marginTop: '2px', flexShrink: 0 }} />
@@ -489,7 +499,7 @@ const seccionesMovil = [
             </div>
           </div>
         )}
-      </div>
+      </div>*/}
     </div>
   );
 }

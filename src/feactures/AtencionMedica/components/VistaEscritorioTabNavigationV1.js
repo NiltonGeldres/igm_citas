@@ -1,0 +1,217 @@
+import React from 'react';
+import {
+  Activity,
+  Stethoscope,
+  FileText,
+  TestTube,
+  Pill,
+  CheckCircle2,
+} from 'lucide-react';
+
+const FUENTE_ESCRITORIO =
+  "system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif";
+
+const ICONOS_POR_SECCION = {
+  triaje: Activity,
+  diseaseAndExam: Stethoscope,
+  diagnosis: FileText,
+  exams: TestTube,
+  medication: Pill,
+  discharge: CheckCircle2,
+};
+
+export const VistaEscritorioTabNavigationV1 = ({
+  secciones = [],
+  activeTab = null,
+  onSelectTab,
+  setActiveTab,
+  isDisabled = false,
+  version = 'v1',
+  variant = 'compact',
+}) => {
+  const handleSelect = onSelectTab || setActiveTab;
+
+  const handleToggleSeccion = (tabId) => {
+    if (isDisabled || typeof handleSelect !== 'function') return;
+    handleSelect(activeTab === tabId ? null : tabId);
+  };
+
+  return (
+    <section
+      aria-label="Secciones Clínicas Escritorio"
+      className="hce-desktop-resumen-grid"
+      data-version={version}
+      data-variant={variant}
+      style={{
+        display: 'grid',
+        gridTemplateColumns: 'repeat(3, minmax(0, 1fr))',
+        gridTemplateRows: 'repeat(2, minmax(0, 1fr))',
+        gap: '12px',
+        alignItems: 'stretch',
+        width: '100%',
+        flex: 1,
+        height: '100%',
+        minHeight: 0,
+        minWidth: 0,
+        boxSizing: 'border-box',
+        fontFamily: FUENTE_ESCRITORIO,
+        WebkitFontSmoothing: 'antialiased',
+        MozOsxFontSmoothing: 'grayscale',
+        opacity: isDisabled ? 0.55 : 1,
+        pointerEvents: isDisabled ? 'none' : 'auto',
+      }}
+    >
+      {secciones.map((sec) => {
+        const IconComponent = ICONOS_POR_SECCION[sec.id] || FileText;
+        const isOpen = activeTab === sec.id;
+        const labelBoton = isOpen
+          ? 'Cerrar'
+          : sec.tieneDatos
+          ? 'Modificar'
+          : 'Regístralo';
+
+        const colorTextoEstado =
+          sec.estado === 'critico'
+            ? '#dc2626'
+            : sec.estado === 'pendiente'
+            ? '#b45309'
+            : sec.tieneDatos
+            ? '#334155'
+            : '#64748b';
+
+        const lineas =
+          Array.isArray(sec.lineas) && sec.lineas.length > 0
+            ? sec.lineas
+            : [{ texto: sec.resumenTexto || '' }];
+
+        return (
+          <div
+            key={sec.id}
+            style={{
+              height: '260px', // o maxHeight: '260px' según prefieras              
+              display: 'flex',
+              flexDirection: 'column',
+              gap: '8px',
+              padding: '12px 14px',
+              backgroundColor: '#FFFFFF',
+              borderRadius: '12px',
+              border: isOpen ? '1.5px solid #0066EE' : '1px solid #E2E8F0',
+              boxShadow: isOpen
+                ? '0 4px 12px rgba(0, 102, 238, 0.12)'
+                : '0 1px 3px rgba(15, 23, 42, 0.04)',
+              minWidth: 0,
+              boxSizing: 'border-box',
+              fontFamily: FUENTE_ESCRITORIO,
+            }}
+          >
+            {/* Cabecera del panel: Título a la izquierda + Botón Modificar a la derecha */}
+            <div
+              style={{
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'space-between',
+                gap: '8px',
+                paddingBottom: '6px',
+                borderBottom: '1px solid #F1F5F9',
+                minWidth: 0,
+              }}
+            >
+              <div
+                style={{
+                  display: 'flex',
+                  alignItems: 'center',
+                  gap: '7px',
+                  minWidth: 0,
+                  flex: 1,
+                }}
+              >
+                <IconComponent
+                  size={15}
+                  strokeWidth={2.2}
+                  color="#0066EE"
+                  style={{ flexShrink: 0 }}
+                />
+                <span
+                  style={{
+                    fontFamily: FUENTE_ESCRITORIO,
+                    fontSize: '14.5px',
+                    fontWeight: '600',
+                    color: '#0F172A',
+                    lineHeight: '1.3',
+                    letterSpacing: '-0.005em',
+                    overflow: 'hidden',
+                    textOverflow: 'ellipsis',
+                    whiteSpace: 'nowrap',
+                  }}
+                >
+                  {sec.titulo}
+                </span>
+              </div>
+
+              <button
+                type="button"
+                disabled={isDisabled}
+                onClick={() => handleToggleSeccion(sec.id)}
+                aria-expanded={isOpen}
+                style={{
+                  flexShrink: 0,
+                  padding: '4px 10px',
+                  borderRadius: '8px',
+                  border: isOpen ? '1px solid #0066EE' : '1px solid #BFDBFE',
+                  backgroundColor: isOpen ? '#0066EE' : '#DBEAFE',
+                  color: isOpen ? '#FFFFFF' : '#0066EE',
+                  fontFamily: FUENTE_ESCRITORIO,
+                  fontSize: '11.5px',
+                  fontWeight: '600',
+                  lineHeight: 1.2,
+                  cursor: isDisabled ? 'not-allowed' : 'pointer',
+                  whiteSpace: 'nowrap',
+                }}
+              >
+                {labelBoton}
+              </button>
+            </div>
+
+            {/* Cuerpo: Resumen compacto de la sección */}
+            <div
+              style={{
+                display: 'flex',
+                flexDirection: 'column',
+                gap: '3px',
+                fontFamily: FUENTE_ESCRITORIO,
+                fontSize: '14px',
+                fontWeight: '400',
+                lineHeight: '1.38',
+                color: colorTextoEstado,
+                minWidth: 0,
+                overflowY: 'auto',
+              //  maxHeight: '130px',
+                flex: 1,
+              }}
+            >
+              {lineas.map((item, idx) => (
+                <div key={idx} style={{ wordBreak: 'break-word' }}>
+                  {item.texto ? (
+                    <span>{item.texto}</span>
+                  ) : (
+                    <>
+                      {item.etiqueta && (
+                        <strong style={{ fontWeight: '600', color: '#1E293B' }}>
+                          {item.etiqueta}
+                          {item.valor ? ': ' : ''}
+                        </strong>
+                      )}
+                      {item.valor && <span>{item.valor}</span>}
+                    </>
+                  )}
+                </div>
+              ))}
+            </div>
+          </div>
+        );
+      })}
+    </section>
+  );
+};
+
+export default VistaEscritorioTabNavigationV1;

@@ -260,6 +260,7 @@ function VentanaEmergenteMovil({
 }
 
 function VistaMovilV1({
+  isMobile,
   onOpenAgenda,
   setActiveTab,
   onSelectTab,
@@ -338,6 +339,7 @@ function VistaMovilV1({
           activeTab={activeTab}
           onSelectTab={seleccionarTab}
           isDisabled={!patientData?.id}
+          isMobile={isMobile}
         />
       </div>
 
