@@ -21,7 +21,7 @@ const TABS_ORDER = [
   'discharge',
   'signature'
 ];
-
+/*
 const cardStylePCFixed = {
   backgroundColor: '#ffffff',
   border: '1px solid #e2e8f0',
@@ -51,6 +51,7 @@ const pkiBadgeStyle = {
   borderRadius: '12px',
   border: '1px solid #bbf7d0'
 };
+*/
 
 function useIsMobile() {
   const [isMobile, setIsMobile] = useState(
