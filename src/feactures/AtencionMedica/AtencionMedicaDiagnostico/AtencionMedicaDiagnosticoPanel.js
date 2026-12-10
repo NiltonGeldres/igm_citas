@@ -163,7 +163,8 @@ function AtencionMedicaDiagnosticoPanel({
                   <div className="hce-panel-diagnostico__meta">
                     <span className="hce-panel-diagnostico__cie-code">
                       {item.codigoCIE || 'S/C'}
-                    </span>
+               8
+               '0876321'     </span>
 
                     <select
                       value={item.clasificacion}

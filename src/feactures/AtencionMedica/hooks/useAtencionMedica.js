@@ -185,82 +185,6 @@ export const useAtencionMedica = () => {
     [patientData, sectionsData, contextoUsuario]
   );
 
-  /*
-  const guardarAtencionBorrador = useCallback(async (esAutoSave = false) => {
-    try {
-      if (esAutoSave) {
-        setEstadoGuardado('SAVING');
-      } else {
-        setCargando(true);
-      }
-
-      const payload = AtencionMedicaMapper.uiToApiRequest(patientData, sectionsData, contextoUsuario);
-      payload.estado = ESTADOS_ATENCION.BORRADOR;
-      let respuesta;
-      const idAtencionExistente = patientData?.idAtencion;
-
-      if (!idAtencionExistente) {
-        respuesta = await AtencionMedicaService.crearAtencionBorrador(payload);
-        if (respuesta?.idAtencion) {
-          setPatientData(prev => ({ ...prev, idAtencion: respuesta.idAtencion }));
-        }
-      } else {
-        respuesta = await AtencionMedicaService.actualizarAtencionBorrador(idAtencionExistente, payload);
-      }
-      setEstadoFirma(respuesta.estadoFirma);
-      setDocumentosPdf(extraerDocumentosPdf(respuesta));
-
-      if (esAutoSave) {
-        setEstadoGuardado('SAVED');
-      } else {
-        showModalMessage("Borrador guardado correctamente.");
-      }
-
-      return respuesta;
-
-    } catch (error) {
-      console.error("Error al guardar borrador:", error);
-      if (esAutoSave) {
-        setEstadoGuardado('ERROR');
-      } else {
-        showModalMessage(`Error al guardar borrador: ${error.message}`);
-      }
-    } finally {
-      setCargando(false);
-    }
-  }, [patientData, sectionsData, contextoUsuario]);
-*/
-
-/*
-  const crearPdfBorrador = async () => {
-    const errores = validarCamposObligatoriosClinicos();
-    if (errores.length > 0) {
-      showModalMessage(`No se puede generar el PDF Borrador. Faltan datos requeridos:\n• ${errores.join('\n• ')}`);
-      return;
-    }
-
-    try {
-      setCargando(true);
-      const payload = AtencionMedicaMapper.uiToApiRequest(patientData, sectionsData, contextoUsuario);
-      const resPdf = await AtencionMedicaService.prepararPdfAtencion(payload);
-      if (resPdf && resPdf.idAtencion) {
-        setPatientData(prev => ({ ...prev, idAtencion: resPdf.idAtencion }));
-        setRutaPdfFirmado(resPdf.rutaPdfFirmado);
-        setEstadoFirma(resPdf.estadoFirma);
-        setDocumentosPdf(extraerDocumentosPdf(resPdf));
-
-        showModalMessage("Atención guardada y PDF borrador generado exitosamente.");
-        return resPdf;
-      }
-    } catch (error) {
-      console.error("Error al preparar el PDF borrador:", error);
-      const msg = error?.response?.data?.message || error.message;
-      showModalMessage(`Error al guardar y preparar el PDF borrador: ${msg}`);
-    } finally {
-      setCargando(false);
-    }
-  };
-*/
   const validarCamposObligatoriosClinicos = () => {
     const errores = [];
 
@@ -344,6 +268,7 @@ export const useAtencionMedica = () => {
   const handleSelectPaciente = async (pacienteSeleccionado) => {
 
     if (!pacienteSeleccionado) return;
+
     const idAtencionValido = Number(pacienteSeleccionado.idAtencion) > 0 
       ? Number(pacienteSeleccionado.idAtencion) 
       : null;
@@ -372,12 +297,13 @@ export const useAtencionMedica = () => {
     setPacienteActivo(pacienteSeleccionado);
     setPatientData(nuevoPatientData);
     setIdUsuarioPaciente(nuevoPatientData.idUsuarioPaciente);
-     console.log("obtenerAtencionPorId PACIENTE ENCONTRADO "+JSON.stringify(nuevoPatientData.idUsuarioPacienten))
 
      // SI YA SE REGISTRO LA ATENCION
     if (idAtencionValido) {
       try {
         const dataAtencion = await AtencionMedicaService.obtenerAtencionPorId(idAtencionValido);
+       console.log("obtenerAtencionPorId PACIENTE ENCONTRADO DATA DE ATENCION:  "+JSON.stringify(dataAtencion))
+
         setRutaPdfFirmado(dataAtencion.rutaPdfFirmado);
         setEstadoFirma(dataAtencion.estadoFirma);
         setDocumentosPdf(extraerDocumentosPdf(dataAtencion)); // 🟢 CARGA LAS 4 RUTAS AL RECONSULTAR ATENCIÓN

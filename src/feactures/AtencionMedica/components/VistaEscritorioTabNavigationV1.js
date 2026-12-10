@@ -29,6 +29,8 @@ export const VistaEscritorioTabNavigationV1 = ({
   version = 'v1',
   variant = 'compact',
 }) => {
+
+
   const handleSelect = onSelectTab || setActiveTab;
 
   const handleToggleSeccion = (tabId) => {
@@ -83,6 +85,8 @@ export const VistaEscritorioTabNavigationV1 = ({
           Array.isArray(sec.lineas) && sec.lineas.length > 0
             ? sec.lineas
             : [{ texto: sec.resumenTexto || '' }];
+
+        const mostrarVinetas = sec.tieneDatos && lineas.length > 0 && !lineas[0]?.texto?.startsWith('Sin ');
 
         return (
           <div
@@ -173,6 +177,9 @@ export const VistaEscritorioTabNavigationV1 = ({
             </div>
 
             {/* Cuerpo: Resumen compacto de la sección */}
+
+
+
             <div
               style={{
                 display: 'flex',
@@ -185,12 +192,68 @@ export const VistaEscritorioTabNavigationV1 = ({
                 color: colorTextoEstado,
                 minWidth: 0,
                 overflowY: 'auto',
-              //  maxHeight: '130px',
                 flex: 1,
               }}
             >
-              {lineas.map((item, idx) => (
-                <div key={idx} style={{ wordBreak: 'break-word' }}>
+          {lineas.map((item, idx) => {
+                const esUltimo = idx === lineas.length - 1;
+
+                return (
+                  <div
+                    key={idx}
+                    style={{
+                      display: 'flex',
+                      alignItems: 'flex-start',
+                      gap: '7px',
+                      paddingBottom: !esUltimo && mostrarVinetas ? '5px' : '0px',
+                      borderBottom:
+                        !esUltimo && mostrarVinetas
+                          ? '1px dashed #F1F5F9'
+                          : 'none',
+                      overflowWrap: 'anywhere',
+                      wordBreak: 'break-word',
+                    }}
+                  >
+                    {mostrarVinetas && (
+                      <span
+                        aria-hidden="true"
+                        style={{
+                          width: '5px',
+                          height: '5px',
+                          borderRadius: '50%',
+                          backgroundColor: '#0066EE',
+                          marginTop: '6px',
+                          flexShrink: 0,
+                        }}
+                      />
+                    )}
+
+                    <div style={{ flex: 1, minWidth: 0 }}>
+                      {item.texto ? (
+                        <span>{item.texto}</span>
+                      ) : (
+                        <>
+                          {item.etiqueta && (
+                            <strong style={{ fontWeight: '600', color: '#0F172A' }}>
+                              {item.etiqueta}
+                              {item.valor ? ': ' : ''}
+                            </strong>
+                          )}
+                          {item.valor && (
+                            <span style={{ color: '#334155' }}>{item.valor}</span>
+                          )}
+                        </>
+                      )}
+                    </div>
+                  </div>
+                );
+              })}              
+              {/*{lineas.map((item, idx) => (
+                <div key={idx}
+                    style={{ 
+                      wordBreak: 'break-word' 
+                    }}>
+
                   {item.texto ? (
                     <span>{item.texto}</span>
                   ) : (
@@ -201,11 +264,14 @@ export const VistaEscritorioTabNavigationV1 = ({
                           {item.valor ? ': ' : ''}
                         </strong>
                       )}
-                      {item.valor && <span>{item.valor}</span>}
+                      {item.valor && <
+                        span>{item.valor}</span>}
                     </>
                   )}
                 </div>
-              ))}
+              ))}*/}
+
+
             </div>
           </div>
         );
