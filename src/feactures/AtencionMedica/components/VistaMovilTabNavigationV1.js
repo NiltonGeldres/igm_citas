@@ -6,13 +6,11 @@ import {
   TestTube,
   Pill,
   CheckCircle2,
-//  Check,
-//  AlertCircle,
 } from 'lucide-react';
 
 const FUENTE_MOVIL =
   "'Inter', 'Roboto', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif";
-  
+
 const ICONOS_POR_SECCION = {
   triaje: Activity,
   diseaseAndExam: Stethoscope,
@@ -22,49 +20,6 @@ const ICONOS_POR_SECCION = {
   discharge: CheckCircle2,
 };
 
-/*
-function EstadoIcono({ estado }) {
-  if (estado === 'completo') {
-    return (
-      <Check
-        size={13}
-        color="#16a34a"
-        strokeWidth={2.5}
-        style={{ flexShrink: 0, marginTop: '2px' }}
-      />
-    );
-  }
-  
-  if (estado === 'critico') {
-    return (
-      <AlertCircle
-        size={13}
-        color="#dc2626"
-        strokeWidth={2.2}
-        style={{ flexShrink: 0, marginTop: '2px' }}
-      />
-    );
-  }
-  if (estado === 'pendiente') {
-    return (
-      <AlertCircle
-        size={13}
-        color="#d97706"
-        strokeWidth={2.2}
-        style={{ flexShrink: 0, marginTop: '2px' }}
-      />
-    );
-  }
-  return (
-    <Check
-      size={13}
-      color="#94a3b8"
-      strokeWidth={2}
-      style={{ flexShrink: 0, marginTop: '2px' }}
-    />
-  );
-}
-*/
 export const VistaMovilTabNavigationV1 = ({
   secciones = [],
   activeTab = null,
@@ -101,12 +56,11 @@ export const VistaMovilTabNavigationV1 = ({
         pointerEvents: isDisabled ? 'none' : 'auto',
       }}
     >
-
       {secciones.map((sec) => {
         const IconComponent = ICONOS_POR_SECCION[sec.id] || FileText;
         const isOpen = activeTab === sec.id;
         const labelBoton = isOpen
-          ? 'Cerrar'+9
+          ? 'Cerrar'
           : sec.tieneDatos
           ? 'Modificar'
           : 'Regístralo';
@@ -118,14 +72,18 @@ export const VistaMovilTabNavigationV1 = ({
             ? '#b45309'
             : sec.tieneDatos
             ? '#11182798'
-            : '#6b7280';            
-//            ? '#4b5563'
-//            : '#6b7280';
+            : '#6b7280';
 
         const lineas =
           Array.isArray(sec.lineas) && sec.lineas.length > 0
             ? sec.lineas
             : [{ texto: sec.resumenTexto || '' }];
+
+        const mostrarVinetas =
+          sec.tieneDatos &&
+          lineas.length > 0 &&
+          !lineas[0]?.texto?.startsWith('Sin ') &&
+          !lineas[0]?.texto?.startsWith('No se ha registrado');
 
         return (
           <div
@@ -137,7 +95,9 @@ export const VistaMovilTabNavigationV1 = ({
               padding: '16px 14px 12px 14px',
               backgroundColor: '#FFFFFF',
               borderRadius: '0px',
-              border: isOpen ? '1.5px solid #0066EE' : '1px solid rgba(15, 23, 42, 0.04)',              
+              border: isOpen
+                ? '1.5px solid #0066EE'
+                : '1px solid rgba(15, 23, 42, 0.04)',
               boxShadow: isOpen
                 ? '0 2px 8px rgba(2, 132, 199, 0.12)'
                 : '0 1px 3px rgba(15, 23, 42, 0.04)',
@@ -156,7 +116,8 @@ export const VistaMovilTabNavigationV1 = ({
                 minWidth: 0,
               }}
             >
-               <div style={{
+              <div
+                style={{
                   width: '22px',
                   display: 'flex',
                   alignItems: 'center',
@@ -164,8 +125,8 @@ export const VistaMovilTabNavigationV1 = ({
                   flexShrink: 0,
                   paddingTop: '1px',
                 }}
-              ></div>              
-              
+              />
+
               <span
                 style={{
                   fontFamily: FUENTE_MOVIL,
@@ -192,9 +153,7 @@ export const VistaMovilTabNavigationV1 = ({
                   padding: '6px 14px',
                   borderRadius: '10px',
                   border: isOpen ? '1px solid #0284c7' : 'none',
-                  //backgroundColor: isOpen ? '#0066EE' : '#E6F0FF',
-                  //color: isOpen ? '#FFFFFF' : '#0066EE',                  
-                 backgroundColor: isOpen ? '#0284c7' : '#e0f2fe',
+                  backgroundColor: isOpen ? '#0284c7' : '#e0f2fe',
                   color: isOpen ? '#ffffff' : '#0078f5',
                   fontFamily: FUENTE_MOVIL,
                   fontSize: '13px',
@@ -217,7 +176,8 @@ export const VistaMovilTabNavigationV1 = ({
                 minWidth: 0,
               }}
             >
-              <div style={{
+              <div
+                style={{
                   width: '22px',
                   display: 'flex',
                   alignItems: 'center',
@@ -229,32 +189,29 @@ export const VistaMovilTabNavigationV1 = ({
                 <IconComponent
                   size={20}
                   strokeWidth={2.9}
-                  color={isOpen ?  "#0078f5" : "#0078f5"}
-//                  color={isOpen ? '#ffffff' : '#0284c7'}
-  //                color: isOpen ? '#ffffff' : '#0284c7',                  
+                  color="#0078f5"
                 />
               </div>
-              <div
-                  style={{
-                      display: 'flex',
-                      alignItems: 'flex-start',
-                      gap: '6px',
-                      fontFamily: FUENTE_MOVIL,
-                      fontSize: '15px',
-                      fontWeight: '400',
-                      lineHeight: '1.28',
-                      color: colorTextoEstado,
-                      flex: 1,
-                      minWidth: 0,
-                    }}              
-              >
-              {/*}  <EstadoIcono estado={sec.estado} />*/}
 
+              <div
+                style={{
+                  display: 'flex',
+                  alignItems: 'flex-start',
+                  gap: '6px',
+                  fontFamily: FUENTE_MOVIL,
+                  fontSize: '15px',
+                  fontWeight: '400',
+                  lineHeight: '1.28',
+                  color: colorTextoEstado,
+                  flex: 1,
+                  minWidth: 0,
+                }}
+              >
                 <div
                   style={{
                     display: 'flex',
                     flexDirection: 'column',
-                    gap: '2px',
+                    gap: '6px',
                     flex: 1,
                     minWidth: 0,
                     whiteSpace: 'normal',
@@ -263,25 +220,110 @@ export const VistaMovilTabNavigationV1 = ({
                     fontFamily: FUENTE_MOVIL,
                   }}
                 >
-                  {lineas.map((item, idx) => (
-                    <div key={idx}>
-                      {item.texto ? (
-                        <span>{item.texto}</span>
-                      ) : (
-                        <>
-                          {item.etiqueta && (
-                            <strong
-                              style={{ fontWeight: '500', color: '#374151' }}
-                            >
-                              {item.etiqueta}
-                              {item.valor ? ': ' : ''}
-                            </strong>
+                  {lineas.map((item, idx) => {
+                    const esUltimo = idx === lineas.length - 1;
+
+                    return (
+                      <div
+                        key={idx}
+                        style={{
+                          display: 'flex',
+                          alignItems: 'flex-start',
+                          gap: '7px',
+                          paddingBottom:
+                            !esUltimo && mostrarVinetas ? '6px' : '0px',
+                          borderBottom:
+                            !esUltimo && mostrarVinetas
+                              ? '1px dashed #F1F5F9'
+                              : 'none',
+                        }}
+                      >
+                        {mostrarVinetas && (
+                          <span
+                            aria-hidden="true"
+                            style={{
+                              width: '5px',
+                              height: '5px',
+                              borderRadius: '50%',
+                              backgroundColor: '#0078f5',
+                              marginTop: '7px',
+                              flexShrink: 0,
+                            }}
+                          />
+                        )}
+
+                        <div style={{ flex: 1, minWidth: 0 }}>
+                          {item.texto ? (
+                            <span>{item.texto}</span>
+                          ) : (
+                            <>
+                              {item.etiqueta && (
+                                <strong
+                                  style={{
+                                    fontWeight: '500',
+                                    color: '#374151',
+                                  }}
+                                >
+                                  {item.etiqueta}
+                                  {item.valor && item.valor.trim() ? ': ' : ''}
+                                </strong>
+                              )}
+                              {item.valor && item.valor.trim() && (
+                                <span>{item.valor.trim()}</span>
+                              )}
+                            </>
                           )}
-                          {item.valor && <span>{item.valor}</span>}
-                        </>
-                      )}
-                    </div>
-                  ))}
+
+                          {Array.isArray(item.chips) &&
+                            item.chips.length > 0 && (
+                              <div
+                                style={{
+                                  display: 'flex',
+                                  flexWrap: 'wrap',
+                                  gap: '4px',
+                                  marginTop: '4px',
+                                }}
+                              >
+                                {item.chips.map((chip, cIdx) => {
+                                  const esDx = chip.startsWith('Dx:');
+                                  const esTipo = chip.startsWith('Tipo:');
+                                  return (
+                                    <span
+                                      key={cIdx}
+                                      style={{
+                                        fontSize: '11.5px',
+                                        fontWeight:
+                                          esDx || esTipo ? '600' : '500',
+                                        lineHeight: '1.2',
+                                        padding: '2px 7px',
+                                        borderRadius: '6px',
+                                        backgroundColor: esDx
+                                          ? '#ECFDF5'
+                                          : esTipo
+                                          ? '#EFF6FF'
+                                          : '#F1F5F9',
+                                        color: esDx
+                                          ? '#15803D'
+                                          : esTipo
+                                          ? '#1D4ED8'
+                                          : '#334155',
+                                        border: esDx
+                                          ? '1px solid #BBF7D0'
+                                          : esTipo
+                                          ? '1px solid #BFDBFE'
+                                          : '1px solid #E2E8F0',
+                                      }}
+                                    >
+                                      {chip}
+                                    </span>
+                                  );
+                                })}
+                              </div>
+                            )}
+                        </div>
+                      </div>
+                    );
+                  })}
                 </div>
               </div>
             </div>
@@ -289,7 +331,6 @@ export const VistaMovilTabNavigationV1 = ({
         );
       })}
     </section>
-
   );
 };
 
