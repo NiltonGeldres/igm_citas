@@ -24,7 +24,8 @@ export function ResumenClinicoBorradorCard({
   const listaMedicamentos = sourceDetails.PanelMedicacion || [];
   const listaAlta = sourceDetails.PanelAlta || [];
   const anamnesisPartes = [];
-console.log('SOURCE DETAIL   '+JSON.stringify(sourceDetails))
+///console.log('SOURCE DETAIL   '+JSON.stringify(sourceDetails))
+console.log('DOAGNOSTICOS   '+JSON.stringify(listaDiagnosticos))
   
   if (listaSintomas.length > 0) {
     anamnesisPartes.push(
@@ -124,89 +125,98 @@ const seccionesMovil = [
           ]
         : [{ texto: 'Sin anamnesis ni examen físico registrados' }],
   },
-  {
-    id: 'diagnosis',
-    titulo: 'Diagnósticos (CIE-10)',
-    tieneDatos: listaDiagnosticos.length > 0,
-    estado: listaDiagnosticos.length > 0 ? 'completo' : 'critico',
-    resumenTexto:
-      listaDiagnosticos.length > 0
-        ? listaDiagnosticos
-            .map((d) => `(${d.codigoCIE || 'CIE'}) ${d.diagnostico || ''}`.trim())
-            .join(' · ')
-        : 'No se ha registrado ningún diagnóstico',
-    lineas:
-      listaDiagnosticos.length > 0
-        ? listaDiagnosticos.map((d) => ({
-            etiqueta: d.codigoCIE || 'CIE',
-            valor: d.diagnostico || '',
-          }))
-        : [{ texto: 'No se ha registrado ningún diagnóstico' }],
-  },
-  {
+{
+      id: 'diagnosis',
+      titulo: 'Diagnósticos (CIE-10)',
+      tieneDatos: listaDiagnosticos.length > 0,
+      estado: listaDiagnosticos.length > 0 ? 'completo' : 'critico',
+      lineas:
+        listaDiagnosticos.length > 0
+          ? listaDiagnosticos.map((d) => {
+              const codigo = (d.codigoCIE || '').trim();
+              const diagnostico = (d.diagnostico || '').trim();
+              const etiquetaCompleta =
+                codigo && diagnostico
+                  ? `${codigo} - ${diagnostico}`
+                  : codigo || diagnostico;
+
+              const subclasificacion = (
+                d.nombreSubclasificacion || ''
+              ).trim();
+
+              const chips = [
+                subclasificacion ? `Tipo: ${subclasificacion}` : '',
+                d.tipoDiagnostico ? d.tipoDiagnostico.trim() : '',
+              ].filter(Boolean);
+
+              return {
+                etiqueta: etiquetaCompleta,
+                valor: '',
+                chips,
+              };
+            })
+          : [{ texto: 'No se ha registrado ningún diagnóstico' }],
+    },
+{
     id: 'exams',
     titulo: 'Órdenes / Exámenes Auxiliares',
     tieneDatos: listaExamenes.length > 0,
     estado: listaExamenes.length > 0 ? 'completo' : 'vacio',
-    resumenTexto:
-      listaExamenes.length > 0
-        ? listaExamenes
-            .map((ex) =>
-              `${ex.codigoProcedimiento ? `(${ex.codigoProcedimiento}) ` : ''}${
-                ex.examen || ex.label || ''
-              }`.trim()
-            )
-            .join(' · ')
-        : 'Sin órdenes médicas',
     lineas:
       listaExamenes.length > 0
-        ? listaExamenes.map((ex) => ({
-            etiqueta: ex.codigoProcedimiento || '',
-            valor: ex.examen || ex.label || ex.descripcion || '',
-            
-          }))
+        ? listaExamenes.map((ex) => {
+            const nombreExamen = (ex.examen || '').trim();
+            const chips = [
+              ex.codigoCIE ? `Dx: [${ex.codigoCIE}]` : '',
+            ].filter(Boolean);
+
+            return {
+              etiqueta: nombreExamen,
+              valor: '',
+              chips,
+            };
+          })
         : [{ texto: 'Sin órdenes médicas' }],
   },
-  {
+  
+{
     id: 'medication',
     titulo: 'Tratamiento / Prescripción',
     tieneDatos: listaMedicamentos.length > 0,
     estado: listaMedicamentos.length > 0 ? 'completo' : 'vacio',
-    resumenTexto:
-      listaMedicamentos.length > 0
-        ? listaMedicamentos
-            .map((m) => {
-              const base = m.descripcion || m.medicamento || m.nombre || '';
-              const extra = [
-                m.dosis ? `Dosis: ${m.dosis}` : '',
-                m.via ? `Via: (${m.via})` : '',
-                m.nombreFrecuenciaDosis ? ` ${m.nombreFrecuenciaDosis}` : '',
-                m.periodo ? `Periodo : ${m.periodo} dias` : '',
-                m.cantidadTotal ? `Cantidad Total : ${m.cantidadTotal}` : '',
-              ]
-                .filter(Boolean)
-                .join(' ');
-              return extra ? `${base} - ${extra}` : base;
-            })
-            .join(' · ')
-        : 'Sin medicamentos prescritos',
     lineas:
       listaMedicamentos.length > 0
         ? listaMedicamentos.map((m) => {
-            const base = m.descripcion || m.medicamento || m.nombre || '';
-            const extra = [
-                m.via ? `VIA: (${m.via})` : '',
-                m.dosis ? `, DOSIS: ${m.dosis}` : '',
-                m.nombreFrecuenciaDosis ? `,  ${m.nombreFrecuenciaDosis}` : '',
-                m.periodo ? `, POR : ${m.periodo} dias` : '',
-                m.cantidadTotal ? `, TOTAL : ${m.cantidadTotal}` : '',
-                m.descripcionDiagnostico ? `, DIAG : ${m.descripcionDiagnostico}` : '',
-            ]
-              .filter(Boolean)
-              .join(' ');
+            const base = (
+              m.descripcion ||
+              m.medicamento ||
+              m.nombre ||
+              ''
+            ).trim();
+
+            const chips = [
+              m.via ? `Vía: ${m.via}` : '',
+              m.dosis !== undefined &&
+              m.dosis !== null &&
+              String(m.dosis).trim() !== ''
+                ? `Dosis: ${m.dosis}`
+                : '',
+              m.nombreFrecuenciaDosis ? m.nombreFrecuenciaDosis.trim() : '',
+              m.periodo ? `Durante: ${m.periodo} días` : '',
+              m.cantidadTotal !== undefined &&
+              m.cantidadTotal !== null &&
+              String(m.cantidadTotal).trim() !== ''
+                ? `Total: ${m.cantidadTotal}`
+                : '',
+              m.descripcionDiagnostico
+                ? `Dx: ${m.codigoCIE.trim()}`
+                : '',
+            ].filter(Boolean);
+
             return {
               etiqueta: base,
-              valor: extra,
+              valor: '',
+              chips,
             };
           })
         : [{ texto: 'Sin medicamentos prescritos' }],

@@ -18,7 +18,9 @@ export const AtencionMedicaDiagnosticoMapper = {
       codigoCIE: item.codigoCie || item.codigoAlfa || item.codigoCIE || 'S/C',
       // Soporta tanto ID numérico de subclasificación como String previa
       clasificacion: item.idSubclasificacion ?? item.clasificacion ?? '',
-      idDiagnosticoSubclasificacion: item.idSubclasificacion 
+      idDiagnosticoSubclasificacion: item.idSubclasificacion ,
+      nombreSubclasificacion: item.nombreSubclasificacion 
+
     };
   },
 
@@ -49,7 +51,8 @@ export const AtencionMedicaDiagnosticoMapper = {
       idDiagnostico: Number(item.id ?? 0),
       codigoCie: item.codigoCIE || '',
       descripcionCie: item.label || item.diagnostico || '',
-      idDiagnosticoSubclasificacion: item.clasificacion ? Number(item.clasificacion) : null
+      idDiagnosticoSubclasificacion: item.clasificacion ? Number(item.clasificacion) : null,
+      nombreSubclasificacion: item.nombreSubclasificacion ? Number(item.nombreSubclasificacion) : null
     }));
   }
 };

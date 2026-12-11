@@ -29,8 +29,6 @@ export const VistaEscritorioTabNavigationV1 = ({
   version = 'v1',
   variant = 'compact',
 }) => {
-
-
   const handleSelect = onSelectTab || setActiveTab;
 
   const handleToggleSeccion = (tabId) => {
@@ -86,13 +84,16 @@ export const VistaEscritorioTabNavigationV1 = ({
             ? sec.lineas
             : [{ texto: sec.resumenTexto || '' }];
 
-        const mostrarVinetas = sec.tieneDatos && lineas.length > 0 && !lineas[0]?.texto?.startsWith('Sin ');
+        const mostrarVinetas =
+          sec.tieneDatos &&
+          lineas.length > 0 &&
+          !lineas[0]?.texto?.startsWith('Sin ');
 
         return (
           <div
             key={sec.id}
             style={{
-              height: '260px', // o maxHeight: '260px' según prefieras              
+              height: '260px',
               display: 'flex',
               flexDirection: 'column',
               gap: '8px',
@@ -177,16 +178,13 @@ export const VistaEscritorioTabNavigationV1 = ({
             </div>
 
             {/* Cuerpo: Resumen compacto de la sección */}
-
-
-
             <div
               style={{
                 display: 'flex',
                 flexDirection: 'column',
-                gap: '3px',
+                gap: '4px',
                 fontFamily: FUENTE_ESCRITORIO,
-                fontSize: '14px',
+                fontSize: '13.5px',
                 fontWeight: '400',
                 lineHeight: '1.38',
                 color: colorTextoEstado,
@@ -195,7 +193,7 @@ export const VistaEscritorioTabNavigationV1 = ({
                 flex: 1,
               }}
             >
-          {lineas.map((item, idx) => {
+              {lineas.map((item, idx) => {
                 const esUltimo = idx === lineas.length - 1;
 
                 return (
@@ -205,7 +203,7 @@ export const VistaEscritorioTabNavigationV1 = ({
                       display: 'flex',
                       alignItems: 'flex-start',
                       gap: '7px',
-                      paddingBottom: !esUltimo && mostrarVinetas ? '5px' : '0px',
+                      paddingBottom: !esUltimo && mostrarVinetas ? '6px' : '0px',
                       borderBottom:
                         !esUltimo && mostrarVinetas
                           ? '1px dashed #F1F5F9'
@@ -234,44 +232,69 @@ export const VistaEscritorioTabNavigationV1 = ({
                       ) : (
                         <>
                           {item.etiqueta && (
-                            <strong style={{ fontWeight: '600', color: '#0F172A' }}>
+                            <strong
+                              style={{ fontWeight: '600', color: '#0F172A' }}
+                            >
                               {item.etiqueta}
                               {item.valor ? ': ' : ''}
                             </strong>
                           )}
                           {item.valor && (
-                            <span style={{ color: '#334155' }}>{item.valor}</span>
+                            <span style={{ color: '#334155' }}>
+                              {item.valor}
+                            </span>
                           )}
                         </>
+                      )}
+
+                      {Array.isArray(item.chips) && item.chips.length > 0 && (
+                        <div
+                          style={{
+                            display: 'flex',
+                            flexWrap: 'wrap',
+                            gap: '4px',
+                            marginTop: '5px',
+                          }}
+                        >
+                          {item.chips.map((chip, cIdx) => {
+                            const esDx = chip.startsWith('Dx:');
+                            const esCod = chip.startsWith('Cod:');
+                            return (
+                              <span
+                                key={cIdx}
+                                style={{
+                                  fontSize: '11px',
+                                  fontWeight: esDx || esCod ? '600' : '500',
+                                  lineHeight: '1.25',
+                                  padding: '2px 7px',
+                                  borderRadius: '6px',
+                                  backgroundColor: esDx
+                                    ? '#f5fcf9'
+                                    : esCod
+                                    ? '#EFF6FF'
+                                    : '#F8FAFC',
+                                  color: esDx
+                                    ? '#8ab99b'
+                                    : esCod
+                                    ? '#1D4ED8'
+                                    : '#334155',
+                                  border: esDx
+                                    ? '1px solid #BBF7D0'
+                                    : esCod
+                                    ? '1px solid #BFDBFE'
+                                    : '1px solid #E2E8F0',
+                                }}
+                              >
+                                {chip}
+                              </span>
+                            );
+                          })}
+                        </div>
                       )}
                     </div>
                   </div>
                 );
-              })}              
-              {/*{lineas.map((item, idx) => (
-                <div key={idx}
-                    style={{ 
-                      wordBreak: 'break-word' 
-                    }}>
-
-                  {item.texto ? (
-                    <span>{item.texto}</span>
-                  ) : (
-                    <>
-                      {item.etiqueta && (
-                        <strong style={{ fontWeight: '600', color: '#1E293B' }}>
-                          {item.etiqueta}
-                          {item.valor ? ': ' : ''}
-                        </strong>
-                      )}
-                      {item.valor && <
-                        span>{item.valor}</span>}
-                    </>
-                  )}
-                </div>
-              ))}*/}
-
-
+              })}
             </div>
           </div>
         );
