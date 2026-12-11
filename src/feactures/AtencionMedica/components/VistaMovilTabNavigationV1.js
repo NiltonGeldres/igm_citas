@@ -72,7 +72,7 @@ export const VistaMovilTabNavigationV1 = ({
             ? '#b45309'
             : sec.tieneDatos
             ? '#11182798'
-            : '#6b7280';
+            : '#6d6b80';
 
         const lineas =
           Array.isArray(sec.lineas) && sec.lineas.length > 0
@@ -199,7 +199,7 @@ export const VistaMovilTabNavigationV1 = ({
                   alignItems: 'flex-start',
                   gap: '6px',
                   fontFamily: FUENTE_MOVIL,
-                  fontSize: '15px',
+                  fontSize: '15.2px',
                   fontWeight: '400',
                   lineHeight: '1.28',
                   color: colorTextoEstado,
@@ -291,7 +291,7 @@ export const VistaMovilTabNavigationV1 = ({
                                     <span
                                       key={cIdx}
                                       style={{
-                                        fontSize: '11.5px',
+                                        fontSize: '13.5px',
                                         fontWeight:
                                           esDx || esTipo ? '600' : '500',
                                         lineHeight: '1.2',
