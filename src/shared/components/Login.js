@@ -233,7 +233,7 @@ const Login = () => {
         </p>
 
         <p style={Styles?.loginSignupTextVersion}>
-          Miclinica 360 v.1.2 20261211-L2
+          Miclinica 360 v.1.2 20261211-L3
         </p>
       </form>
 
