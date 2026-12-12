@@ -1,10 +1,10 @@
 import { MedicoFooter } from './MedicoFooter';
 //import { BaseHeader } from '../../../shared/components/layout/BaseHeader';
-//import { useAuth } from '../../../shared/context/AuthContext';
+import { useAuth } from '../../../shared/context/AuthContext';
 //import { useAuth } from '../../../components/context/AuthContext';
 export const MedicoLayout = ({ children , onLogout}) => {
   // Extraemos los datos reales del contexto
-//  const { user, entidad } = useAuth();
+  const { user} = useAuth();
 
   return (
     <div className="medico-app-container"
@@ -59,7 +59,7 @@ export const MedicoLayout = ({ children , onLogout}) => {
         {children}
       </main>
       <div style={{ flexShrink: 0, width: "100%", maxWidth: "100%", minWidth: 0 }}>
-        <MedicoFooter   onLogout={onLogout} /> 
+        <MedicoFooter   user={user}  onLogout={onLogout} /> 
       </div>      
     </div>
   );

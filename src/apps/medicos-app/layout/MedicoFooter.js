@@ -8,7 +8,7 @@ import {
 import { useNavigate, useLocation } from "react-router-dom";
 import { NavigationDrawer } from "../../../shared/components/layout/NavigationDrawer";
 
-export const MedicoFooter = ({ user, onLogout }) => {
+export const MedicoFooter = ({ entidad, user, onLogout }) => {
   const navigate = useNavigate();
   const location = useLocation();
   const [isDrawerOpen, setIsDrawerOpen] = useState(false);

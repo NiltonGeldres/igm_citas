@@ -221,43 +221,6 @@ function AtencionMedicaForm() {
               titleStyle={titleStyle}
               dotStyle={dotStyle}
             />
-/*          ) : (
-            <VistaEscritorioV1
-              handleOpenHistoriaClinica={handleOpenHistoriaClinica}
-              setIsAgendaOpen={setIsAgendaOpen}
-              setActiveTab={setActiveTab}
-              activeTab={activeTab}
-              patientData={patientData}
-              estadoGuardado={estadoGuardado}
-              onOpenHistoriaClinica={handleOpenHistoriaClinica}
-              sectionsData={sectionsData}
-              cargandoTriaje={cargandoTriaje}
-              handleTriajeChange={handleTriajeChange}
-              handleSectionContentChange={handleSectionContentChange}
-              showModalMessage={showModalMessage}
-              contextoUsuario={contextoUsuario}
-              idUsuarioPaciente={idUsuarioPaciente}
-              crearPdfBorrador={crearPdfBorrador}
-              estadoFirma={estadoFirma}
-              urlJsonFirmadoBackend={urlJsonFirmadoBackend}
-              rutaPdfFirmado={rutaPdfFirmado}
-              documentosPdf={documentosPdf}
-              guardarAtencionBorrador={guardarAtencionBorrador}
-              refrescarEstadoFirma={refrescarEstadoFirma}
-              isHistoriaClinicaOpen={isHistoriaClinicaOpen}
-              setIsHistoriaClinicaOpen={setIsHistoriaClinicaOpen}
-              historiaClinicaData={historiaClinicaData}
-              alertasMedicas={alertasMedicas}
-              handleCopiarAnamnesis={handleCopiarAnamnesis}
-              handleCopiarReceta={handleCopiarReceta}
-              cardStyle={cardStyle}
-              cardStylePCFixed={cardStylePCFixed}
-              cardHeaderStyle={cardHeaderStyle}
-              titleStyle={titleStyle}
-              dotStyle={dotStyle}
-              pkiBadgeStyle={pkiBadgeStyle}
-            />*/
- //         )
         ) : (
           <div className="hce-waiting-placeholder" style={{ padding: '24px 16px', margin: '0' }}>
             <p style={{ margin: '0 0 16px 0', fontSize: '14px', color: '#475569' }}>
@@ -406,3 +369,42 @@ const dotStyle = {
 };
 
 export default AtencionMedicaForm;
+
+
+/*          ) : (
+            <VistaEscritorioV1
+              handleOpenHistoriaClinica={handleOpenHistoriaClinica}
+              setIsAgendaOpen={setIsAgendaOpen}
+              setActiveTab={setActiveTab}
+              activeTab={activeTab}
+              patientData={patientData}
+              estadoGuardado={estadoGuardado}
+              onOpenHistoriaClinica={handleOpenHistoriaClinica}
+              sectionsData={sectionsData}
+              cargandoTriaje={cargandoTriaje}
+              handleTriajeChange={handleTriajeChange}
+              handleSectionContentChange={handleSectionContentChange}
+              showModalMessage={showModalMessage}
+              contextoUsuario={contextoUsuario}
+              idUsuarioPaciente={idUsuarioPaciente}
+              crearPdfBorrador={crearPdfBorrador}
+              estadoFirma={estadoFirma}
+              urlJsonFirmadoBackend={urlJsonFirmadoBackend}
+              rutaPdfFirmado={rutaPdfFirmado}
+              documentosPdf={documentosPdf}
+              guardarAtencionBorrador={guardarAtencionBorrador}
+              refrescarEstadoFirma={refrescarEstadoFirma}
+              isHistoriaClinicaOpen={isHistoriaClinicaOpen}
+              setIsHistoriaClinicaOpen={setIsHistoriaClinicaOpen}
+              historiaClinicaData={historiaClinicaData}
+              alertasMedicas={alertasMedicas}
+              handleCopiarAnamnesis={handleCopiarAnamnesis}
+              handleCopiarReceta={handleCopiarReceta}
+              cardStyle={cardStyle}
+              cardStylePCFixed={cardStylePCFixed}
+              cardHeaderStyle={cardHeaderStyle}
+              titleStyle={titleStyle}
+              dotStyle={dotStyle}
+              pkiBadgeStyle={pkiBadgeStyle}
+            />*/
+ //         )

@@ -1,12 +1,25 @@
 import React from 'react';
-import { User, Building2, LogOut, X, ShieldCheck, Settings, HelpCircle, ChevronRight } from "lucide-react";
+import {
+  User,
+  Building2,
+  LogOut,
+  X,
+  ShieldCheck,
+  Settings,
+  HelpCircle,
+  ChevronRight,
+} from 'lucide-react';
 
 export const NavigationDrawer = ({ isOpen, onClose, user, onLogout }) => {
   if (!isOpen) return null;
 
   const getFullName = (profile) => {
     if (!profile) return 'Usuario';
-    return profile.nombresUsuario?.toLowerCase().trim() || profile.username || 'Usuario';
+    return (
+      profile.nombresUsuario?.toLowerCase().trim() ||
+      profile.username ||
+      'Usuario'
+    );
   };
 
   const getInitial = (profile) => {
@@ -17,10 +30,13 @@ export const NavigationDrawer = ({ isOpen, onClose, user, onLogout }) => {
   return (
     <div style={styles.overlay} onClick={onClose}>
       <div style={styles.drawer} onClick={(e) => e.stopPropagation()}>
-        
         {/* CABECERA DEL PERFIL */}
         <div style={styles.profileHeader}>
-          <button style={styles.closeBtn} onClick={onClose} aria-label="Cerrar menú">
+          <button
+            style={styles.closeBtn}
+            onClick={onClose}
+            aria-label="Cerrar menú"
+          >
             <X size={20} />
           </button>
 
@@ -31,7 +47,7 @@ export const NavigationDrawer = ({ isOpen, onClose, user, onLogout }) => {
           <div style={styles.userDetails}>
             <h3 style={styles.userName}>{getFullName(user)}</h3>
             <p style={styles.userEmail}>{user?.email || 'Sesión Activa'}</p>
-            
+
             {user?.nombreEntidad && (
               <div style={styles.entityBadge}>
                 <Building2 size={13} style={{ flexShrink: 0 }} />
@@ -45,7 +61,7 @@ export const NavigationDrawer = ({ isOpen, onClose, user, onLogout }) => {
         <div style={styles.menuBody}>
           <div style={styles.menuSection}>
             <span style={styles.sectionTitle}>MI CUENTA MÉDICA</span>
-            
+
             <div style={styles.menuItem}>
               <div style={styles.menuItemLeft}>
                 <User size={18} color="#0070F3" />
@@ -65,7 +81,7 @@ export const NavigationDrawer = ({ isOpen, onClose, user, onLogout }) => {
 
           <div style={styles.menuSection}>
             <span style={styles.sectionTitle}>SISTEMA</span>
-            
+
             <div style={styles.menuItem}>
               <div style={styles.menuItemLeft}>
                 <Settings size={18} color="#64748B" />
@@ -92,7 +108,6 @@ export const NavigationDrawer = ({ isOpen, onClose, user, onLogout }) => {
           </button>
           <span style={styles.versionTag}>MiClinica v1.1.0</span>
         </div>
-
       </div>
     </div>
   );
@@ -103,25 +118,33 @@ const styles = {
     position: 'fixed',
     top: 0,
     left: 0,
+    right: 0,
+    bottom: 0,
     width: '100vw',
-    height: '100vh',
+    height: '100dvh',
+    maxHeight: '100vh',
     backgroundColor: 'rgba(15, 23, 42, 0.45)',
     backdropFilter: 'blur(3px)',
     zIndex: 9999,
     display: 'flex',
     justifyContent: 'flex-start',
+    boxSizing: 'border-box',
   },
   drawer: {
     width: '82%',
     maxWidth: '310px',
     height: '100%',
+    maxHeight: '100%',
     backgroundColor: '#FFFFFF',
     display: 'flex',
     flexDirection: 'column',
     boxShadow: '6px 0px 24px rgba(0, 0, 0, 0.18)',
     animation: 'slideRight 0.22s ease-out',
+    boxSizing: 'border-box',
+    overflow: 'hidden',
   },
   profileHeader: {
+    flexShrink: 0,
     background: 'linear-gradient(135deg, #0070F3 0%, #0051B3 100%)',
     color: '#FFFFFF',
     padding: '20px 18px 22px 18px',
@@ -129,6 +152,7 @@ const styles = {
     display: 'flex',
     flexDirection: 'column',
     gap: '12px',
+    boxSizing: 'border-box',
   },
   closeBtn: {
     position: 'absolute',
@@ -197,11 +221,14 @@ const styles = {
   },
   menuBody: {
     flex: 1,
+    minHeight: 0,
     padding: '18px',
     overflowY: 'auto',
+    WebkitOverflowScrolling: 'touch',
     display: 'flex',
     flexDirection: 'column',
     gap: '20px',
+    boxSizing: 'border-box',
   },
   menuSection: {
     display: 'flex',
@@ -233,11 +260,16 @@ const styles = {
     fontWeight: '500',
   },
   drawerFooter: {
-    padding: '16px 18px',
+    flexShrink: 0,
+    marginTop: 'auto',
+    padding: '14px 18px',
+    paddingBottom: 'calc(16px + env(safe-area-inset-bottom, 0px))',
     borderTop: '1px solid #F1F5F9',
+    backgroundColor: '#FFFFFF',
     display: 'flex',
     flexDirection: 'column',
     gap: '10px',
+    boxSizing: 'border-box',
   },
   logoutBtn: {
     width: '100%',
@@ -258,5 +290,5 @@ const styles = {
     textAlign: 'center',
     fontSize: '10.5px',
     color: '#94A3B8',
-  }
+  },
 };
