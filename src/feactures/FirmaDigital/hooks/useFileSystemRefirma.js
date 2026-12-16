@@ -14,7 +14,8 @@ export async function solicitarAccesoCarpetaEntrada() {
     // Abre el selector nativo de Windows para carpetas
     const dirHandle = await window.showDirectoryPicker({
       mode: 'readwrite',
-      startIn: 'documents'
+//      startIn: 'documents',
+      id: 'refirma_entrada_folder'      
     });
 
     return dirHandle;
