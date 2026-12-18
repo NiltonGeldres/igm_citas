@@ -463,7 +463,7 @@ const Login = () => {
             textAlign: "center",
           }}
         >
-          Miclinica 360 v.1.2 20261212-L2
+          Miclinica 360 v.1.2 20261218-L1
         </p>
       </div>
     </form>
