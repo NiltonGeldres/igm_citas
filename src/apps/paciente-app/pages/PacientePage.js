@@ -231,11 +231,10 @@ export default function PacientePage({  direccionClinica = "Sede Central" , onLo
   }  
 
   const seleccionarDia = async (dia) => {
+   
       const { mes, anio } = datosReserva.fechaObjeto;
       // Formato para mostrar en el UI (ej: "15 de Marzo")
       const fechaStr = `${dia} ${new Intl.DateTimeFormat('es-ES', { month: 'short' }).format(new Date(anio, mes))}`;
- //     const keyHora = `${datosReserva.doctor.id}-${fechaStr}`;
-
       const mesFormat = String(mes + 1).padStart(2, '0');
       const diaFormat = String(dia).padStart(2, '0');
       const fechaString = `${anio}${mesFormat}${diaFormat}`;
@@ -248,14 +247,8 @@ export default function PacientePage({  direccionClinica = "Sede Central" , onLo
         hora:''
    }));
       
-/*
-        const data = await ejecutarAPI("obtenerProgramacionMedicaHorasService", { 
-          medId: datosReserva.doctor.id, 
-          fechay: datosReserva.fechaYYYYMMDD 
-        });
-//          fecha: `${anio}-${String(mes+1).padStart(2,'0')}-${String(dia).padStart(2,'0')}` 
-        console.log("DATA DE TURNOS O CUPOS  "+data)*/
-    };
+
+  };
 
 
     const reiniciarFlujo = () => {
@@ -284,7 +277,7 @@ export default function PacientePage({  direccionClinica = "Sede Central" , onLo
       }
     };
 
-    const handleHoraSeleccionada = async (hora, idProg, idServ) => {
+    const handleHoraSeleccionada = async (hora, horaFin ,idProg, idServ) => {
        if (procesandoBloqueo) return;
        let timerInterval;
        setProcesandoBloqueo(true);
@@ -314,7 +307,7 @@ export default function PacientePage({  direccionClinica = "Sede Central" , onLo
 
             // PASO 3: Acciones según respuesta
             if (result.isConfirmed) {
-                await finalizarReserva(hora, idProg, idServ, idBloqueo);
+                await finalizarReserva(hora, horaFin, idProg, idServ, idBloqueo);
             } else {
                 // Liberar si cancela, cierra o expira el timer
                 await CitaService.getEliminarCitaBloqueada(idBloqueo);
@@ -327,13 +320,13 @@ export default function PacientePage({  direccionClinica = "Sede Central" , onLo
         }
     };
     
-    const finalizarReserva = async (hora, idProg, idServ, idBloqueo) => {
+    const finalizarReserva = async (hora, horaFin, idProg, idServ, idBloqueo) => {
         try {
               // 1. Crear la cita separada en el Backend
             const  res =  await CitaSeparadaService.getCitaSeparadaCrear(
                   datosReserva.fechaYYYYMMDD,
                   hora,
-                  hora,
+                  horaFin,
                   0,
                   datosReserva.doctor?.id,
                   datosReserva.especialidad?.idEspecialidad,

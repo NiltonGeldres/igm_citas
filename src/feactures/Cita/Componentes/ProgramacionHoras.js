@@ -103,7 +103,7 @@ const ProgramacionHoras = ({
               return (
                 <div key={index} className="col-6 col-sm-4 col-md-6 col-xl-4">
                   <button
-                    onClick={() => onHoraSeleccionada(h.horaInicio, h.idProgramacion, h.idServicio)}
+                    onClick={() => onHoraSeleccionada(h.horaInicio, h.horaFin,h.idProgramacion, h.idServicio)}
                     style={styles.btnHora(isSelected)}
                     className="btn btn-hora-hover w-100 py-2 d-flex align-items-center justify-content-center"
                   >
